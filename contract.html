@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>العقود الإلكترونية — شركة زخم الرائدة</title>
+<meta name="theme-color" content="#07070B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0F'/%3E%3Cpath d='M32 10 51 21v22L32 54 13 43V21z' fill='none' stroke='%2300D7F9' stroke-width='2.5'/%3E%3Cpath d='M22 20l10 15 10-15M32 35v10' fill='none' stroke='%2300D7F9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070B;--card:#101018;--card2:#14141E;--line:#1E1E2B;--line2:#2A2A3A;--text:#F2F4F6;--muted:#9AA0AE;--dim:#6B7080;--cyan:#00D7F9;--cyan-soft:rgba(0,215,249,.08);--ok:#2BD48A;--warn:#F5B942;--bad:#FF7B7B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31zM28 63v34M1 16.5 0 16M55 16.5l1-.5' fill='none' stroke='%2300D7F9' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 70%)}
+body::after{content:"";position:fixed;z-index:-1;width:900px;height:600px;top:-380px;left:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,215,249,.16),transparent);pointer-events:none}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+.en,.num{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+.brand svg{width:42px;height:42px;filter:drop-shadow(0 0 12px rgba(0,215,249,.35))}
+.word{font-family:"Readex Pro";font-weight:700;font-size:20px;letter-spacing:.14em;direction:ltr}
+.word b{color:var(--cyan)}
+.chip{font-size:12.5px;color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(0,215,249,.25);padding:5px 13px;border-radius:999px}
+h1{font-family:"Readex Pro";font-size:clamp(24px,5vw,32px);font-weight:700;margin:26px 0 4px}
+h1 em{font-style:normal;color:var(--cyan)}
+.sub{color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px;position:relative;overflow:hidden}
+.card h2{font-family:"Readex Pro";font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.card h2 i{width:8px;height:8px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:rotate(45deg)}
+.login{max-width:380px;margin:60px auto 0;text-align:center}
+.login p{color:var(--muted);font-size:14px;margin:8px 0 18px}
+.pin{width:100%;height:56px;border-radius:14px;border:1px solid var(--line2);background:#0B0B12;color:var(--text);text-align:center;font-family:"Readex Pro";font-size:26px;letter-spacing:.5em;outline:none;direction:ltr}
+.pin:focus,.in:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,215,249,.12)}
+.btn{margin-top:12px;width:100%;height:50px;border:0;border-radius:14px;background:var(--cyan);color:#05121A;font-family:"Readex Pro";font-weight:600;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.sm{height:38px;width:auto;padding:0 14px;font-size:13.5px;margin:0;border-radius:11px}
+.err{color:var(--bad);font-size:13.5px;margin-top:10px;min-height:20px}
+label.l{display:block;font-size:13.5px;color:var(--muted);margin:14px 0 6px}
+label.l b{color:var(--text);font-weight:600}
+.in{width:100%;border-radius:12px;border:1px solid var(--line2);background:#0B0B12;color:var(--text);font:inherit;font-size:15.5px;padding:12px 14px;outline:none}
+textarea.in{min-height:340px;resize:vertical;line-height:1.9}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.row2{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+/* result */
+.linkbox{display:flex;gap:8px;align-items:center;background:#0B0B12;border:1px dashed rgba(0,215,249,.45);border-radius:12px;padding:10px 12px;margin-top:10px}
+.linkbox code{flex:1;font-family:"Readex Pro";direction:ltr;font-size:13.5px;color:var(--cyan);word-break:break-all;text-align:left}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* list */
+.it{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.it:first-child{border-top:0}
+.it .t{flex:1;min-width:0}
+.it .t b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .t small{color:var(--dim);font-size:12.5px}
+.st{font-size:12px;padding:3px 10px;border-radius:999px;white-space:nowrap;border:1px solid}
+.st.p{color:var(--warn);border-color:rgba(245,185,66,.35);background:rgba(245,185,66,.07)}
+.st.o{color:var(--cyan);border-color:rgba(0,215,249,.35);background:var(--cyan-soft)}
+.st.s{color:var(--ok);border-color:rgba(43,212,138,.35);background:rgba(43,212,138,.07)}
+.st.c{color:var(--dim);border-color:var(--line2)}
+.ib{background:none;border:1px solid var(--line2);color:var(--muted);border-radius:10px;height:34px;min-width:34px;padding:0 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.ib:hover{color:var(--text);border-color:var(--cyan)}
+.tabs{display:flex;gap:6px;margin-top:22px}
+.tabs button{background:none;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--cyan);color:#05121A;border-color:var(--cyan);font-weight:600}
+.empty{color:var(--dim);text-align:center;padding:26px 0;font-size:14px}
+
+/* ===== the contract paper ===== */
+.paper{background:#fff;color:#0A0A0A;border-radius:6px;margin-top:18px;padding:46px 50px 34px;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(0,215,249,.18)}
+.paper::before{content:"";position:absolute;inset:14px;border:1.5px solid #0A0A0A;pointer-events:none}
+.paper::after{content:"";position:absolute;inset:19px;border:.6px solid #0A0A0A;pointer-events:none}
+.paper .wm{position:absolute;left:50%;top:52%;width:380px;height:380px;transform:translate(-50%,-50%);opacity:.045;pointer-events:none}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;position:relative}
+.pbrand{display:flex;align-items:center;gap:10px}
+.pbrand svg{width:46px;height:46px}
+.pbrand .w{font-family:"Readex Pro";font-weight:700;font-size:21px;letter-spacing:.16em;direction:ltr;line-height:1}
+.pbrand .w b{color:#00B8D9}
+.pbrand small{display:block;font-family:"Readex Pro";font-size:8.5px;letter-spacing:.32em;color:#333;margin-top:5px;direction:ltr}
+.pmeta{font-size:12.5px;color:#222;text-align:left;direction:rtl;line-height:1.85}
+.pmeta b{font-family:"Readex Pro";font-weight:600;direction:ltr;unicode-bidi:isolate}
+.ptitle{text-align:center;margin:28px 0 6px;position:relative}
+.ptitle h3{font-family:"Readex Pro";font-size:23px;font-weight:700;display:inline-block;padding:0 22px;position:relative}
+.ptitle h3::before,.ptitle h3::after{content:"◆";font-size:9px;position:absolute;top:50%;transform:translateY(-50%)}
+.ptitle h3::before{right:0}.ptitle h3::after{left:0}
+.ptitle p{font-size:12.5px;color:#333;margin-top:4px}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 6px;position:relative}
+.party{border:1px solid #0A0A0A;border-radius:4px;padding:11px 14px;font-size:13.5px;line-height:1.9}
+.party .k{font-family:"Readex Pro";font-weight:700;font-size:13px;border-bottom:1px solid #0A0A0A;padding-bottom:4px;margin-bottom:6px;display:flex;justify-content:space-between}
+.party .k span{font-weight:400;font-size:11.5px}
+.party .v{font-weight:600}
+.party .blank{color:#888;font-weight:400}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.types{grid-template-columns:1fr 1fr}}
+.ty{background:#0B0B12;border:1px solid var(--line2);border-radius:14px;padding:13px 12px;text-align:right;color:var(--text);font:inherit;cursor:pointer;transition:.2s}
+.ty b{display:block;font-size:14.5px;font-weight:600}
+.ty small{display:block;color:var(--dim);font-size:12px;line-height:1.5;margin-top:3px}
+.ty:hover{border-color:rgba(0,215,249,.5)}
+.ty.on{border-color:var(--cyan);background:var(--cyan-soft);box-shadow:0 0 0 3px rgba(0,215,249,.12)}
+.ty.on b{color:var(--cyan)}
+.step{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.vars{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:620px){.vars{grid-template-columns:1fr}}
+.sec{background:#0B0B12;border:1px solid var(--line2);border-radius:14px;padding:12px;margin-top:12px}
+.sec .sh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sec .st{flex:1;background:transparent;border:0;border-bottom:1px dashed var(--line2);color:var(--cyan);font:inherit;font-weight:600;font-size:15px;padding:4px 2px;outline:none}
+.sec .st:focus{border-bottom-color:var(--cyan)}
+.sec textarea{min-height:120px;width:100%;background:#07070B;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:14.5px;line-height:1.95;padding:10px 12px;outline:none;resize:vertical}
+.sec textarea:focus{border-color:var(--cyan)}
+.sec .cnt{font-size:11.5px;color:var(--dim)}
+/* structured contract */
+.pintro{margin-top:16px;font-size:14.5px;font-weight:600;position:relative}
+.psec{margin-top:16px;position:relative;page-break-inside:auto}
+.psec h4{font-family:"Readex Pro";font-size:15.5px;font-weight:700;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #0A0A0A;padding-bottom:4px;margin-bottom:6px}
+.psec h4 span{font-size:12.5px;font-weight:600;border:1px solid #0A0A0A;border-radius:3px;padding:0 7px;white-space:nowrap}
+.psec ol{margin:0;padding:0 22px 0 0;list-style:none;counter-reset:it}
+.psec li{counter-increment:it;position:relative;font-size:14.5px;line-height:2;font-weight:500;text-align:justify;padding-right:4px}
+.psec li::before{content:counter(it) ".";position:absolute;right:-22px;font-family:"Readex Pro";font-weight:600;font-size:13px}
+.psec p{font-size:14.5px;line-height:2;font-weight:500;text-align:justify}
+.pnote{margin-top:14px;font-size:13.5px;font-weight:600;position:relative}
+.pbody{white-space:pre-wrap;font-size:15px;line-height:2.05;font-weight:500;margin-top:18px;position:relative;text-align:justify}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;position:relative;page-break-inside:avoid}
+.sig{border-top:1.5px solid #0A0A0A;padding-top:10px;text-align:center;font-size:13px}
+.sig .k{font-family:"Readex Pro";font-weight:700}
+.sig .box{height:124px;display:flex;align-items:center;justify-content:center;margin:4px 0}
+.sig .box img{max-height:120px;max-width:100%}
+.sig .box .pend{color:#999;font-size:12.5px;border:1px dashed #bbb;padding:10px 16px;border-radius:4px}
+.sig .n{font-weight:600}
+.sig small{display:block;color:#333;font-size:11.5px}
+.pfoot{margin-top:26px;padding-top:12px;border-top:1px solid #0A0A0A;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;font-size:10.5px;color:#222;position:relative}
+.pfoot .ver{line-height:1.7}
+.pfoot .ver b{font-family:"Readex Pro";direction:ltr;unicode-bidi:isolate;letter-spacing:.06em}
+.pslogan{display:flex;align-items:center;gap:8px;text-align:center;font-size:10.5px}
+.pslogan .zt2{font-family:"Readex Pro";font-weight:700;font-size:13px}
+.zhead .zt{font-family:"Readex Pro";font-weight:700;font-size:24px;line-height:1.3}
+.zhead .zl{font-size:12px;color:#222;line-height:1.8}
+.zhead .zl b{font-weight:600}
+.zw{font-family:"Readex Pro";font-weight:700;font-size:19px;color:var(--text)}
+.slogan .zw{font-size:14px}
+.pslogan svg{width:28px;height:28px}
+.pslogan .w{font-family:"Readex Pro";font-weight:700;letter-spacing:.14em;font-size:12.5px;direction:ltr;line-height:1.1}
+.pslogan .w b{color:#00B8D9}
+.pslogan div div:last-child{font-size:11px;font-weight:600}
+.stamp{position:absolute;left:34px;top:128px;transform:rotate(-12deg);border:2.5px solid #0A0A0A;color:#0A0A0A;border-radius:8px;padding:5px 14px;font-family:"Readex Pro";font-weight:700;font-size:15px;letter-spacing:.06em;opacity:.85;text-align:center;line-height:1.3}
+.stamp small{display:block;font-size:9.5px;font-weight:400;letter-spacing:0}
+@media(max-width:640px){.paper{padding:34px 28px 26px}.paper::before{inset:8px}.paper::after{inset:12px}.parties,.sigs{grid-template-columns:1fr}.ph{flex-direction:column}.pmeta{text-align:right}.stamp{top:118px;bottom:auto;left:22px;font-size:12.5px;padding:4px 10px}.pbody{font-size:14.5px}}
+
+/* sign form */
+.pad{width:100%;height:210px;background:#fff;border-radius:12px;touch-action:none;display:block;cursor:crosshair}
+.padwrap{position:relative;margin-top:6px}
+.padwrap .ph2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9a9a9a;font-size:14px;pointer-events:none}
+.padwrap .clr{position:absolute;top:8px;left:8px;background:#f1f1f1;border:0;border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;color:#333;cursor:pointer}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14.5px;cursor:pointer}
+.agree input{width:20px;height:20px;accent-color:var(--cyan);margin-top:3px;flex:none}
+.done{text-align:center;padding:10px 0 4px}
+.done .ok{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;background:rgba(43,212,138,.12);border:1px solid rgba(43,212,138,.4);color:var(--ok);font-size:30px}
+.foot{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:var(--dim);font-size:12.5px}
+.slogan{display:flex;align-items:center;gap:10px}
+.slogan svg{width:30px;height:30px}
+.slogan .w{font-family:"Readex Pro";font-weight:700;letter-spacing:.14em;font-size:14px;direction:ltr;color:var(--text);line-height:1.1}
+.slogan .w b{color:var(--cyan)}
+.hidden{display:none!important}
+.spin{width:26px;height:26px;border:3px solid rgba(0,215,249,.2);border-top-color:var(--cyan);border-radius:50%;animation:sp .8s linear infinite;margin:50px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(30px);background:#0B0B12;border:1px solid var(--cyan);color:var(--text);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* ===== dark paper on screen (print stays white/black) ===== */
+@media screen{
+  .paper{background:radial-gradient(ellipse at 50% 0%,rgba(0,215,249,.07),transparent 60%),linear-gradient(180deg,#13131C,#0B0B11);color:#E9ECF1;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(0,215,249,.22)}
+  .paper::before{border-color:rgba(0,215,249,.38)}
+  .paper::after{border-color:rgba(0,215,249,.14)}
+  .zhead .zt{color:#fff}
+  .zhead .zl,.pmeta,.ptitle p,.sig small,.pfoot,.pslogan div{color:#9AA0AE}
+  .zhead .zl b,.pmeta b,.pfoot .ver b,.pslogan .zt2{color:#E9ECF1}
+  .ptitle h3{color:#fff}
+  .ptitle h3::before,.ptitle h3::after{color:#00D7F9}
+  .party{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.02)}
+  .party .k{border-bottom-color:rgba(0,215,249,.35);color:#00D7F9}
+  .party .k span{color:#9AA0AE}
+  .party .blank{color:#6B7080}
+  .psec h4{border-bottom-color:rgba(255,255,255,.14);color:#fff}
+  .psec h4 span{border-color:rgba(0,215,249,.5);color:#00D7F9;background:rgba(0,215,249,.06)}
+  .psec li::before{color:#00D7F9}
+  .pintro,.pnote{color:#fff}
+  .sig{border-top-color:rgba(255,255,255,.18)}
+  .sig .k{color:#00D7F9}
+  .sig .n{color:#fff}
+  .sig .box img{filter:brightness(0) invert(1)}
+  .sig .box .pend{border-color:#2A2A3A;color:#6B7080}
+  .pfoot{border-top-color:rgba(255,255,255,.14)}
+  .stamp{border-color:#00D7F9;color:#00D7F9;opacity:.9}
+}
+
+/* official font inside the contract */
+.paper,.paper *{font-family:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif!important;letter-spacing:0!important}
+.paper .en{direction:ltr;unicode-bidi:isolate}
+.paper .pbody,.paper .psec li,.paper .psec p{font-size:16px;line-height:2.05}
+.paper .zhead .zt{font-size:25px}
+.paper .ptitle h3{font-size:24px}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff!important}
+  body::before,body::after,.noprint,header,.foot,.toast{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .paper{box-shadow:none;margin:0;border-radius:0;padding:34px 38px 26px}
+  .paper{--pc:#000}
+  .paper .sig img.p1{filter:brightness(0)}
+  .paper *{color:#000!important}
+  .paper .pbrand .w b,.pslogan .w b{color:#000!important}
+  .paper svg path{stroke:#000!important}
+  .paper svg path[fill="#0A0A0F"]{fill:#fff!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="#0A0A0F" stroke="#00D7F9" stroke-width="1.6"/>
+    <path d="M24.5 21.5 32 33" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M43 21.5 34.5 34" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+    <path d="M21 20 32 36.5 43 20" fill="none" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 36.5v6.5" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M32 46.5v1.5" stroke="#00D7F9" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+  <symbol id="plogo" viewBox="0 0 64 64">
+    <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke="#0A0A0A" stroke-width="1.8"/>
+    <path d="M21 20 32 36.5 43 20" fill="none" style="stroke:var(--pc,#00B8D9)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 36.5v7" style="stroke:var(--pc,#00B8D9)" stroke-width="3.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wm" viewBox="0 0 64 64">
+    <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="none" stroke="#000" stroke-width="1.2"/>
+    <path d="M21 20 32 36.5 43 20M32 36.5v7" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="word zw">شركة زخم الرائدة</div></div>
+    <span class="chip" id="chip">العقود الإلكترونية</span>
+  </header>
+
+  <div id="loading" class="spin"></div>
+
+  <!-- ============ ADMIN: login ============ -->
+  <section id="login" class="login hidden">
+    <h1>العقود <em>الإلكترونية</em></h1>
+    <p>أدخل الرقم السري لإنشاء العقود ومتابعتها</p>
+    <input id="pin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••">
+    <button id="go" class="btn">دخول</button>
+    <div id="err" class="err"></div>
+  </section>
+
+  <!-- ============ ADMIN: panel ============ -->
+  <main id="admin" class="hidden">
+    <h1>العقود <em>الإلكترونية</em></h1>
+    <p class="sub">اكتب العقد، يطلع لك رابط، أرسله للطرف الثاني يوقّع عليه من جواله.</p>
+    <div class="tabs"><button data-v="new" class="on">عقد جديد</button><button data-v="list">العقود السابقة <span id="cnt"></span></button></div>
+
+    <section id="vNew">
+      <div class="card" id="formCard">
+        <h2><i></i>١ — نوع العقد</h2>
+        <div class="types" id="types"></div>
+
+        <div class="step"><h2><i></i>٢ — البيانات الأساسية</h2>
+        <label class="l"><b>عنوان العقد</b></label>
+        <input id="fTitle" class="in" maxlength="200">
+        <div class="row2">
+          <div><label class="l"><b>صفة الطرف الثاني</b></label><input id="fLabel" class="in" maxlength="80"></div>
+          <div><label class="l"><b>اسم الطرف الثاني</b> (اختياري — لقائمتك فقط)</label><input id="fName" class="in" maxlength="150" placeholder="يظهر في قائمة عقودك"></div>
+        </div>
+        <div class="vars" id="vars"></div>
+        <p class="hint">الأرقام والتفاصيل اللي تكتبها هنا تنزل تلقائياً داخل البنود مكان الكلمات اللي بين قوسين [ ]. الخانة الفاضية تطلع في العقد نقاط «………».</p>
+        </div>
+
+        <div class="step"><h2><i></i>٣ — بنود العقد والالتزامات</h2>
+        <p class="hint" style="margin-top:-6px">كل سطر داخل المربع = بند مستقل. عدّل، احذف، أو أضف أي سطر. والقسم اللي تفضّيه بالكامل ما يطلع في العقد.</p>
+        <div id="secs"></div>
+        <button class="btn ghost sm" id="addSec" type="button" style="margin-top:12px">+ إضافة قسم جديد</button>
+        </div>
+        <p class="hint">الطرف الأول يُكتب تلقائياً: شركة زخم الرائدة — يمثّلها المدير التنفيذي محمد عبد الغني الجحدلي، مع توقيعه. بيانات الطرف الثاني (الاسم، الهوية، الجوال) يعبّيها هو بنفسه وقت التوقيع.</p>
+        <div class="acts"><button class="btn ghost sm" id="prevBtn">معاينة العقد</button></div>
+        <button class="btn" id="createBtn">إنشاء العقد وإصدار الرابط</button>
+        <div class="err" id="cErr"></div>
+      </div>
+
+      <div class="card hidden" id="resCard">
+        <h2><i></i>تم إنشاء العقد ✔</h2>
+        <p class="sub" id="resRef"></p>
+        <div class="linkbox"><code id="resLink"></code></div>
+        <div class="acts">
+          <button class="btn sm" id="copyBtn">نسخ الرابط</button>
+          <a class="btn sm ghost" id="waBtn" target="_blank" rel="noopener">إرسال واتساب</a>
+          <a class="btn sm ghost" id="openBtn" target="_blank" rel="noopener">فتح العقد</a>
+          <button class="btn sm ghost" id="againBtn">عقد جديد</button>
+        </div>
+      </div>
+      <div id="prevWrap"></div>
+    </section>
+
+    <section id="vList" class="hidden">
+      <div class="card"><h2><i></i>كل العقود</h2><div id="list"></div></div>
+    </section>
+
+    <div class="foot">
+      <div class="slogan"><div><div class="zw">شركة زخم الرائدة</div><div>الرقم الوطني الموحد <span class="en">7021155457</span></div></div></div>
+      <button class="ib" id="out">خروج</button>
+    </div>
+  </main>
+
+  <!-- ============ SIGNER ============ -->
+  <main id="signer" class="hidden">
+    <div id="sTop"></div>
+    <div id="sPaper"></div>
+
+    <div class="card noprint hidden" id="signCard">
+      <h2><i></i>المخوّل بالتوقيع</h2>
+      <label class="l"><b>الاسم الرباعي</b> (كما في الهوية)</label>
+      <input id="sName" class="in" maxlength="120" autocomplete="name">
+      <div class="row2">
+        <div><label class="l"><b>رقم الهوية / الإقامة</b></label><input id="sId" class="in en" inputmode="numeric" maxlength="10" placeholder="1xxxxxxxxx"></div>
+        <div><label class="l"><b>رقم الجوال</b></label><input id="sPhone" class="in en" inputmode="tel" maxlength="14" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+      </div>
+      <label class="l"><b>التوقيع</b> — وقّع بإصبعك داخل المربع</label>
+      <div class="padwrap"><canvas id="pad" class="pad"></canvas><div class="ph2" id="padPh">وقّع هنا</div><button class="clr" id="clr" type="button">مسح</button></div>
+      <label class="agree"><input type="checkbox" id="sAgree"><span>قرأت العقد كاملاً، وأوافق على جميع بنوده، وأقرّ بأن توقيعي الإلكتروني هذا مُلزم لي كالتوقيع بخط اليد.</span></label>
+      <button class="btn" id="signBtn">توقيع واعتماد العقد</button>
+      <div class="err" id="sErr"></div>
+    </div>
+
+    <div class="foot">
+      <div class="slogan"><div><div class="zw">شركة زخم الرائدة</div><div>الرقم الوطني الموحد <span class="en">7021155457</span></div></div></div>
+      <span>عقود إلكترونية</span>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var API='https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/contracts';
+var SIG_URL='data:image/png;base64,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';
+var BASE=location.origin+location.pathname;
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function show(id){['loading','login','admin','signer'].forEach(function(x){$(x).classList.toggle('hidden',x!==id);});}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2200);}
+function call(o){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){j._s=r.status;return j;});});}
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmtD(iso,withTime){if(!iso)return'';var d=new Date(iso);var o={timeZone:'Asia/Riyadh'};
+  var p=new Intl.DateTimeFormat('en-GB',Object.assign({year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false},o)).formatToParts(d);var g={};p.forEach(function(x){g[x.type]=x.value;});
+  var s=Number(g.day)+' '+MONTHS[Number(g.month)-1]+' '+g.year+'م';
+  if(withTime){var h=Number(g.hour),m=g.minute,ap=h<12?'ص':'م';h=h%12||12;s+=' — الساعة '+h+':'+m+' '+ap;}
+  return s;}
+function hijri(iso){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{timeZone:'Asia/Riyadh',day:'numeric',month:'long',year:'numeric'}).format(new Date(iso));}catch(e){return'';}}
+
+/* ---------- paper renderer ---------- */
+function paper(c,opts){
+  opts=opts||{};
+  var signed=c.status==='signed';
+  var p2label=c.party_label||'الطرف الثاني';
+  var p2=signed
+    ? '<div class="v">'+esc(c.signer_name)+'</div><div>رقم الهوية/الإقامة: <span class="en">'+esc(c.signer_idno)+'</span></div><div>الجوال: <span class="en">'+esc(c.signer_phone)+'</span></div>'
+    : '<div class="blank">يُعبّأ الاسم ورقم الهوية والجوال عند التوقيع</div>';
+  var sig2=signed?'<img alt="توقيع الطرف الثاني" src="'+c.signature+'">':'<span class="pend">بانتظار التوقيع</span>';
+  var dateLine=c.created_at?fmtD(c.created_at):fmtD(new Date().toISOString());
+  var h=hijri(c.created_at||new Date().toISOString());
+  return '<article class="paper">'+
+    (signed?'<div class="stamp">مُوقَّع إلكترونياً<small>'+esc(fmtD(c.signed_at))+'</small></div>':'')+
+    '<div class="ph"><div class="zhead"><div class="zt">شركة زخم الرائدة</div><div class="zl">شركة ذات مسؤولية محدودة</div><div class="zl">الرقم الوطني الموحد للسجل التجاري: <b class="en">7021155457</b></div></div>'+
+    '<div class="pmeta">رقم العقد: <b>'+esc(c.ref||'—')+'</b><br>تاريخ الإصدار: '+esc(dateLine)+(h?'<br>الموافق: '+esc(h):'')+'</div></div>'+
+    '<div class="ptitle"><h3>'+esc(c.title)+'</h3><p>عقد إلكتروني صادر عن شركة زخم الرائدة</p></div>'+
+    '<div class="parties">'+
+      '<div class="party"><div class="k">الطرف الأول</div><div class="v">شركة زخم الرائدة</div><div>الرقم الوطني الموحد: <span class="en">7021155457</span></div><div>يمثّلها: محمد عبد الغني الجحدلي</div><div>بصفته: المدير التنفيذي</div></div>'+
+      '<div class="party"><div class="k">الطرف الثاني <span>('+esc(p2label)+')</span></div>'+p2+'</div>'+
+    '</div>'+
+    bodyHtml(c.body)+
+    '<div class="sigs">'+
+      '<div class="sig"><div class="k">الطرف الأول</div><div class="box"><img class="p1" alt="توقيع المدير التنفيذي" src="'+SIG_URL+'"></div><div class="n">محمد عبد الغني الجحدلي</div><small>المدير التنفيذي — شركة زخم الرائدة</small></div>'+
+      '<div class="sig"><div class="k">الطرف الثاني</div><div class="box">'+sig2+'</div><div class="n">'+(signed?esc(c.signer_name):'&nbsp;')+'</div><small>'+(signed?esc(fmtD(c.signed_at,true)):esc(p2label))+'</small></div>'+
+    '</div>'+
+    '<div class="pfoot"><div class="ver">'+
+      (signed?'رمز التحقق: <b>'+esc(String(c.body_hash||'').slice(0,16).toUpperCase().replace(/(.{4})(?=.)/g,'$1-'))+'</b><br>وُقّع إلكترونياً عبر رابط خاص بالعقد، ويُحفظ أصله لدى شركة زخم الرائدة.':'هذا العقد لا يصبح نافذاً إلا بعد توقيع الطرف الثاني.')+
+    '</div><div class="pslogan"><div><div class="zt2">شركة زخم الرائدة</div><div>الرقم الوطني الموحد <span class="en">7021155457</span></div></div></div></div>'+
+  '</article>';
+}
+
+
+/* ---------- structured body ---------- */
+var ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون'];
+function bodyHtml(body){
+  body=String(body||'');
+  if(!/^## /m.test(body))return '<div class="pbody">'+esc(body)+'</div>';
+  var out='<div class="pintro">اتفق الطرفان، وهما بكامل أهليتهما المعتبرة شرعاً ونظاماً، على ما يلي:</div>';
+  var parts=body.split(/^## /m).filter(function(x){return x.trim();});
+  parts.forEach(function(pt,i){
+    var lines=pt.split('\n');var title=lines.shift().trim();
+    var items=lines.map(function(l){return l.replace(/^\s*-\s?/,'').trim();}).filter(Boolean);
+    out+='<section class="psec"><h4><span>البند '+(ORD[i]||(i+1))+'</span>'+esc(title)+'</h4>'+
+      (items.length>1?'<ol>'+items.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>':'<p>'+esc(items[0]||'')+'</p>')+'</section>';
+  });
+  out+='<div class="pnote">حُرّر هذا العقد إلكترونياً، ويُعدّ التوقيع الإلكتروني عليه ملزماً للطرفين وفق نظام التعاملات الإلكترونية في المملكة العربية السعودية.</div>';
+  return out;
+}
+
+/* ---------- contract templates ---------- */
+var GEN=['يخضع هذا العقد لأنظمة المملكة العربية السعودية، ويُفسَّر وفقاً لها.','يُسعى لحل أي خلاف ينشأ عن هذا العقد ودياً، فإن تعذّر ذلك خلال (15) يوماً يُحال إلى الجهة القضائية المختصة في المملكة العربية السعودية.','لا يجوز لأي طرف التنازل عن هذا العقد أو أي من حقوقه والتزاماته لطرف آخر إلا بموافقة كتابية من الطرف الآخر.','أي تعديل على هذا العقد لا يكون نافذاً إلا إذا كان مكتوباً وموقّعاً من الطرفين.','تُعدّ وسائل التواصل المدوّنة في هذا العقد (الجوال والبريد الإلكتروني) معتمدة للإشعارات بين الطرفين.'];
+var CONF='يلتزم الطرف الثاني بالمحافظة على سرية جميع المعلومات والبيانات والأسعار ومصادر التوريد والعملاء الخاصة بالطرف الأول، وعدم إفشائها لأي جهة أثناء سريان العقد وبعد انتهائه.';
+var T={
+ work:{n:'عقد عمل',d:'موظف براتب شهري',title:'عقد عمل — {job}',label:'الموظف',
+  vars:[['job','المسمى الوظيفي','أمين مستودع'],['place','مكان العمل','جدة'],['salary','الراتب الأساسي الشهري (ريال)',''],['allow','البدلات الشهرية (ريال)','لا يوجد'],['start','تاريخ المباشرة',''],['dur','مدة العقد','سنة واحدة'],['prob','فترة التجربة','90 يوماً'],['hours','أيام وساعات العمل','من السبت إلى الخميس، 8 ساعات يومياً'],['leave','الإجازة السنوية','21 يوماً مدفوعة الأجر']],
+  secs:[
+   ['موضوع العقد',['يعمل الطرف الثاني لدى الطرف الأول بوظيفة ({job}) في ({place})، ويؤدي المهام المرتبطة بوظيفته وما يُكلّف به من أعمال تتناسب مع خبرته.']],
+   ['مدة العقد',['مدة هذا العقد ({dur}) تبدأ من تاريخ المباشرة ({start}).','يخضع الطرف الثاني لفترة تجربة مدتها ({prob})، ويحق لأي من الطرفين إنهاء العقد خلالها دون تعويض.']],
+   ['الأجر والمستحقات',['يتقاضى الطرف الثاني راتباً أساسياً شهرياً قدره ({salary}) ريال سعودي.','البدلات الشهرية: ({allow}).','يُصرف الراتب في نهاية كل شهر ميلادي بتحويل إلى الحساب البنكي للطرف الثاني.']],
+   ['ساعات العمل والإجازات',['أيام وساعات العمل: ({hours}).','يستحق الطرف الثاني إجازة سنوية مدتها ({leave}).']],
+   ['التزامات الطرف الأول',['دفع الأجر والمستحقات في مواعيدها المحددة.','توفير بيئة عمل آمنة والأدوات اللازمة لأداء العمل.','تسجيل الطرف الثاني في التأمينات الاجتماعية والتأمين الطبي وفق الأنظمة المعمول بها.','منح الطرف الثاني شهادة خدمة عند انتهاء العقد بناءً على طلبه.']],
+   ['التزامات الطرف الثاني',['أداء العمل بأمانة وإتقان، والالتزام بمواعيد الدوام.','اتباع تعليمات الإدارة وأنظمة العمل الداخلية.','المحافظة على عهدة الشركة من بضائع وأجهزة وأدوات، ويتحمّل ما يتلف منها بسبب إهماله أو تقصيره.',CONF,'عدم العمل لدى جهة أخرى أثناء سريان العقد إلا بموافقة كتابية من الطرف الأول.']],
+   ['إنهاء العقد',['يحق لأي من الطرفين إنهاء العقد بعد فترة التجربة بإشعار كتابي قبل (30) يوماً على الأقل.','يُطبّق نظام العمل السعودي على كل ما لم يرد فيه نص في هذا العقد.']],
+   ['أحكام عامة',GEN]]},
+ mkt:{n:'عقد تسويق بالعمولة',d:'مسوّق بكود خصم',title:'عقد تسويق بالعمولة',label:'المسوّق',
+  vars:[['brand','العلامة / المتجر','AVVA CAR'],['code','كود الخصم',''],['disc','نسبة خصم الكود للعميل',''],['comm','نسبة عمولة المسوّق',''],['base','تُحسب العمولة من','صافي قيمة الطلبات المكتملة'],['pay','موعد صرف العمولة','شهرياً'],['plat','منصات التسويق','تيك توك وسناب شات'],['dur','مدة العقد','ستة أشهر']],
+  secs:[
+   ['موضوع العقد',['يتولى الطرف الثاني تسويق منتجات ({brand}) عبر ({plat}) باستخدام كود الخصم الخاص به ({code}).']],
+   ['العمولة وطريقة الصرف',['يستحق الطرف الثاني عمولة قدرها ({comm}) تُحسب من ({base}) التي استُخدم فيها كوده.','يحصل العميل على خصم ({disc}) عند استخدام الكود.','تُصرف العمولة ({pay}) بعد انتهاء مدة الاسترجاع، ولا تُحتسب عمولة على الطلبات الملغاة أو المسترجعة.']],
+   ['مدة العقد',['مدة هذا العقد ({dur}) تبدأ من تاريخ التوقيع، وتتجدد باتفاق الطرفين.']],
+   ['التزامات الطرف الأول',['تفعيل كود الخصم وإتاحة تقرير بالطلبات المرتبطة به عند الطلب.','صرف العمولة المستحقة في موعدها.','تزويد الطرف الثاني بالمعلومات الصحيحة عن المنتجات وأسعارها.']],
+   ['التزامات الطرف الثاني',['تقديم معلومات صحيحة ودقيقة عن المنتجات وعدم المبالغة أو التضليل.','عدم الإساءة للطرف الأول أو منتجاته أو منافسيه بأي شكل.','عدم نشر أسعار أو عروض غير معتمدة من الطرف الأول.','الالتزام بأنظمة الإعلان في المملكة العربية السعودية.',CONF]],
+   ['إنهاء العقد',['يحق لأي من الطرفين إنهاء العقد بإشعار مسبق قبل (7) أيام.','يحق للطرف الأول إيقاف الكود وإنهاء العقد فوراً عند إخلال الطرف الثاني بأي من التزاماته، مع صرف العمولات المستحقة حتى تاريخ الإنهاء.']],
+   ['أحكام عامة',GEN]]},
+ center:{n:'اتفاقية مركز تركيب',d:'مركز شريك لعملائنا',title:'اتفاقية مركز تركيب شريك',label:'مركز التركيب',
+  vars:[['center','اسم المركز',''],['city','المدينة',''],['ps','سعر التركيب — سيارة صغيرة (ريال)',''],['pl','سعر التركيب — سيارة كبيرة (ريال)',''],['tech','عدد الفنيين',''],['dur','مدة الاتفاقية','سنة واحدة']],
+  secs:[
+   ['موضوع الاتفاقية',['يُدرَج ({center}) في مدينة ({city}) ضمن المراكز المقترحة لعملاء الطرف الأول لتركيب منتجاته.','لا تُنشئ هذه الاتفاقية أي علاقة وكالة أو شراكة، ولا يتقاضى الطرف الأول أي عمولة أو رسوم من الطرف الثاني.']],
+   ['الأسعار',['يلتزم الطرف الثاني بأسعار التركيب لعملاء الطرف الأول: سيارة صغيرة ({ps}) ريال، سيارة كبيرة ({pl}) ريال.','لا يجوز رفع الأسعار إلا بإشعار الطرف الأول وموافقته المسبقة.']],
+   ['مدة الاتفاقية',['مدة هذه الاتفاقية ({dur}) تبدأ من تاريخ التوقيع.']],
+   ['التزامات الطرف الأول',['إدراج المركز ضمن المراكز المقترحة لعملائه.','دعم المركز بالمعلومات الفنية عن المنتجات عند الحاجة.']],
+   ['التزامات الطرف الثاني',['تقديم تجربة عميل ممتازة وتركيب صحيح وفق الأصول الفنية، بعدد فنيين لا يقل عن ({tech}).','عند وجود أي ملاحظة في المنتج يتواصل المركز مع الطرف الأول مباشرة، دون الرجوع على العميل أو تحميله أي مبالغ إضافية.','عدم بيع أي منتج لعملاء الطرف الأول على أنه من منتجات الطرف الأول، وعدم استخدام اسمه أو علامته إلا بإذن كتابي.','أي أعمال تركيب وضمان تركيب هي مسؤولية المركز تجاه العميل مباشرة.',CONF]],
+   ['إنهاء الاتفاقية',['يحق للطرف الأول إزالة المركز من القائمة وإنهاء الاتفاقية فوراً عند تكرار شكاوى العملاء أو الإخلال بأي من الالتزامات.','يحق لأي من الطرفين إنهاء الاتفاقية بإشعار مسبق قبل (15) يوماً.']],
+   ['أحكام عامة',GEN]]},
+ supply:{n:'عقد توريد',d:'مورّد بضاعة للشركة',title:'عقد توريد — {item}',label:'المورّد',
+  vars:[['item','المنتج / البضاعة',''],['qty','الكمية',''],['price','سعر الوحدة (ريال)',''],['total','إجمالي قيمة العقد (ريال)',''],['deliv','موعد ومكان التسليم',''],['payt','طريقة الدفع','دفعة مقدمة 50% والباقي عند الاستلام'],['warr','مدة ضمان المنتج','']],
+  secs:[
+   ['موضوع العقد',['يلتزم الطرف الثاني بتوريد ({item}) بكمية ({qty}) للطرف الأول، مطابقة للمواصفات المتفق عليها.']],
+   ['القيمة وطريقة الدفع',['سعر الوحدة ({price}) ريال سعودي، وإجمالي قيمة العقد ({total}) ريال سعودي.','طريقة الدفع: ({payt}).']],
+   ['التسليم والفحص',['موعد ومكان التسليم: ({deliv}).','يحق للطرف الأول فحص البضاعة عند الاستلام، ورفض أي كمية غير مطابقة على أن يستبدلها الطرف الثاني على حسابه.']],
+   ['التزامات الطرف الأول',['دفع المبالغ المستحقة وفق ما ورد في هذا العقد.','استلام البضاعة المطابقة في الموعد المحدد.']],
+   ['التزامات الطرف الثاني',['توريد بضاعة سليمة ومطابقة للمواصفات والعينة المعتمدة.','الالتزام بموعد التسليم، وإشعار الطرف الأول فوراً بأي تأخير وأسبابه.','ضمان المنتج لمدة ({warr}) ضد عيوب التصنيع.',CONF]],
+   ['الإخلال والتأخير',['في حال تأخر التوريد دون عذر مقبول يحق للطرف الأول فسخ العقد واسترداد ما دفعه كاملاً.']],
+   ['أحكام عامة',GEN]]},
+ service:{n:'عقد تسويق ومحتوى',d:'تصوير ومحتوى ترويجي وإعلانات',title:'عقد صناعة محتوى ترويجي وتسويق',label:'صانع المحتوى',
+  vars:[['brand','العلامة / المنتج المروَّج له','AVVA CAR'],['svc','نوع الخدمة','تصوير وإنتاج محتوى ترويجي ونشره'],['out','المخرجات المطلوبة','مثال: 4 مقاطع فيديو + 10 صور'],['plat','منصات النشر','تيك توك وسناب شات وإنستقرام'],['sched','مدة التنفيذ وجدول النشر',''],['fee','قيمة العقد (ريال)',''],['payt','طريقة الدفع','50% عند التوقيع و50% بعد النشر'],['rev','عدد التعديلات المسموحة','تعديلان لكل مخرج'],['keep','مدة بقاء المحتوى منشوراً','لا يقل عن 6 أشهر']],
+  secs:[
+   ['موضوع العقد',['يقدّم الطرف الثاني للطرف الأول خدمة ({svc}) لصالح ({brand})، وتشمل المخرجات التالية: ({out})، على منصات ({plat}).']],
+   ['القيمة وطريقة الدفع',['قيمة العقد ({fee}) ريال سعودي شاملة جميع تكاليف التصوير والإنتاج والنشر.','طريقة الدفع: ({payt}).']],
+   ['مدة التنفيذ والنشر',['مدة التنفيذ وجدول النشر: ({sched}).','يبقى المحتوى المنشور على حسابات الطرف الثاني مدة ({keep}) ولا يُحذف أو يُخفى خلالها.']],
+   ['المراجعة والاعتماد',['يرسل الطرف الثاني فكرة المحتوى والنص قبل التصوير، ولا يبدأ التصوير إلا بعد اعتماد الطرف الأول.','يرسل الطرف الثاني المحتوى النهائي قبل النشر لاعتماده، ولا يُنشر أي محتوى دون موافقة الطرف الأول.','يحق للطرف الأول طلب ({rev}) دون مقابل إضافي.']],
+   ['التزامات الطرف الأول',['تزويد الطرف الثاني بالمنتجات والمعلومات الصحيحة عنها اللازمة للتصوير.','الرد على طلبات الاعتماد خلال مدة مناسبة.','دفع المستحقات في مواعيدها المحددة.']],
+   ['التزامات الطرف الثاني',['إنتاج محتوى بجودة احترافية عالية، يعكس صورة العلامة بشكل لائق.','تقديم معلومات صحيحة ودقيقة عن المنتجات دون مبالغة أو تضليل.','عدم ذكر أو إظهار أي منتجات أو علامات منافسة في المحتوى.','عدم الإساءة للطرف الأول أو منتجاته أو منافسيه بأي شكل، أثناء العقد وبعده.','الالتزام بأنظمة الإعلان في المملكة العربية السعودية، والإفصاح عن أن المحتوى إعلاني، والحصول على ترخيص «موثوق» متى ما تطلّب النظام ذلك.','تسليم الطرف الأول الملفات النهائية للمحتوى بأعلى جودة.',CONF]],
+   ['حقوق الاستخدام',['تؤول جميع حقوق استخدام المحتوى المنتَج إلى الطرف الأول، وله حق إعادة نشره واستخدامه في إعلاناته الممولة وحساباته ومتجره دون مقابل إضافي ودون مدة محددة.']],
+   ['إنهاء العقد',['يحق للطرف الأول إنهاء العقد فوراً عند إخلال الطرف الثاني بأي من التزاماته، مع دفع قيمة ما نُفّذ واعتُمد فعلياً فقط.','يحق للطرف الأول طلب حذف أي محتوى يخالف ما تم اعتماده، ويلتزم الطرف الثاني بحذفه خلال (24) ساعة.']],
+   ['أحكام عامة',GEN]]},
+ nda:{n:'اتفاقية سرية',d:'عدم إفصاح عن المعلومات',title:'اتفاقية سرية وعدم إفصاح',label:'الطرف المتلقي',
+  vars:[['purpose','الغرض من مشاركة المعلومات',''],['dur','مدة الالتزام بالسرية','ثلاث سنوات من تاريخ التوقيع'],['penalty','التعويض عند الإخلال (ريال)','']],
+  secs:[
+   ['موضوع الاتفاقية',['يطّلع الطرف الثاني على معلومات سرية تخص الطرف الأول لغرض: ({purpose}).']],
+   ['المعلومات السرية',['تشمل المعلومات السرية: الأسعار، والتكاليف، ومصادر التوريد والمصانع، وبيانات العملاء، والخطط التسويقية، وأي معلومات يطّلع عليها الطرف الثاني بسبب هذه العلاقة.']],
+   ['التزامات الطرف الثاني',['عدم إفشاء المعلومات السرية لأي جهة أو استخدامها لغير الغرض المحدد.','عدم التواصل المباشر مع موردي أو عملاء الطرف الأول للتعامل معهم بمعزل عنه.','إعادة أو إتلاف جميع المستندات والمعلومات عند انتهاء العلاقة أو عند الطلب.']],
+   ['مدة الالتزام',['يستمر الالتزام بالسرية لمدة ({dur}).']],
+   ['الإخلال',['عند إخلال الطرف الثاني بهذه الاتفاقية يلتزم بتعويض الطرف الأول بمبلغ ({penalty}) ريال سعودي، دون الإخلال بحق الطرف الأول في المطالبة بأي أضرار إضافية.']],
+   ['أحكام عامة',GEN]]},
+ campaign:{n:'حملة تسويق لمركز',d:'مسوّقنا يصوّر لمركز تركيب',title:'اتفاقية حملة تسويقية لمركز تركيب',label:'مركز التركيب',
+  vars:[['center','اسم المركز',''],['city','المدينة',''],['loc','موقع المركز (رابط الخريطة)',''],['mk','اسم المسوّق التابع للطرف الأول','مروان'],['acc','حساب المسوّق','حسابه في تيك توك وسناب شات'],['n','عدد المقاطع','4 مقاطع'],['ps','سعر التركيب — سيارة صغيرة (ريال)',''],['pl','سعر التركيب — سيارة كبيرة (ريال)',''],['svc','الخدمات اللي يقدمها المركز',''],['sched','مدة التصوير والنشر','خلال 30 يوماً من تاريخ التوقيع'],['fee','قيمة الحملة','بدون مقابل'],['keep','مدة التزام المركز بالسعر المعلن','6 أشهر من تاريخ نشر آخر مقطع']],
+  secs:[
+   ['موضوع الاتفاقية',['يتولى ({mk})، المسوّق التابع للطرف الأول، تصوير ونشر ({n}) على ({acc}) للتعريف بمركز ({center}) في مدينة ({city}) بصفته مركزاً يستقبل عملاء AVVA CAR لتركيب منتجاتها.','لا تُنشئ هذه الاتفاقية أي وكالة أو حق بيع لمنتجات AVVA CAR، والمركز مركز تركيب فقط.']],
+   ['محتوى المقاطع',['يكون التصوير الفعلي لسيارات عملاء اشتروا منتجاتهم من AVVA CAR، ويُذكر ذلك صراحةً في كل مقطع.','يُذكر في كل مقطع أن المنتج المركّب على السيارة من علامة AVVA CAR تحديداً.','يُذكر في كل مقطع أن المركز مركز يستقبل عملاء AVVA CAR للتركيب فقط.','يُذكر في المقاطع اسم المركز وموقعه ({loc}) وخدماته ({svc}) وأسعار التركيب المعتمدة: سيارة صغيرة ({ps}) ريال، سيارة كبيرة ({pl}) ريال.','لا يُعرض في المقاطع أي منتج من غير منتجات AVVA CAR.']],
+   ['مدة التنفيذ والمقابل',['يتم التصوير والنشر: ({sched}).','قيمة الحملة: ({fee}).']],
+   ['التزامات الطرف الأول',['تنفيذ التصوير والنشر عن طريق المسوّق ({mk}) وفق ما ورد في هذه الاتفاقية.','اعتماد محتوى المقاطع قبل نشرها.','توجيه عملاء AVVA CAR في مدينة ({city}) إلى المركز ضمن المراكز المقترحة.']],
+   ['التزامات الطرف الثاني (المركز)',['الالتزام التام بأسعار التركيب المذكورة في الإعلان: سيارة صغيرة ({ps}) ريال، سيارة كبيرة ({pl}) ريال، وعدم زيادة أي مبلغ عليها مهما كان السبب، طوال ({keep}).','تقديم الخدمات المذكورة في الإعلان كما هي دون نقص.','استقبال عملاء AVVA CAR وتقديم تجربة عميل ممتازة وتركيب صحيح وفق الأصول الفنية.','إتاحة المركز وسيارات العملاء للتصوير في المواعيد المتفق عليها، بعد موافقة أصحاب السيارات.','عدم بيع أي منتج لعملاء AVVA CAR على أنه من منتجاتها، وعدم استخدام اسمها أو علامتها في غير ما ورد في هذه الاتفاقية إلا بإذن كتابي.','عند وجود أي ملاحظة في المنتج يتواصل المركز مع الطرف الأول مباشرة، دون الرجوع على العميل أو تحميله أي مبالغ إضافية.','أعمال التركيب وضمانها مسؤولية المركز تجاه العميل مباشرة.']],
+   ['الإخلال',['عند زيادة المركز للسعر المعلن أو إخلاله بأي من التزاماته، يحق للطرف الأول حذف المقاطع وإزالة المركز من المراكز المقترحة فوراً، وإبلاغ العملاء بذلك، دون أي تعويض للمركز.']],
+   ['أحكام عامة',GEN]]},
+ custom:{n:'عقد مخصص',d:'تكتب البنود بنفسك',title:'',label:'الطرف الثاني',vars:[],
+  secs:[['موضوع العقد',[]],['التزامات الطرف الأول',[]],['التزامات الطرف الثاني',[]],['المقابل المالي وطريقة الدفع',[]],['مدة العقد',[]],['إنهاء العقد',[]],['أحكام عامة',GEN]]}
+};
+var CUR_T='work';
+function buildTypes(){
+  $('types').innerHTML=Object.keys(T).map(function(k){return '<button type="button" class="ty'+(k===CUR_T?' on':'')+'" data-t="'+k+'"><b>'+T[k].n+'</b><small>'+T[k].d+'</small></button>';}).join('');
+  $('types').querySelectorAll('.ty').forEach(function(b){b.onclick=function(){
+    var dirty=Array.prototype.some.call(document.querySelectorAll('#vars input'),function(i){return i.value.trim();});
+    if(dirty&&!confirm('تغيير نوع العقد بيمسح البيانات والبنود اللي كتبتها. أكمل؟'))return;
+    CUR_T=b.dataset.t;buildTypes();loadType();};});
+}
+function loadType(){
+  var t=T[CUR_T];
+  $('fTitle').value=t.title.replace(/\{(\w+)\}/g,'').replace(/\s*—\s*$/,'');
+  $('fLabel').value=t.label;
+  $('vars').innerHTML=t.vars.map(function(v){return '<div><label class="l"><b>'+v[1]+'</b></label><input class="in" data-k="'+v[0]+'" placeholder="'+esc(v[2]||'')+'" value="'+esc(v[2]||'')+'"></div>';}).join('');
+  $('vars').querySelectorAll('input').forEach(function(i){i.oninput=function(){if(t.title.indexOf('{')>-1)$('fTitle').value=fill(t.title).replace(/\s*—\s*………$/,'');};});
+  var L={};t.vars.forEach(function(v){L[v[0]]=v[1];});
+  $('secs').innerHTML='';t.secs.forEach(function(sc){addSec(sc[0],sc[1].join('\n').replace(/\{(\w+)\}/g,function(m,k){return '['+(L[k]||k)+']';}));});
+  $('prevWrap').innerHTML='';
+}
+function addSec(title,text){
+  var d=document.createElement('div');d.className='sec';
+  d.innerHTML='<div class="sh"><input class="st" maxlength="80" placeholder="عنوان القسم"><button class="ib" type="button" title="حذف القسم">حذف</button></div><textarea placeholder="اكتب كل بند في سطر مستقل…"></textarea>';
+  d.querySelector('.st').value=title||'';d.querySelector('textarea').value=text||'';
+  d.querySelector('.ib').onclick=function(){if(!d.querySelector('textarea').value.trim()||confirm('حذف هذا القسم؟'))d.remove();};
+  $('secs').appendChild(d);return d;
+}
+function vals(){var o={};document.querySelectorAll('#vars input').forEach(function(i){o[i.dataset.k]=i.value.trim();var lb=i.parentNode.querySelector('label b');if(lb)o['L:'+lb.textContent]=i.value.trim();});return o;}
+function fill(str){var v=vals();return str.replace(/\{(\w+)\}/g,function(m,k){return v[k]||'………';}).replace(/\[([^\]]+)\]/g,function(m,k){return ('L:'+k) in v?(v['L:'+k]||'………'):m;});}
+function composeBody(){
+  var out=[];
+  document.querySelectorAll('#secs .sec').forEach(function(d){
+    var title=d.querySelector('.st').value.trim();
+    var lines=d.querySelector('textarea').value.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+    if(!lines.length)return;
+    out.push('## '+(title||'بند')+'\n'+lines.map(function(l){return '- '+fill(l);}).join('\n'));
+  });
+  return out.join('\n');
+}
+
+/* ---------- route ---------- */
+var qs=new URLSearchParams(location.search);
+var K=qs.get('k');
+if(K){initSigner(K);}else{initAdmin();}
+
+/* ================= SIGNER ================= */
+var CUR=null;
+function initSigner(k){
+  $('chip').textContent='توقيع عقد';
+  call({a:'get',t:k,admin:qs.get('v')==='1'}).then(function(j){
+    show('signer');
+    if(!j.contract){ $('sTop').innerHTML='<div class="card" style="margin-top:30px;text-align:center"><h2 style="justify-content:center">الرابط غير صحيح</h2><p class="sub">تأكد من الرابط اللي وصلك، أو تواصل مع من أرسله لك.</p></div>'; return; }
+    renderSigner(j.contract);
+  }).catch(function(){show('signer');$('sTop').innerHTML='<div class="card" style="margin-top:30px;text-align:center"><p class="sub">تعذّر الاتصال، حدّث الصفحة.</p></div>';});
+}
+function renderSigner(c){
+  CUR=c;
+  var top='';
+  if(c.status==='signed'){
+    top='<div class="card noprint done" style="margin-top:22px"><div class="ok">✓</div><h2 style="justify-content:center">العقد موقّع</h2><p class="sub">تم التوقيع في '+esc(fmtD(c.signed_at,true))+'</p><div class="acts" style="justify-content:center"><button class="btn sm" onclick="window.print()">حفظ نسخة PDF / طباعة</button></div></div>';
+  }else if(c.status==='cancelled'){
+    top='<div class="card noprint" style="margin-top:22px;text-align:center"><h2 style="justify-content:center">هذا العقد مُلغى</h2><p class="sub">لم يعد متاحاً للتوقيع.</p></div>';
+  }else{
+    top='<h1 class="noprint">'+esc(c.title)+'</h1><p class="sub noprint">اقرأ العقد كاملاً، ثم عبّ بياناتك ووقّع في الأسفل.</p>';
+  }
+  $('sTop').innerHTML=top;
+  $('sPaper').innerHTML=c.status==='cancelled'?'':paper(c);
+  $('signCard').classList.toggle('hidden',c.status!=='pending');
+  if(c.status==='pending')setupPad();
+}
+var pad,ctx,drawn=0,last=null;
+function setupPad(){
+  pad=$('pad');ctx=pad.getContext('2d');
+  function size(){var r=pad.getBoundingClientRect(),d=Math.max(2,window.devicePixelRatio||1);var img=drawn?pad.toDataURL():null;pad.width=r.width*d;pad.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0A0A0A';
+    if(img){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height);};im.src=img;}}
+  size();window.addEventListener('resize',size);
+  function pt(e){var r=pad.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5};}
+  pad.addEventListener('pointerdown',function(e){e.preventDefault();pad.setPointerCapture(e.pointerId);last=pt(e);$('padPh').classList.add('hidden');ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#0A0A0A';ctx.fill();});
+  pad.addEventListener('pointermove',function(e){if(!last)return;e.preventDefault();var p=pt(e);ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.quadraticCurveTo(last.x,last.y,(last.x+p.x)/2,(last.y+p.y)/2);ctx.lineTo(p.x,p.y);ctx.stroke();drawn+=Math.hypot(p.x-last.x,p.y-last.y);last=p;});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){pad.addEventListener(ev,function(){last=null;});});
+  $('clr').onclick=function(){ctx.clearRect(0,0,pad.width,pad.height);drawn=0;$('padPh').classList.remove('hidden');};
+  $('signBtn').onclick=doSign;
+}
+function trimmed(){ // crop signature to its ink
+  var w=pad.width,h=pad.height,d=ctx.getImageData(0,0,w,h).data,x0=w,y0=h,x1=0,y1=0;
+  for(var y=0;y<h;y+=2)for(var x=0;x<w;x+=2){if(d[(y*w+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}}
+  if(x1<=x0)return pad.toDataURL('image/png');
+  var m=12;x0=Math.max(0,x0-m);y0=Math.max(0,y0-m);x1=Math.min(w,x1+m);y1=Math.min(h,y1+m);
+  var c=document.createElement('canvas');var sc=Math.min(1,700/(x1-x0));c.width=Math.round((x1-x0)*sc);c.height=Math.round((y1-y0)*sc);
+  c.getContext('2d').drawImage(pad,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);return c.toDataURL('image/png');
+}
+var ERR={name:'اكتب اسمك الرباعي (ثلاثة أسماء على الأقل).',idno:'رقم الهوية/الإقامة لازم يكون 10 أرقام ويبدأ بـ 1 أو 2.',phone:'رقم الجوال لازم يكون بصيغة 05xxxxxxxx.',sig:'وقّع داخل المربع أولاً.',agree:'لازم توافق على بنود العقد قبل التوقيع.',already:'هذا العقد موقّع من قبل.',cancelled:'هذا العقد مُلغى.'};
+function doSign(){
+  var e=$('sErr');e.textContent='';
+  var name=$('sName').value.trim(),idno=$('sId').value.trim(),phone=$('sPhone').value.trim();
+  if(name.split(/\s+/).filter(Boolean).length<3){e.textContent=ERR.name;return;}
+  if(drawn<40){e.textContent=ERR.sig;return;}
+  if(!$('sAgree').checked){e.textContent=ERR.agree;return;}
+  var b=$('signBtn');b.disabled=true;b.textContent='جاري التوقيع…';
+  call({a:'sign',t:K,name:name,idno:idno,phone:phone,sig:trimmed(),agree:true}).then(function(j){
+    b.disabled=false;b.textContent='توقيع واعتماد العقد';
+    if(j.ok){renderSigner(j.contract);window.scrollTo({top:0,behavior:'smooth'});return;}
+    e.textContent=ERR[j.error]||'صار خطأ، حاول مرة ثانية.';
+    if(j.error==='already'||j.error==='cancelled')initSigner(K);
+  }).catch(function(){b.disabled=false;b.textContent='توقيع واعتماد العقد';e.textContent='تعذّر الاتصال، حاول مرة ثانية.';});
+}
+
+/* ================= ADMIN ================= */
+var PIN='';
+function initAdmin(){
+  try{PIN=sessionStorage.getItem('avc_pin')||'';}catch(e){}
+  if(PIN){call({a:'login',pin:PIN}).then(function(j){if(j.ok)openAdmin();else{PIN='';show('login');}}).catch(function(){show('login');});}
+  else show('login');
+  $('go').onclick=login;$('pin').onkeydown=function(e){if(e.key==='Enter')login();};
+}
+function login(){
+  var v=$('pin').value.trim();$('err').textContent='';
+  call({a:'login',pin:v}).then(function(j){if(j.ok){PIN=v;try{sessionStorage.setItem('avc_pin',v);}catch(e){}openAdmin();}else $('err').textContent='الرقم السري غير صحيح';}).catch(function(){$('err').textContent='تعذّر الاتصال';});
+}
+function openAdmin(){
+  show('admin');loadList();buildTypes();loadType();$('addSec').onclick=function(){addSec('','').querySelector('.st').focus();};
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});$('vNew').classList.toggle('hidden',b.dataset.v!=='new');$('vList').classList.toggle('hidden',b.dataset.v!=='list');if(b.dataset.v==='list')loadList();};});
+  $('out').onclick=function(){try{sessionStorage.removeItem('avc_pin');}catch(e){}location.reload();};
+  $('prevBtn').onclick=function(){var c=draft();if(!c.title||!c.body){$('cErr').textContent='اكتب عنوان العقد وبنوده أولاً.';return;}$('cErr').textContent='';$('prevWrap').innerHTML=paper(c);$('prevWrap').scrollIntoView({behavior:'smooth'});};
+  $('createBtn').onclick=create;
+  $('againBtn').onclick=function(){$('fName').value='';loadType();$('resCard').classList.add('hidden');$('formCard').classList.remove('hidden');$('prevWrap').innerHTML='';};
+  $('copyBtn').onclick=function(){copy($('resLink').textContent);};
+}
+function draft(){return{title:$('fTitle').value.trim(),party_label:$('fLabel').value.trim(),party_name:$('fName').value.trim(),body:composeBody(),status:'pending',created_at:new Date().toISOString(),ref:'—'};}
+function create(){
+  var c=draft(),e=$('cErr');e.textContent='';
+  if(c.title.length<3){e.textContent='اكتب عنوان العقد.';return;}
+  if(c.body.length<20){e.textContent='اكتب بنود العقد أولاً.';return;}
+  var b=$('createBtn');b.disabled=true;b.textContent='جاري الإنشاء…';
+  call({a:'create',pin:PIN,title:c.title,party_label:c.party_label,party_name:c.party_name,body:c.body}).then(function(j){
+    b.disabled=false;b.textContent='إنشاء العقد وإصدار الرابط';
+    if(!j.ok){e.textContent=j.error==='pin'?'انتهت الجلسة، سجّل دخول من جديد.':'صار خطأ، حاول مرة ثانية.';return;}
+    var link=BASE+'?k='+j.token;
+    $('resRef').textContent='رقم العقد: '+j.ref+(c.party_name?' — '+c.party_name:'');
+    $('resLink').textContent=link;
+    $('waBtn').href='https://wa.me/?text='+encodeURIComponent('السلام عليكم\nهذا رابط '+c.title+' من شركة زخم الرائدة، تفضّل اقرأه ووقّع عليه من الرابط:\n'+link);
+    $('openBtn').href=link+'&v=1';
+    $('formCard').classList.add('hidden');$('resCard').classList.remove('hidden');$('prevWrap').innerHTML='';
+    loadList();window.scrollTo({top:0,behavior:'smooth'});
+  }).catch(function(){b.disabled=false;b.textContent='إنشاء العقد وإصدار الرابط';e.textContent='تعذّر الاتصال.';});
+}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('تم نسخ الرابط ✔');}).catch(function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('تم نسخ الرابط ✔');});}
+function loadList(){
+  call({a:'list',pin:PIN}).then(function(j){
+    var it=j.items||[];var pend=it.filter(function(x){return x.status==='pending';}).length;
+    $('cnt').textContent=it.length?'('+it.length+')':'';
+    if(!it.length){$('list').innerHTML='<div class="empty">ما فيه عقود للحين</div>';return;}
+    $('list').innerHTML=it.map(function(x){
+      var st=x.status==='signed'?'<span class="st s">موقّع ✓</span>':x.status==='cancelled'?'<span class="st c">ملغي</span>':x.opened_at?'<span class="st o">فُتح — بانتظار التوقيع</span>':'<span class="st p">بانتظار التوقيع</span>';
+      var sub=x.ref+' · '+fmtD(x.created_at)+(x.status==='signed'?' · وقّعه: '+esc(x.signer_name):(x.party_name?' · '+esc(x.party_name):''));
+      return '<div class="it"><div class="t"><b>'+esc(x.title)+'</b><small>'+sub+'</small></div>'+st+
+        '<a class="ib" href="'+BASE+'?k='+x.token+'&v=1" target="_blank" rel="noopener">فتح</a>'+
+        (x.status==='pending'?'<button class="ib" data-copy="'+x.token+'">نسخ</button><button class="ib" data-cancel="'+x.token+'">إلغاء</button>':'')+'</div>';
+    }).join('');
+    $('list').querySelectorAll('[data-copy]').forEach(function(b){b.onclick=function(){copy(BASE+'?k='+b.dataset.copy);};});
+    $('list').querySelectorAll('[data-cancel]').forEach(function(b){b.onclick=function(){if(!confirm('متأكد تبغى تلغي هذا العقد؟ الرابط ما راح يشتغل بعدها.'))return;call({a:'cancel',pin:PIN,t:b.dataset.cancel}).then(function(){toast('تم إلغاء العقد');loadList();});};});
+  });
+}
+</script>
+</body>
+</html>
