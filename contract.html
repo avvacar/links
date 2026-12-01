@@ -250,8 +250,8 @@ textarea.in{min-height:340px;resize:vertical;line-height:1.9}
   <!-- ============ ADMIN: login ============ -->
   <section id="login" class="login hidden">
     <h1>العقود <em>الإلكترونية</em></h1>
-    <p>أدخل الرقم السري لإنشاء العقود ومتابعتها</p>
-    <input id="pin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••">
+    <p>أدخل كلمة السر لإنشاء العقود ومتابعتها</p>
+    <input id="pin" class="pin" type="password" maxlength="20" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="كلمة السر" style="font-size:20px;letter-spacing:.18em">
     <button id="go" class="btn">دخول</button>
     <div id="err" class="err"></div>
   </section>
@@ -601,7 +601,7 @@ function initAdmin(){
 }
 function login(){
   var v=$('pin').value.trim();$('err').textContent='';
-  call({a:'login',pin:v}).then(function(j){if(j.ok){PIN=v;try{sessionStorage.setItem('avc_pin',v);}catch(e){}openAdmin();}else $('err').textContent='الرقم السري غير صحيح';}).catch(function(){$('err').textContent='تعذّر الاتصال';});
+  call({a:'login',pin:v}).then(function(j){if(j.ok){PIN=v;try{sessionStorage.setItem('avc_pin',v);}catch(e){}openAdmin();}else $('err').textContent='كلمة السر غير صحيحة';}).catch(function(){$('err').textContent='تعذّر الاتصال';});
 }
 function openAdmin(){
   show('admin');loadList();buildTypes();loadType();$('addSec').onclick=function(){addSec('','').querySelector('.st').focus();};
