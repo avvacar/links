@@ -311,6 +311,11 @@ footer a:hover{color:var(--cyan)}
 .hcard.full{grid-column:1/-1}
 .hcard.h-wa .go{background:#25D366;box-shadow:0 10px 26px -12px rgba(37,211,102,.6)}
 .hcard.h-wa:hover .go{background:#3BE37F}
+.hcard .gos{margin-top:auto;display:flex;gap:10px}
+.hcard .gos .go{flex:1;margin-top:0;text-decoration:none}
+.hcard.h-wa .go.alt,.hcard.h-wa:hover .go.alt{background:transparent;color:#25D366;border:1px solid rgba(37,211,102,.55);box-shadow:none}
+.hcard.h-wa .go.alt:hover{background:rgba(37,211,102,.10)}
+.hcard.h-wa .gos .go:not(.alt):hover{background:#3BE37F}
 .hcard.h-wa .hi svg{animation:waRing 2.8s ease-in-out infinite;transform-origin:50% 50%}
 @keyframes waRing{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-14deg)}80%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}90%{transform:rotate(5deg)}}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#25D366;border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.08);padding:3px 11px;border-radius:999px;width:max-content}
@@ -429,14 +434,17 @@ footer a:hover{color:var(--cyan)}
 
   <section class="help links">
     <div class="hgrid">
-      <a class="hcard h-wa full" id="h-wa" data-t="wa" href="https://wa.me/966599278750?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20AVVA%20CAR" target="_blank" rel="noopener">
+      <div class="hcard h-wa full">
         <span class="art wa"></span>
         <span class="hi"><svg><use href="#i-headset"/></svg></span>
         <b>خدمة العملاء</b>
         <span class="live" id="live"><i></i><span id="livet">متاحون الآن — على مدار الساعة</span></span>
         <p>للاستفسارات، والمساعدة في اختيار المنتج، وإتمام الطلبات الجديدة.</p>
-        <span class="go"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</span>
-      </a>
+        <div class="gos">
+          <a class="go" id="h-wa" data-t="wa" href="https://wa.me/966599278750?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20AVVA%20CAR" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>تواصل عبر واتساب</a>
+          <a class="go alt" id="h-tel" data-t="call" href="tel:+966552387610"><svg><use href="#i-phone"/></svg>اتصال</a>
+        </div>
+      </div>
       <a class="hcard h-sto" data-t="store" href="https://avvacar.com" target="_blank" rel="noopener">
         <span class="art sto"><span class="shade"></span></span>
         <span class="hi"><svg><use href="#i-bag"/></svg></span>
