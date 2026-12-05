@@ -156,6 +156,12 @@ footer b{color:var(--cyan)}
 .exp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 @media(max-width:560px){.exp{grid-template-columns:1fr}}
 
+.owner{margin:-4px 0 10px;font-size:13.5px;color:var(--warn);background:rgba(255,181,71,.07);border:1px solid rgba(255,181,71,.3);border-radius:10px;padding:7px 12px}
+.owner b{color:var(--text)}
+.ack{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;font-size:14px;color:var(--text);cursor:pointer;line-height:1.7}
+.ack input{width:20px;height:20px;margin-top:3px;accent-color:#00D7F9;flex:none}
+.ownerchip{display:inline-block;margin-inline-start:6px;font-size:12px;color:var(--warn);border:1px solid rgba(255,181,71,.4);border-radius:999px;padding:1px 10px}
+
 /* ---- نفس خلفية بوابة «طلبي» ---- */
 .hero{text-align:center;padding:70px 0 60px;position:relative;isolation:isolate;overflow-x:clip}
 .hero::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;
@@ -444,7 +450,7 @@ function renderTicket(t) {
     const el = document.createElement("div");
     el.className = "item" + (prev.length ? " done" : ""); el.id = "it-" + it.key;
     let h = `<div class="badge">${prev.length ? '<svg width="18" height="18"><use href="#i-check"/></svg>' : two(i + 1)}</div><div>
-      <h3>${esc(it.title)}${it.req ? '<span class="req">إلزامي</span>' : '<span class="opt">اختياري</span>'}<small>${kindLabel(it.kind)}</small></h3><p class="d">${esc(it.desc || "")}</p>`;
+      <h3>${esc(it.title)}${it.req ? '<span class="req">إلزامي</span>' : '<span class="opt">اختياري</span>'}<small>${kindLabel(it.kind)}</small></h3><p class="d">${esc(it.desc || "")}</p>${it.key === "registration" && t.owner ? `<div class="owner">يجب أن تكون الاستمارة باسم صاحب الطلب: <b>${esc(t.owner)}</b></div>` : ""}`;
     if (ed) {
       if (it.kind === "text") h += `<div class="txtrow"><input class="t" id="tx-${it.key}" placeholder="اكتب هنا"><button class="btn" data-t="${it.key}">حفظ</button></div>`;
       else h += `<div class="pick"><label><svg width="18" height="18"><use href="#i-up"/></svg>${it.kind === "video" ? "اختر مقطع الفيديو" : it.kind === "photo" ? "اختر الصور" : "اختر الملفات"}<input type="file" multiple accept="${accept(it.kind)}" data-k="${it.key}"></label></div>`;
@@ -459,6 +465,11 @@ function renderTicket(t) {
   $("#tTimeline").classList.toggle("hide", !evs.length || t.status === "draft");
   $("#tTimeline").innerHTML = `<div class="stitle">سجل التذكرة</div><div class="tl">${evs.map(e => `<div>${esc(e.text)}<small>${fdt(e.at)}</small></div>`).join("")}</div>`;
   renderChat(t);
+  const needAck = t.status === "draft" && (t.items || []).some(i => i.key === "registration");
+  let ack = document.getElementById("ackBox");
+  if (!ack) { ack = document.createElement("label"); ack.id = "ackBox"; ack.className = "ack"; $("#tAct").insertBefore(ack, $("#sub")); }
+  ack.innerHTML = `<input type="checkbox" id="ackChk"><span>أقرّ بأن الاستمارة المرفقة باسم صاحب الطلب${t.owner ? ` (<b>${esc(t.owner)}</b>)` : ""}، وأن أي اختلاف يؤدي إلى رفض البلاغ.</span>`;
+  ack.classList.toggle("hide", !needAck);
   $("#sub").classList.toggle("hide", !ed);
   $("#sub").textContent = t.status === "draft" ? "فتح التذكرة" : "إرسال المستندات";
   msg($("#sMsg"), "");
@@ -583,9 +594,11 @@ $("#sub").onclick = async () => {
   if (busy > 0) return msg($("#sMsg"), "انتظر حتى يكتمل رفع جميع الملفات.");
   const missing = (S.ticket.items || []).filter(i => i.req && !((S.ticket.uploaded || {})[i.key] || []).length).map(i => i.title);
   if (missing.length) return msg($("#sMsg"), "لا يمكن الإرسال قبل رفع البنود الإلزامية: " + missing.join("، "));
+  const needAck = S.ticket.status === "draft" && (S.ticket.items || []).some(i => i.key === "registration");
+  if (needAck && !$("#ackChk").checked) return msg($("#sMsg"), "يجب الإقرار بأن الاستمارة المرفقة باسم صاحب الطلب قبل فتح التذكرة.");
   const wasDraft = S.ticket.status === "draft";
   $("#sub").disabled = true; $("#sub").textContent = "جاري الإرسال…";
-  const { status, j } = await call({ action: "submit", ...auth(), ticket: S.ticket.id }).catch(() => ({ status: 0, j: {} }));
+  const { status, j } = await call({ action: "submit", ...auth(), ticket: S.ticket.id, ack: !!(document.getElementById("ackChk") || {}).checked }).catch(() => ({ status: 0, j: {} }));
   $("#sub").disabled = false; $("#sub").textContent = wasDraft ? "فتح التذكرة" : "إرسال المستندات";
   if (status !== 200) return msg($("#sMsg"), j.message || "تعذّر الإرسال، حاول مرة أخرى.");
   $("#dT").textContent = wasDraft ? "تم فتح تذكرتك" : "تم إرسال المستندات";
@@ -619,7 +632,7 @@ function renderAdmin() {
   $("#aList").innerHTML = list.map(t => {
     const items = (t.items || []).map(it => {
       const fs = t.files.filter(f => f.item === it.key);
-      return `<div class="lbl">${esc(it.title)}${it.req ? "" : " (اختياري)"} — ${fs.length ? (it.kind === "text" ? "" : fs.length + " ملف") : '<span style="color:var(--bad)">لم يُرفع</span>'}</div>` +
+      return `<div class="lbl">${esc(it.title)}${it.req ? "" : " (اختياري)"}${it.key === "registration" ? ` <span class="ownerchip">صاحب الطلب: ${esc(t.name || "")}</span>` : ""} — ${fs.length ? (it.kind === "text" ? "" : fs.length + " ملف") : '<span style="color:var(--bad)">لم يُرفع</span>'}</div>` +
         (fs.length ? `<div class="grid">${fs.map(f => {
           if ((f.mime || "").startsWith("text")) return `<div class="th"><div class="tx">${esc(f.name)}</div></div>`;
           const m = (f.mime || "").startsWith("video") ? `<video src="${f.url}" preload="metadata" controls playsinline></video>` : `<a href="${f.url}" target="_blank" rel="noopener" style="padding:0"><img src="${f.url}" loading="lazy" alt=""></a>`;
@@ -688,7 +701,7 @@ function exportPdf(t) {
         (vd.length ? `<div class="note">مقاطع الفيديو لا تُدرج داخل هذا الملف، وهي مرفقة بجودتها الأصلية في ملف «الملفات الأصلية» المضغوط.</div>` : "") +
         (!fs.length ? `<div class="miss">لم يُرفع</div>` : "");
     }
-    return `<div class="item"><div class="h">${esc(it.title)} <span>${it.req ? "إلزامي" : "اختياري"}${fs.length && it.kind !== "text" ? " · " + fs.length + " ملف" : ""}</span></div><div class="b">${b}</div></div>`;
+    return `<div class="item"><div class="h">${esc(it.title)}${it.key === "registration" ? ` — صاحب الطلب: ${esc(t.name || "")}` : ""} <span>${it.req ? "إلزامي" : "اختياري"}${fs.length && it.kind !== "text" ? " · " + fs.length + " ملف" : ""}</span></div><div class="b">${b}</div></div>`;
   }).join("");
   const msgs = (t.messages || []).map(m => `<div class="msg ${m.sender === "admin" ? "a" : "c"}"><div class="h"><span>${m.sender === "admin" ? "الإدارة" : "العميل"}</span><span>${fShort(m.at)}</span></div><div class="b">${m.text ? esc(m.text).replace(/\n/g, "<br>") : ""}${(m.files || []).length ? `<div class="grid" style="margin-top:6px">${m.files.map(f => (f.mime || "").startsWith("video") ? `<div>فيديو: <span dir="ltr">${esc(f.name)}</span></div>` : `<figure><img src="${f.url}"></figure>`).join("")}</div>` : ""}</div></div>`).join("") || `<div class="note">لا توجد مراسلات.</div>`;
   const log = (t.events || []).filter(e => e.kind !== "note" || e.public).map(e => `<tr><td>${fShort(e.at)}</td><td>${esc(e.text)}</td></tr>`).join("");
