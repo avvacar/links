@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVVA CAR — بوابة الشكاوى</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0F'/%3E%3Cpath d='M32 10 51 21v22L32 54 13 43V21z' fill='none' stroke='%2300D7F9' stroke-width='2.5'/%3E%3Cpath d='M22 20l10 15 10-15M32 35v10' fill='none' stroke='%2300D7F9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070B; --bg2:#0A0A0F; --card:#101018; --card2:#14141E; --line:#1E1E2B; --line2:#2A2A3A;
+  --text:#F2F4F6; --muted:#9AA0AE; --dim:#6B7080;
+  --cyan:#00D7F9; --cyan-d:#00A9C4; --cyan-soft:rgba(0,215,249,.08);
+  --ok:#22C58B; --bad:#FF5A6A; --warn:#FFB547; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31zM28 63v34' fill='none' stroke='%2300D7F9' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+body::after{content:"";position:fixed;z-index:-1;width:900px;height:600px;top:-380px;left:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,215,249,.16),transparent);pointer-events:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+.num,.en{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand svg{width:44px;height:44px;filter:drop-shadow(0 0 12px rgba(0,215,249,.35))}
+.word{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:21px;letter-spacing:.14em;direction:ltr}
+.word b{color:var(--cyan);font-weight:700}
+.word small{display:block;font-size:9.5px;letter-spacing:.5em;color:var(--dim);font-weight:400;margin-top:-3px}
+.hero{text-align:center;padding:40px 0 28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(0,215,249,.22);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+h1{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:clamp(26px,6vw,36px);line-height:1.3}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:var(--muted);margin-top:8px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.card+.card{margin-top:14px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input.t,textarea.t{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:12px 14px;outline:none;transition:.2s}
+input.t:focus,textarea.t:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,215,249,.12)}
+input.t.num{text-align:right}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--cyan);color:#041014;font:inherit;font-weight:700;font-size:15.5px;padding:13px 22px;cursor:pointer;transition:.2s;width:100%}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(0,215,249,.45)}
+.msg{margin-top:12px;font-size:14px;font-weight:600}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+.note{display:flex;gap:12px;align-items:flex-start;background:rgba(255,181,71,.07);border:1px solid rgba(255,181,71,.3);border-radius:14px;padding:14px 16px;font-size:14px;color:#F3D9A8}
+.note b{color:var(--warn)}
+.note svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--warn)}
+.item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid rgba(0,215,249,.4);color:var(--cyan);font-family:"Readex Pro",sans-serif;font-weight:700}
+.item.done .badge{background:var(--cyan);color:#041014;border-color:var(--cyan)}
+.item h3{font-size:16px;font-weight:700}
+.item h3 small{font-size:12px;color:var(--dim);font-weight:500;margin-inline-start:6px}
+.item p.d{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px dashed rgba(0,215,249,.5);color:var(--cyan);border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;transition:.2s}
+.pick label:hover{background:var(--cyan-soft)}
+.pick input{display:none}
+.files{margin-top:10px;display:grid;gap:8px}
+.file{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.file .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.file .s{color:var(--dim);font-size:12px}
+.file .st{font-weight:700;font-size:12.5px}
+.file.ok .st{color:var(--ok)} .file.err .st{color:var(--bad)} .file.up .st{color:var(--cyan)}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
+.txtrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.txtrow .btn{width:auto;padding:10px 18px}
+.done-card{text-align:center}
+.done-card .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--cyan-soft);border:1px solid rgba(0,215,249,.4);color:var(--cyan)}
+footer{text-align:center;color:var(--dim);font-size:12.5px;margin-top:28px}
+footer b{color:var(--cyan)}
+.hide{display:none!important}
+/* admin */
+.adm .req{border-top:1px solid var(--line);padding:16px 0}
+.adm .req:first-child{border-top:0}
+.adm h3{font-family:"Readex Pro",sans-serif;font-size:16px}
+.adm .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.adm .th{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+.adm .th img,.adm .th video{width:100%;height:110px;object-fit:cover;display:block;background:#000}
+.adm .th a{color:var(--cyan);display:block;padding:6px 8px;text-decoration:none}
+.adm .th .tx{padding:8px;color:var(--text);font-size:13px;white-space:pre-wrap}
+.adm .lbl{color:var(--muted);font-size:13px;margin-top:10px}
+
+.stitle{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:15px;color:var(--cyan);margin-bottom:12px}
+.types{display:grid;gap:10px}
+.type{display:block;text-align:right;width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;color:var(--text);font:inherit;cursor:pointer;transition:.2s}
+.type:hover{border-color:rgba(0,215,249,.5)}
+.type b{display:block;font-size:15.5px}
+.type span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.type.on{border-color:var(--cyan);background:var(--cyan-soft);box-shadow:0 0 0 3px rgba(0,215,249,.1)}
+.tlist{display:grid;gap:10px;margin-top:14px}
+.trow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:13px 16px;cursor:pointer;text-align:right;color:var(--text);font:inherit;width:100%;transition:.2s}
+.trow:hover{border-color:rgba(0,215,249,.5)}
+.trow .c{text-align:right;font-size:16px;font-family:"Readex Pro",sans-serif;font-weight:700;color:var(--cyan);direction:ltr;unicode-bidi:isolate}
+.trow .s{font-size:13px;margin-top:2px;color:var(--muted)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.pill.new{color:var(--cyan);border-color:rgba(0,215,249,.45);background:var(--cyan-soft)}
+.pill.review{color:#9DB4FF;border-color:rgba(157,180,255,.45)}
+.pill.need_more{color:var(--warn);border-color:rgba(255,181,71,.5);background:rgba(255,181,71,.07)}
+.pill.closed{color:var(--dim)}
+.pill.draft{color:var(--dim);border-style:dashed}
+.req{color:var(--bad);font-size:12px;font-weight:700;margin-inline-start:6px}
+.opt{color:var(--dim);font-size:12px;margin-inline-start:6px}
+.thead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.thead .code{font-family:"Readex Pro",sans-serif;font-size:22px;font-weight:700;color:var(--cyan);direction:ltr}
+.meta{color:var(--muted);font-size:13.5px;margin-top:6px}
+.desc{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap}
+.tl{display:grid;gap:10px}
+.tl div{border-right:2px solid rgba(0,215,249,.4);padding-right:12px;font-size:14px}
+.tl small{display:block;color:var(--dim);font-size:12px}
+.done-card .code{font-family:"Readex Pro",sans-serif;font-size:30px;font-weight:700;color:var(--cyan);margin-top:8px;letter-spacing:.04em}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.filters button.on{color:#041014;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+.at{margin-top:14px}
+.at .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}
+.at .th{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:12px}
+.at .th img,.at .th video{width:100%;height:110px;object-fit:cover;display:block;background:#000}
+.at .th a{color:var(--cyan);display:block;padding:6px 8px;text-decoration:none}
+.at .th .tx{padding:8px;color:var(--text);font-size:13px;white-space:pre-wrap}
+.at .lbl{color:var(--muted);font-size:13px;margin-top:12px}
+.adm-ctl{display:grid;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.adm-ctl select{background:var(--bg2);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:inherit;padding:9px 12px}
+.rq{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+@media(max-width:560px){.rq{grid-template-columns:1fr}}
+.small{font-size:13px;color:var(--muted)}
+
+#aList .card{margin-top:16px}
+#vAdmin .tl div,#vAdmin .lbl{font-size:13.5px}
+
+.chat{display:grid;gap:10px}
+.bub{border:1px solid var(--line2);border-radius:14px;padding:10px 14px;background:var(--bg2);max-width:92%}
+.bub.admin{border-color:rgba(0,215,249,.45);background:var(--cyan-soft);margin-left:auto}
+.bub.customer{margin-right:auto}
+.bub .bh{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.bub.admin .bh b{color:var(--cyan)}
+.bub .bt{white-space:pre-wrap;font-size:14.5px}
+.bub .bf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bub .bf img,.bub .bf video{width:110px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line2);display:block;background:#000}
+.reply{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.ract{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.att{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px dashed rgba(0,215,249,.5);color:var(--cyan);border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px}
+.att input{display:none}
+.closednote{margin-top:14px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px;text-align:center}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:560px){.exp{grid-template-columns:1fr}}
+
+/* ---- نفس خلفية بوابة «طلبي» ---- */
+.hero{text-align:center;padding:70px 0 60px;position:relative;isolation:isolate;overflow-x:clip}
+.hero::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,215,249,.22),rgba(0,215,249,.06) 55%,transparent);pointer-events:none}
+.hero .mark{position:absolute;z-index:-1;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;opacity:.3;
+  filter:drop-shadow(0 0 14px rgba(0,215,249,.8));pointer-events:none;will-change:opacity;backface-visibility:hidden;transform:translateZ(0);animation:breathe 3.2s ease-in-out infinite}
+.hero .glow{position:absolute;z-index:-1;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,215,249,.45),rgba(0,215,249,.12) 55%,transparent);will-change:opacity;transform:translateZ(0);animation:breathe2 3.2s ease-in-out infinite}
+.hero .ring{position:absolute;z-index:-1;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;pointer-events:none;opacity:.75;will-change:transform;backface-visibility:hidden;animation:spin 12s linear infinite}
+@keyframes breathe{0%,100%{opacity:.18}50%{opacity:.62}}
+@keyframes breathe2{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes spin{from{transform:rotate(0) translateZ(0)}to{transform:rotate(360deg) translateZ(0)}}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(7,7,11,.9)}
+.hero p{color:var(--muted);margin-top:10px;font-size:15.5px}
+@media (max-width:560px){.hero .mark{width:330px;height:330px;margin:-165px 0 0 -165px}.hero .glow{width:290px;height:290px;margin:-145px 0 0 -145px}.hero .ring{width:390px;height:390px;margin:-195px 0 0 -195px}.hero::before{width:400px;height:400px}}
+
+.hero.slim .mark,.hero.slim .ring,.hero.slim .glow,.hero.slim::before{display:none}
+
+/* ---- خلفية متحركة ---- */
+body.fx::before{animation:hexdrift 60s linear infinite}
+@keyframes hexdrift{from{background-position:0 0}to{background-position:-56px -194px}}
+body.fx::after{animation:glow 7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.bgfx{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.22;will-change:transform}
+.bgfx .o1{width:340px;height:340px;background:#00D7F9;top:30%;left:-120px;animation:orb1 22s ease-in-out infinite}
+.bgfx .o2{width:280px;height:280px;background:#0A6E80;bottom:-80px;right:-90px;animation:orb2 26s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(120px,-90px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(-110px,-140px)}}
+.bgfx .hx{position:absolute;bottom:-90px;color:#00D7F9;opacity:0;will-change:transform,opacity;animation:rise linear infinite}
+.bgfx .hx svg{width:100%;height:100%;display:block}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.35}80%{opacity:.18}100%{transform:translateY(-115vh) rotate(160deg);opacity:0}}
+.bgfx .sweep{position:absolute;left:0;right:0;height:2px;top:-10px;background:linear-gradient(90deg,transparent,rgba(0,215,249,.55),transparent);box-shadow:0 0 18px rgba(0,215,249,.5);animation:sweep 9s ease-in-out infinite;opacity:.5}
+@keyframes sweep{0%{top:-10px;opacity:0}10%{opacity:.55}60%{opacity:.25}100%{top:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.bgfx *{animation:none!important}}
+
+body.fx .bgfx{display:block}
+
+/* ---- علامة الصح المتحركة ---- */
+#vDone .ic{position:relative;width:84px;height:84px}
+#vDone .ic svg{width:40px;height:40px}
+#vDone .ic.play{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+#vDone .ic.play svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .35s ease-out forwards}
+#vDone .ic.play::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--cyan);animation:ripple 1.6s .3s ease-out infinite}
+#vDone .ic.play::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 30px rgba(0,215,249,.45);animation:breathe2 2.4s .8s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+#vDone .code{animation:fadeup .5s .7s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 64 64">
+  <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="#0A0A0F" stroke="#00D7F9" stroke-width="1.6"/>
+  <path d="M24.5 21.5 32 33" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 21.5 34.5 34" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M21 20 32 36.5 43 20" fill="none" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 36.5v6.5" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 46.5v1.5" stroke="#00D7F9" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hexo" viewBox="0 0 48 48"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol></defs></svg>
+<div class="bgfx" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="sweep"></i>
+  <span class="hx" style="left:8%;width:34px;height:34px;animation-duration:19s;animation-delay:-2s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:24%;width:18px;height:18px;animation-duration:14s;animation-delay:-9s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:41%;width:46px;height:46px;animation-duration:24s;animation-delay:-14s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:58%;width:22px;height:22px;animation-duration:16s;animation-delay:-5s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:74%;width:38px;height:38px;animation-duration:21s;animation-delay:-11s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:90%;width:16px;height:16px;animation-duration:13s;animation-delay:-7s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:66%;width:28px;height:28px;animation-duration:18s;animation-delay:-16s"><svg><use href="#logo"/></svg></span>
+</div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://avvacar.com"><svg><use href="#logo"/></svg>
+      <span class="word">A<b>VV</b>A CAR<small>SMART PPF PROTECTION</small></span></a>
+  </header>
+
+  <section class="hero">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 4 183 52v96l-83 48-83-48V52z" fill="none" stroke="#00D7F9" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1 5"/><path d="M100 14 174 57v86l-74 43-74-43V57z" fill="none" stroke="#00D7F9" stroke-opacity=".18" stroke-width=".5"/></svg>
+    <span class="glow" aria-hidden="true"></span>
+    <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>
+    <span class="kicker"><i></i>بوابة الشكاوى</span>
+    <h1 id="hT">افتح <em>تذكرة</em> بخصوص طلبك</h1>
+    <p id="hP">ارفع بلاغك ومستنداته من مكان واحد، وتابع حالته أولاً بأول.</p>
+  </section>
+
+  <!-- login -->
+  <div class="card" id="vLogin">
+    <div class="row">
+      <div><label class="f" for="ref">رقم الطلب</label><input class="t num" id="ref" inputmode="numeric" autocomplete="off" placeholder="مثال: 123456789"></div>
+      <div><label class="f" for="ph">رقم الجوال المسجّل في الطلب</label><input class="t num" id="ph" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+    </div>
+    <div style="margin-top:16px"><button class="btn" id="go">دخول</button></div>
+    <div class="msg" id="lMsg"></div>
+  </div>
+
+  <!-- home -->
+  <div id="vHome" class="hide">
+    <div class="card">
+      <div id="hello" style="font-weight:700;font-size:16px"></div>
+      <div id="tList" class="tlist"></div>
+      <button class="btn" id="newT" style="margin-top:16px">فتح تذكرة جديدة</button>
+    </div>
+  </div>
+
+  <!-- new ticket -->
+  <div id="vNew" class="hide">
+    <div class="card">
+      <div class="stitle">1. نوع البلاغ</div>
+      <div id="types" class="types"></div>
+    </div>
+    <div class="card">
+      <div class="stitle">2. بيانات التواصل والوصف</div>
+      <label class="f" for="em">البريد الإلكتروني للتواصل والرد على بلاغك</label>
+      <input class="t en" id="em" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" style="text-align:left">
+      <label class="f" for="ds" style="margin-top:14px">وصف المشكلة</label>
+      <textarea class="t" id="ds" rows="4" placeholder="اشرح المشكلة بوضوح: متى ظهرت، وأين، وما الذي حدث."></textarea>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px">
+        <button class="btn ghost" id="back1" style="width:auto">رجوع</button>
+        <button class="btn" id="next">التالي: رفع المستندات</button>
+      </div>
+      <div class="msg" id="nMsg"></div>
+    </div>
+  </div>
+
+  <!-- ticket -->
+  <div id="vTicket" class="hide">
+    <div class="card" id="tHead"></div>
+    <div class="card hide" id="tNote">
+      <div class="note"><svg><use href="#i-warn"/></svg>
+        <div><b>الحد الأقصى لحجم الملف الواحد 50 ميغابايت.</b><br>
+        أي ملف أكبر من ذلك لن يقبله النظام. إذا كان الفيديو كبيراً: صوّره بجودة <span class="en">1080p</span> بدلاً من <span class="en">4K</span>، أو قسّمه إلى أكثر من مقطع وارفعها كلها في نفس البند.</div>
+      </div>
+    </div>
+    <div class="card"><div id="items"></div></div>
+    <div class="card hide" id="tTimeline"></div>
+    <div class="card hide" id="tChat"></div>
+    <div class="card" id="tAct">
+      <button class="btn" id="sub"></button>
+      <div class="msg" id="sMsg"></div>
+      <button class="btn ghost" id="back2" style="margin-top:10px">رجوع إلى تذاكري</button>
+    </div>
+  </div>
+
+  <!-- done -->
+  <div class="card done-card hide" id="vDone">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="dT" style="font-family:'Readex Pro',sans-serif;font-size:20px"></h2>
+    <div id="dCode" class="code num"></div>
+    <p id="dP" style="color:var(--muted);margin-top:6px"></p>
+    <button class="btn ghost" style="margin-top:16px" id="back3">رجوع إلى تذاكري</button>
+  </div>
+
+  <!-- admin -->
+  <div id="vAdmin" class="hide">
+    <div class="card"><div class="filters" id="flt"></div></div>
+    <div id="aList"></div>
+  </div>
+
+  <footer>A<b>VV</b>A CAR · منكم ولكم</footer>
+</div>
+
+<script>
+const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/tickets";
+const MAX = 50 * 1024 * 1024;
+const $ = (s) => document.querySelector(s);
+const V = ["#vLogin", "#vHome", "#vNew", "#vTicket", "#vDone", "#vAdmin"];
+const show = (id) => {
+  V.forEach(v => $(v).classList.toggle("hide", v !== id));
+  // العنوان والوصف يظهران في صفحة الدخول فقط (وفي صفحة الإدارة)
+  const keep = id === "#vLogin" || id === "#vAdmin";
+  $("#hT").classList.toggle("hide", !keep); $("#hP").classList.toggle("hide", !keep);
+  const hero = document.querySelector(".hero"); const login = id === "#vLogin"; hero.style.padding = login ? "" : (id === "#vAdmin" ? "26px 0 22px" : "18px 0 18px"); hero.classList.toggle("slim", !login); document.body.classList.toggle("fx", !login);
+  if (id === "#vDone") { const ic = document.querySelector("#vDone .ic"); ic.classList.remove("play"); void ic.offsetWidth; ic.classList.add("play"); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+const latin = (s) => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mb = (n) => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
+const two = (n) => String(n).padStart(2, "0");
+const fdate = (s) => { try { return new Date(s).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+const fdt = (s) => { try { return new Date(s).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+
+let S = { ref: "", phone: "", data: null, type: null, ticket: null };
+let busy = 0;
+
+async function call(body) {
+  const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch {}
+  return { status: r.status, j };
+}
+const auth = () => ({ ref: S.ref, phone: S.phone });
+const ERR = {
+  invalid_input: "تأكد من رقم الطلب ورقم الجوال.",
+  not_found: "لم نجد طلباً بهذا الرقم ورقم الجوال. تأكد من البيانات.",
+  too_many: "محاولات كثيرة، حاول بعد 15 دقيقة.",
+};
+const msg = (el, t, ok) => { el.className = "msg " + (ok ? "ok" : "bad"); el.textContent = t || ""; };
+
+// ---------- login ----------
+["#ref", "#ph"].forEach(s => $(s).addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); }));
+$("#go").onclick = async () => {
+  const ref = latin($("#ref").value).replace(/\D/g, ""), phone = latin($("#ph").value).replace(/\D/g, "");
+  msg($("#lMsg"), "");
+  if (ref.length < 6 || phone.length < 9) return msg($("#lMsg"), ERR.invalid_input);
+  $("#go").disabled = true; $("#go").textContent = "جاري التحقق…";
+  S.ref = ref; S.phone = phone;
+  const ok = await loadHome();
+  $("#go").disabled = false; $("#go").textContent = "دخول";
+  if (ok !== true) msg($("#lMsg"), ok);
+};
+
+async function loadHome() {
+  const { status, j } = await call({ action: "open", ...auth() }).catch(() => ({ status: 0, j: {} }));
+  if (status !== 200) return ERR[j.error] || "تعذّر الاتصال، حاول مرة أخرى.";
+  S.data = j;
+  $("#hello").innerHTML = `حيّاك الله${j.first_name ? " " + esc(j.first_name) : ""} — طلب رقم <span class="num">${esc(j.ref)}</span>`;
+  const list = (j.tickets || []);
+  $("#tList").innerHTML = list.length
+    ? `<div class="small" style="margin-top:6px">تذاكرك على هذا الطلب:</div>` + list.map(t => `
+      <button class="trow" data-id="${t.id}"><div><div class="c">${esc(t.code || "مسودة")}</div><div class="s">${esc(t.type_title)} · ${fdate(t.at)}</div></div>
+      <span class="pill ${t.status}">${esc(t.status === "draft" ? "لم تُرسل بعد" : t.status_ar)}</span></button>`).join("")
+    : `<div class="small" style="margin-top:6px">لا توجد تذاكر على هذا الطلب.</div>`;
+  $("#tList").querySelectorAll(".trow").forEach(b => b.onclick = () => openTicket(b.dataset.id));
+  show("#vHome");
+  const want = qs.get("t");
+  if (want && !S.autoOpened) { S.autoOpened = true; const hit = list.find(t => t.code === want); if (hit) openTicket(hit.id); }
+  return true;
+}
+
+// ---------- new ticket ----------
+$("#newT").onclick = () => {
+  S.type = null;
+  $("#types").innerHTML = (S.data.types || []).map(t => `<button class="type" data-k="${esc(t.key)}"><b>${esc(t.title)}</b><span>${esc(t.hint || "")}</span></button>`).join("");
+  $("#types").querySelectorAll(".type").forEach(b => b.onclick = () => {
+    S.type = b.dataset.k; $("#types").querySelectorAll(".type").forEach(x => x.classList.toggle("on", x === b));
+  });
+  $("#em").value = S.data.email || ""; $("#ds").value = ""; msg($("#nMsg"), "");
+  show("#vNew");
+};
+$("#back1").onclick = () => show("#vHome");
+$("#next").onclick = async () => {
+  msg($("#nMsg"), "");
+  const email = $("#em").value.trim(), description = $("#ds").value.trim();
+  if (!S.type) return msg($("#nMsg"), "اختر نوع البلاغ.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg($("#nMsg"), "اكتب بريداً إلكترونياً صحيحاً.");
+  if (description.length < 10) return msg($("#nMsg"), "اكتب وصفاً واضحاً للمشكلة.");
+  $("#next").disabled = true;
+  const { status, j } = await call({ action: "create", ...auth(), type: S.type, email, description }).catch(() => ({ status: 0, j: {} }));
+  $("#next").disabled = false;
+  if (status !== 200) return msg($("#nMsg"), j.message || "تعذّر الحفظ، حاول مرة أخرى.");
+  renderTicket(j.ticket);
+};
+
+// ---------- ticket ----------
+async function openTicket(id) {
+  const { status, j } = await call({ action: "view", ...auth(), ticket: id });
+  if (status === 200) renderTicket(j.ticket);
+}
+const kindLabel = (k) => k === "photo" ? "صور" : k === "video" ? "فيديو" : k === "text" ? "نص" : "صور أو فيديو";
+const accept = (k) => k === "photo" ? "image/*" : k === "video" ? "video/*" : "image/*,video/*";
+function fileRow(name, size, cls, st, isText) {
+  return `<div class="file ${cls}"><div><div class="n" ${isText ? 'style="direction:rtl"' : ""}>${esc(name)}</div>${isText ? "" : `<div class="s num">${mb(size || 0)}</div>`}</div><div class="st">${st}</div></div>`;
+}
+
+function renderTicket(t) {
+  S.ticket = t;
+  const ed = t.editable;
+  $("#tHead").innerHTML = `<div class="thead"><div>
+      <div class="small">${t.code ? "رقم التذكرة" : "تذكرة جديدة — لم تُرسل بعد"}</div>
+      ${t.code ? `<div class="code">${esc(t.code)}</div>` : ""}
+      <div class="meta">${esc(t.type_title)} · طلب <span class="num">${esc(S.ref)}</span> · التواصل: <span class="en">${esc(t.email)}</span></div></div>
+      <span class="pill ${t.status}">${esc(t.status === "draft" ? "مسودة" : t.status_ar)}</span></div>
+    ${t.description ? `<div class="desc">${esc(t.description)}</div>` : ""}
+    ${t.status === "draft" ? `<div class="small" style="margin-top:12px">ارفع البنود المطلوبة أدناه، ثم اضغط «فتح التذكرة». البنود المعلّمة بـ <span class="req">إلزامي</span> لا يمكن فتح التذكرة بدونها.</div>` : ""}
+    ${t.status === "need_more" ? `<div class="note" style="margin-top:12px"><svg><use href="#i-warn"/></svg><div><b>طلبت الإدارة مستندات إضافية.</b><br>ارفعها في البنود أدناه ثم اضغط «إرسال المستندات».</div></div>` : ""}`;
+  $("#tNote").classList.toggle("hide", !ed);
+  const box = $("#items"); box.innerHTML = "";
+  (t.items || []).forEach((it, i) => {
+    const prev = (t.uploaded || {})[it.key] || [];
+    const el = document.createElement("div");
+    el.className = "item" + (prev.length ? " done" : ""); el.id = "it-" + it.key;
+    let h = `<div class="badge">${prev.length ? '<svg width="18" height="18"><use href="#i-check"/></svg>' : two(i + 1)}</div><div>
+      <h3>${esc(it.title)}${it.req ? '<span class="req">إلزامي</span>' : '<span class="opt">اختياري</span>'}<small>${kindLabel(it.kind)}</small></h3><p class="d">${esc(it.desc || "")}</p>`;
+    if (ed) {
+      if (it.kind === "text") h += `<div class="txtrow"><input class="t" id="tx-${it.key}" placeholder="اكتب هنا"><button class="btn" data-t="${it.key}">حفظ</button></div>`;
+      else h += `<div class="pick"><label><svg width="18" height="18"><use href="#i-up"/></svg>${it.kind === "video" ? "اختر مقطع الفيديو" : it.kind === "photo" ? "اختر الصور" : "اختر الملفات"}<input type="file" multiple accept="${accept(it.kind)}" data-k="${it.key}"></label></div>`;
+    }
+    h += `<div class="files" id="fl-${it.key}">${prev.map(f => fileRow(f.name, f.size, "ok", it.kind === "text" ? "محفوظ" : "تم الرفع", it.kind === "text")).join("")}</div></div>`;
+    el.innerHTML = h; box.appendChild(el);
+  });
+  if (!(t.items || []).length) box.innerHTML = `<div class="small">لا توجد مستندات مطلوبة لهذا النوع — يكفي الوصف.</div>`;
+  box.querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => { [...inp.files].forEach(f => upload(inp.dataset.k, f)); inp.value = ""; });
+  box.querySelectorAll('button[data-t]').forEach(b => b.onclick = () => saveText(b.dataset.t, b));
+  const evs = (t.events || []);
+  $("#tTimeline").classList.toggle("hide", !evs.length || t.status === "draft");
+  $("#tTimeline").innerHTML = `<div class="stitle">سجل التذكرة</div><div class="tl">${evs.map(e => `<div>${esc(e.text)}<small>${fdt(e.at)}</small></div>`).join("")}</div>`;
+  renderChat(t);
+  $("#sub").classList.toggle("hide", !ed);
+  $("#sub").textContent = t.status === "draft" ? "فتح التذكرة" : "إرسال المستندات";
+  msg($("#sMsg"), "");
+  show("#vTicket");
+}
+
+function markDone(key) {
+  const el = $("#it-" + key); if (!el || el.classList.contains("done")) return;
+  el.classList.add("done"); el.querySelector(".badge").innerHTML = '<svg width="18" height="18"><use href="#i-check"/></svg>';
+}
+
+async function upload(key, f) {
+  const it = S.ticket.items.find(x => x.key === key);
+  const row = document.createElement("div"); $("#fl-" + key).appendChild(row);
+  const set = (cls, st, pct) => {
+    row.className = "file " + cls;
+    row.innerHTML = `<div><div class="n">${esc(f.name)}</div><div class="s num">${mb(f.size)}</div></div><div class="st">${st}</div>` + (pct != null ? `<div class="bar"><i style="width:${pct}%"></i></div>` : "");
+  };
+  const type = (f.type || "").toLowerCase();
+  if (f.size > MAX) return set("err", "مرفوض: أكبر من 50 ميغابايت");
+  if (it.kind === "photo" && !type.startsWith("image/")) return set("err", "مرفوض: هذا البند للصور فقط");
+  if (it.kind === "video" && !type.startsWith("video/")) return set("err", "مرفوض: هذا البند للفيديو فقط");
+  if (!type.startsWith("image/") && !type.startsWith("video/")) return set("err", "مرفوض: صور أو فيديو فقط");
+  busy++; set("up", "جاري التجهيز…", 0);
+  try {
+    const { status, j } = await call({ action: "sign", ...auth(), ticket: S.ticket.id, item: key, name: f.name, size: f.size, mime: type });
+    if (status !== 200) return set("err", "مرفوض: " + (j.message || "تعذّر الرفع"));
+    await new Promise((res, rej) => {
+      const x = new XMLHttpRequest(); x.open("PUT", j.url); x.setRequestHeader("content-type", type);
+      x.upload.onprogress = (e) => { if (e.lengthComputable) set("up", Math.round(e.loaded / e.total * 100) + "%", e.loaded / e.total * 100); };
+      x.onload = () => (x.status >= 200 && x.status < 300) ? res() : rej(x.status === 413 ? "big" : "fail");
+      x.onerror = () => rej("net"); x.send(f);
+    });
+    const c = await call({ action: "confirm", ...auth(), ticket: S.ticket.id, path: j.path });
+    if (c.status !== 200) return set("err", "تعذّر تأكيد الرفع، أعد المحاولة");
+    S.ticket.uploaded = c.j.uploaded || S.ticket.uploaded;
+    set("ok", "تم الرفع"); markDone(key);
+  } catch (e) {
+    set("err", e === "big" ? "مرفوض: أكبر من 50 ميغابايت" : "تعذّر الرفع، تحقق من الاتصال وأعد المحاولة");
+  } finally { busy--; }
+}
+
+async function saveText(key, btn) {
+  const inp = $("#tx-" + key), v = inp.value.trim(); if (!v) return;
+  btn.disabled = true;
+  const { status, j } = await call({ action: "text", ...auth(), ticket: S.ticket.id, item: key, value: v }).catch(() => ({ status: 0, j: {} }));
+  btn.disabled = false;
+  if (status === 200) { $("#fl-" + key).insertAdjacentHTML("beforeend", fileRow(v, 0, "ok", "محفوظ", true)); inp.value = ""; S.ticket.uploaded = j.uploaded || S.ticket.uploaded; markDone(key); }
+}
+
+
+// ---------- conversation (customer side) ----------
+let pend = [];
+function bubble(m, admin) {
+  const who = m.sender === "admin" ? "الإدارة" : (admin ? "العميل" : "أنت");
+  const files = (m.files || []).map(f => f.url
+    ? ((f.mime || "").startsWith("video") ? `<video src="${f.url}" controls playsinline preload="metadata"></video>` : `<a href="${f.url}" target="_blank" rel="noopener"><img src="${f.url}" alt=""></a>`)
+    : `<span class="small">${esc(f.name)}</span>`).join("");
+  return `<div class="bub ${m.sender}"><div class="bh"><b>${who}</b><span>${fdt(m.at)}</span></div>${m.text ? `<div class="bt">${esc(m.text)}</div>` : ""}${files ? `<div class="bf">${files}</div>` : ""}</div>`;
+}
+function renderChat(t) {
+  const box = $("#tChat");
+  if (t.status === "draft") { box.classList.add("hide"); return; }
+  box.classList.remove("hide"); pend = [];
+  const msgs = t.messages || [];
+  let h = `<div class="stitle">المحادثة</div><div class="chat">${msgs.length ? msgs.map(m => bubble(m, false)).join("") : '<div class="small">لا توجد رسائل بعد. ستظهر ردود الإدارة هنا.</div>'}</div>`;
+  if (t.can_reply) {
+    h += `<div class="reply"><textarea class="t" id="rTxt" rows="3" placeholder="اكتب ردك هنا"></textarea>
+      <div class="ract"><label class="att"><svg width="18" height="18"><use href="#i-up"/></svg>إرفاق صور<input type="file" id="rFile" multiple accept="image/*,video/*"></label>
+      <button class="btn" id="rSend" style="width:auto;padding:11px 26px">إرسال الرد</button></div><div class="files" id="rFiles"></div><div class="msg" id="rMsg"></div></div>`;
+  } else {
+    h += `<div class="closednote">هذه التذكرة مغلقة، ولا يمكن الرد عليها. إذا كان لديك موضوع جديد، افتح تذكرة جديدة.</div>`;
+  }
+  box.innerHTML = h;
+  if (!t.can_reply) return;
+  $("#rFile").onchange = () => { [...$("#rFile").files].forEach(upMsg); $("#rFile").value = ""; };
+  $("#rSend").onclick = sendMsg;
+}
+async function upMsg(f) {
+  const row = document.createElement("div"); $("#rFiles").appendChild(row);
+  const set = (cls, st, pct) => { row.className = "file " + cls; row.innerHTML = `<div><div class="n">${esc(f.name)}</div><div class="s num">${mb(f.size)}</div></div><div class="st">${st}</div>` + (pct != null ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""); };
+  const type = (f.type || "").toLowerCase();
+  if (f.size > MAX) return set("err", "مرفوض: أكبر من 50 ميغابايت");
+  if (!type.startsWith("image/") && !type.startsWith("video/")) return set("err", "مرفوض: صور أو فيديو فقط");
+  busy++; set("up", "جاري التجهيز…", 0);
+  try {
+    const { status, j } = await call({ action: "msg_sign", ...auth(), ticket: S.ticket.id, name: f.name, size: f.size, mime: type });
+    if (status !== 200) return set("err", "مرفوض: " + (j.message || "تعذّر الرفع"));
+    await new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open("PUT", j.url); x.setRequestHeader("content-type", type);
+      x.upload.onprogress = (e) => { if (e.lengthComputable) set("up", Math.round(e.loaded / e.total * 100) + "%", e.loaded / e.total * 100); };
+      x.onload = () => (x.status >= 200 && x.status < 300) ? res() : rej(); x.onerror = () => rej(); x.send(f); });
+    pend.push({ path: j.path, name: f.name, size: f.size, mime: type }); set("ok", "جاهز للإرسال");
+  } catch { set("err", "تعذّر الرفع، أعد المحاولة"); } finally { busy--; }
+}
+async function sendMsg() {
+  msg($("#rMsg"), "");
+  if (busy > 0) return msg($("#rMsg"), "انتظر حتى يكتمل رفع الصور.");
+  const text = $("#rTxt").value.trim();
+  if (!text && !pend.length) return msg($("#rMsg"), "اكتب ردك أو أرفق صورة.");
+  $("#rSend").disabled = true;
+  const { status, j } = await call({ action: "msg_send", ...auth(), ticket: S.ticket.id, text, files: pend }).catch(() => ({ status: 0, j: {} }));
+  $("#rSend").disabled = false;
+  if (status !== 200) return msg($("#rMsg"), j.message || "تعذّر الإرسال، حاول مرة أخرى.");
+  renderTicket(j.ticket);
+  setTimeout(() => { const c = document.querySelector("#tChat"); if (c) c.scrollIntoView({ behavior: "smooth" }); }, 250);
+}
+
+// ---------- auto sign-out after 10 minutes without activity ----------
+const IDLE = 10 * 60 * 1000; let lastAct = Date.now();
+["click", "keydown", "touchstart", "scroll", "mousemove"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true }));
+setInterval(() => {
+  if (AK || !S.phone) return;
+  if (Date.now() - lastAct > IDLE && busy === 0) {
+    S = { ref: S.ref, phone: "", data: null, type: null, ticket: null, autoOpened: true };
+    $("#ph").value = ""; show("#vLogin");
+    msg($("#lMsg"), "انتهت الجلسة لعدم النشاط. أدخل رقم جوالك للمتابعة.");
+  }
+}, 30000);
+
+$("#sub").onclick = async () => {
+  msg($("#sMsg"), "");
+  if (busy > 0) return msg($("#sMsg"), "انتظر حتى يكتمل رفع جميع الملفات.");
+  const missing = (S.ticket.items || []).filter(i => i.req && !((S.ticket.uploaded || {})[i.key] || []).length).map(i => i.title);
+  if (missing.length) return msg($("#sMsg"), "لا يمكن الإرسال قبل رفع البنود الإلزامية: " + missing.join("، "));
+  const wasDraft = S.ticket.status === "draft";
+  $("#sub").disabled = true; $("#sub").textContent = "جاري الإرسال…";
+  const { status, j } = await call({ action: "submit", ...auth(), ticket: S.ticket.id }).catch(() => ({ status: 0, j: {} }));
+  $("#sub").disabled = false; $("#sub").textContent = wasDraft ? "فتح التذكرة" : "إرسال المستندات";
+  if (status !== 200) return msg($("#sMsg"), j.message || "تعذّر الإرسال، حاول مرة أخرى.");
+  $("#dT").textContent = wasDraft ? "تم فتح تذكرتك" : "تم إرسال المستندات";
+  $("#dCode").textContent = j.code || "";
+  $("#dP").innerHTML = wasDraft
+    ? `احتفظ برقم التذكرة. أرسلنا تأكيداً إلى بريدك:<br><span class="en" style="color:var(--text)">${esc(S.ticket.email)}</span><br>وسنتواصل معك عليه بإذن الله.`
+    : "ستراجعها الإدارة، ونتواصل معك عبر البريد الإلكتروني بإذن الله.";
+  show("#vDone");
+};
+$("#back2").onclick = () => loadHome();
+$("#back3").onclick = () => loadHome();
+
+const qs = new URLSearchParams(location.search);
+if (qs.get("o")) $("#ref").value = latin(qs.get("o")).replace(/\D/g, "");
+
+// ---------- management: ?admin=KEY ----------
+const AK = qs.get("admin");
+let A = { data: null, filter: "open" };
+async function loadAdmin() {
+  const { status, j } = await call({ action: "admin", key: AK });
+  if (status !== 200) { $("#aList").innerHTML = `<div class="card">الرمز غير صحيح.</div>`; return; }
+  A.data = j; renderAdmin();
+}
+function renderAdmin() {
+  const F = [["open", "المفتوحة"], ["new", "مستلمة"], ["review", "قيد المراجعة"], ["need_more", "مطلوب مستندات"], ["closed", "مغلقة"], ["all", "الكل"]];
+  const ts = A.data.tickets || [];
+  const cnt = (k) => ts.filter(t => k === "all" || (k === "open" ? t.status !== "closed" : t.status === k)).length;
+  $("#flt").innerHTML = F.map(([k, l]) => `<button data-f="${k}" class="${A.filter === k ? "on" : ""}">${l} <span class="num">${cnt(k)}</span></button>`).join("");
+  $("#flt").querySelectorAll("button").forEach(b => b.onclick = () => { A.filter = b.dataset.f; renderAdmin(); });
+  const list = ts.filter(t => A.filter === "all" || (A.filter === "open" ? t.status !== "closed" : t.status === A.filter));
+  $("#aList").innerHTML = list.map(t => {
+    const items = (t.items || []).map(it => {
+      const fs = t.files.filter(f => f.item === it.key);
+      return `<div class="lbl">${esc(it.title)}${it.req ? "" : " (اختياري)"} — ${fs.length ? (it.kind === "text" ? "" : fs.length + " ملف") : '<span style="color:var(--bad)">لم يُرفع</span>'}</div>` +
+        (fs.length ? `<div class="grid">${fs.map(f => {
+          if ((f.mime || "").startsWith("text")) return `<div class="th"><div class="tx">${esc(f.name)}</div></div>`;
+          const m = (f.mime || "").startsWith("video") ? `<video src="${f.url}" preload="metadata" controls playsinline></video>` : `<a href="${f.url}" target="_blank" rel="noopener" style="padding:0"><img src="${f.url}" loading="lazy" alt=""></a>`;
+          return `<div class="th">${m}<a href="${f.url}" target="_blank" rel="noopener">فتح · <span class="num">${mb(f.size || 0)}</span></a></div>`;
+        }).join("")}</div>` : "");
+    }).join("");
+    const evs = (t.events || []).map(e => `<div>${esc(e.text)}${e.public ? "" : " <span class='opt'>(داخلية)</span>"}<small>${fdt(e.at)}</small></div>`).join("");
+    return `<div class="card" id="${esc(t.code)}"><div class="thead"><div>
+        <div class="code" style="font-family:'Readex Pro',sans-serif;font-size:20px;font-weight:700;color:var(--cyan);direction:ltr;text-align:right">${esc(t.code)}</div>
+        <div class="meta">${esc(t.type_title)} · طلب <span class="num">${t.ref}</span> · ${esc(t.name || "")} · <span class="num">0${esc(t.phone || "")}</span><br><span class="en">${esc(t.email)}</span> · ${fdt(t.at)}</div></div>
+        <span class="pill ${t.status}">${esc(t.status_ar)}</span></div>
+      ${t.description ? `<div class="desc">${esc(t.description)}</div>` : ""}
+      <div class="at">${items}</div>
+      ${evs ? `<div class="stitle" style="margin-top:16px">السجل</div><div class="tl">${evs}</div>` : ""}
+      <div class="stitle" style="margin-top:16px">المحادثة</div>
+      <div class="chat">${(t.messages || []).length ? t.messages.map(m => bubble(m, true)).join("") : '<div class="small">لا توجد رسائل.</div>'}</div>
+      ${t.status !== "closed" ? `<div class="reply" data-id="${t.id}"><textarea class="t ra" rows="3" placeholder="اكتب ردك على العميل"></textarea>
+        <button class="btn rs" style="margin-top:8px">إرسال الرد</button><div class="small" style="margin-top:6px">يصل العميل إشعار بالبريد، ويقرأ الرد من البوابة بعد إدخال رقم جواله.</div><div class="msg"></div></div>` : ""}
+      <div class="exp"><button class="btn ghost xp" data-id="${t.id}">تحميل ملف التذكرة (PDF)</button><button class="btn ghost xz" data-id="${t.id}">تحميل الملفات الأصلية (ZIP)</button></div>
+      <div class="adm-ctl" data-id="${t.id}">
+        <label class="f">تغيير الحالة</label>
+        <select class="st">${[["new", "مستلمة"], ["review", "قيد المراجعة"], ["need_more", "مطلوب مستندات إضافية"], ["closed", "مغلقة"]].map(([k, l]) => `<option value="${k}" ${k === t.status ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <label class="f">طلب مستند إضافي من العميل (اختياري)</label>
+        <div class="rq"><input class="t rt" placeholder="عنوان البند، مثال: صورة الرقم التسلسلي"><input class="t rd" placeholder="وصف قصير"><select class="rk"><option value="photo">صور</option><option value="video">فيديو</option><option value="media">صور أو فيديو</option><option value="text">نص</option></select></div>
+        <label class="f">ملاحظة تظهر للعميل في سجل التذكرة (اختياري)</label>
+        <input class="t nt" placeholder="مثال: تمت مراجعة الصور، وسنتواصل معك بالبريد.">
+        <button class="btn sv">حفظ</button><div class="msg"></div>
+      </div></div>`;
+  }).join("") || `<div class="card small">لا توجد تذاكر.</div>`;
+  $("#aList").querySelectorAll(".adm-ctl").forEach(c => c.querySelector(".sv").onclick = async () => {
+    const b = c.querySelector(".sv"); b.disabled = true;
+    const title = c.querySelector(".rt").value.trim();
+    const body = { action: "admin", key: AK, op: "set", id: Number(c.dataset.id), status: c.querySelector(".st").value, note: c.querySelector(".nt").value.trim(),
+      request: title ? [{ title, desc: c.querySelector(".rd").value.trim(), kind: c.querySelector(".rk").value }] : [] };
+    const { status } = await call(body);
+    b.disabled = false;
+    if (status === 200) { await loadAdmin(); } else msg(c.querySelector(".msg"), "تعذّر الحفظ");
+  });
+  $("#aList").querySelectorAll(".reply[data-id]").forEach(r => r.querySelector(".rs").onclick = async () => {
+    const txt = r.querySelector(".ra").value.trim(); if (!txt) return;
+    const b = r.querySelector(".rs"); b.disabled = true; b.textContent = "جاري الإرسال…";
+    const { status } = await call({ action: "admin", key: AK, op: "reply", id: Number(r.dataset.id), text: txt });
+    b.disabled = false; b.textContent = "إرسال الرد";
+    if (status === 200) await loadAdmin(); else msg(r.querySelector(".msg"), "تعذّر الإرسال");
+  });
+  $("#aList").querySelectorAll(".xp").forEach(b => b.onclick = () => exportPdf(A.data.tickets.find(t => t.id === Number(b.dataset.id))));
+  $("#aList").querySelectorAll(".xz").forEach(b => b.onclick = () => exportZip(A.data.tickets.find(t => t.id === Number(b.dataset.id)), b));
+  if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+}
+
+// ---------- export: ticket file (PDF via print) ----------
+const SIG = "data:image/png;base64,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";
+const fFull = (s) => { try { return new Date(s).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+const fShort = (s) => { try { return new Date(s).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+const fDay = (s) => { try { return new Date(s).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+function exportPdf(t) {
+  const o = t.order || {};
+  const items = (t.items || []).map(it => {
+    const fs = t.files.filter(f => f.item === it.key);
+    let b = "";
+    if (it.kind === "text") b = fs.length ? fs.map(f => `<div class="quote">${esc(f.name)}</div><div class="cap">أُدخل: ${fShort(f.at)}</div>`).join("") : `<div class="miss">لم يُدخل</div>`;
+    else {
+      const ph = fs.filter(f => !(f.mime || "").startsWith("video")), vd = fs.filter(f => (f.mime || "").startsWith("video"));
+      b = (ph.length ? `<div class="grid">${ph.map(f => `<figure><img src="${f.url}"><figcaption><span dir="ltr">${esc(f.name)}</span><br>رُفع: ${fShort(f.at)}</figcaption></figure>`).join("")}</div>` : "") +
+        vd.map(f => `<div>ملف فيديو: <span dir="ltr">${esc(f.name)}</span> — الحجم <span dir="ltr">${mb(f.size || 0)}</span> — رُفع: ${fShort(f.at)}</div>`).join("") +
+        (vd.length ? `<div class="note">مقاطع الفيديو لا تُدرج داخل هذا الملف، وهي مرفقة بجودتها الأصلية في ملف «الملفات الأصلية» المضغوط.</div>` : "") +
+        (!fs.length ? `<div class="miss">لم يُرفع</div>` : "");
+    }
+    return `<div class="item"><div class="h">${esc(it.title)} <span>${it.req ? "إلزامي" : "اختياري"}${fs.length && it.kind !== "text" ? " · " + fs.length + " ملف" : ""}</span></div><div class="b">${b}</div></div>`;
+  }).join("");
+  const msgs = (t.messages || []).map(m => `<div class="msg ${m.sender === "admin" ? "a" : "c"}"><div class="h"><span>${m.sender === "admin" ? "الإدارة" : "العميل"}</span><span>${fShort(m.at)}</span></div><div class="b">${m.text ? esc(m.text).replace(/\n/g, "<br>") : ""}${(m.files || []).length ? `<div class="grid" style="margin-top:6px">${m.files.map(f => (f.mime || "").startsWith("video") ? `<div>فيديو: <span dir="ltr">${esc(f.name)}</span></div>` : `<figure><img src="${f.url}"></figure>`).join("")}</div>` : ""}</div></div>`).join("") || `<div class="note">لا توجد مراسلات.</div>`;
+  const log = (t.events || []).filter(e => e.kind !== "note" || e.public).map(e => `<tr><td>${fShort(e.at)}</td><td>${esc(e.text)}</td></tr>`).join("");
+  const now = new Date();
+  const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(t.code)} — ملف تذكرة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:16mm 14mm 16mm}*{box-sizing:border-box}body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#000;font-size:11.5pt;line-height:1.65;margin:0}
+[dir=ltr]{unicode-bidi:isolate}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:10px}
+.co b{font-size:15pt}.co div{font-size:9.5pt;color:#333}.brand{display:flex;align-items:center;gap:8px;font-family:"Readex Pro",sans-serif;font-weight:700;font-size:15pt;letter-spacing:.12em;direction:ltr}.brand i{font-style:normal;color:#00A9C4}
+h1{text-align:center;font-size:17pt;margin:16px 0 2px}.sub{text-align:center;color:#444;font-size:10pt;margin-bottom:14px}
+h2{break-after:avoid;font-size:12.5pt;margin:18px 0 8px;padding:5px 10px;background:#f1f1f1;border-right:4px solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+table.kv{width:100%;border-collapse:collapse}table.kv td{border:1px solid #bbb;padding:6px 10px;vertical-align:top}table.kv td.k{width:30%;background:#f7f7f7;font-weight:600}
+.quote{border:1px solid #bbb;padding:8px 12px;white-space:pre-wrap;background:#fafafa}.cap,figcaption{font-size:8.5pt;color:#333;margin-top:3px}.miss{color:#b00;font-weight:700}
+.item{border:1px solid #ccc;margin-bottom:8px;break-inside:avoid}.item .h{background:#f7f7f7;padding:5px 10px;font-weight:700;display:flex;justify-content:space-between}.item .h span{font-weight:500;color:#444;font-size:9.5pt}.item .b{padding:8px 10px}
+.grid{display:flex;flex-wrap:wrap;gap:8px}figure{margin:0;width:31.5%}figure img{width:100%;height:120px;object-fit:cover;border:1px solid #999;display:block}
+.msg{border:1px solid #ccc;margin-bottom:8px;break-inside:avoid}.msg .h{padding:5px 10px;font-size:9.5pt;font-weight:700;display:flex;justify-content:space-between;-webkit-print-color-adjust:exact;print-color-adjust:exact}.msg.c .h{background:#f1f1f1}.msg.a .h{background:#000;color:#fff}.msg .b{padding:8px 10px}
+table.log{width:100%;border-collapse:collapse;font-size:10pt}table.log th,table.log td{border:1px solid #bbb;padding:5px 8px;text-align:right}table.log th{background:#f1f1f1}
+.note{font-size:9pt;color:#444;margin-top:6px}.sign{margin:22px auto 0;break-inside:avoid;width:60%;text-align:center}.sign .k{text-align:right;font-size:10pt;color:#444}
+.sign .box{border-bottom:1px solid #777;height:105px;display:flex;align-items:flex-end;justify-content:center}.sign img{height:100px}.sign .n{font-weight:700;font-size:13pt;margin-top:6px}.sign small{font-size:10pt}
+.foot{margin-top:14px;border-top:1px solid #ccc;padding-top:6px;font-size:8.5pt;color:#444;text-align:center}</style></head><body>
+<div class="top"><div class="co"><b>شركة زخم الرائدة</b><div>الرقم الوطني الموحد <span dir="ltr">7021155457</span></div><div>المالكة للعلامة التجارية AVVA CAR</div></div>
+<div class="brand"><svg viewBox="0 0 64 64" width="40" height="40"><path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="#0A0A0F" stroke="#00A9C4" stroke-width="1.6"/><path d="M21 20 32 36.5 43 20" fill="none" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 36.5v6.5" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round"/></svg><span>A<i>VV</i>A CAR</span></div></div>
+<h1>ملف تذكرة شكوى</h1><div class="sub">سجل كامل للبلاغ ومستنداته والمراسلات — صادر من بوابة الشكاوى</div>
+<h2>1. بيانات التذكرة</h2><table class="kv"><tr><td class="k">رقم التذكرة</td><td dir="ltr" style="text-align:right">${esc(t.code)}</td></tr><tr><td class="k">نوع البلاغ</td><td>${esc(t.type_title)}</td></tr>
+<tr><td class="k">تاريخ ووقت فتح التذكرة</td><td>${fFull(t.at)} (توقيت السعودية)</td></tr><tr><td class="k">الحالة الحالية</td><td>${esc(t.status_ar)}</td></tr></table>
+<h2>2. بيانات الطلب والعميل</h2><table class="kv"><tr><td class="k">رقم الطلب</td><td dir="ltr" style="text-align:right">${t.ref}</td></tr>
+${o.date ? `<tr><td class="k">تاريخ الطلب</td><td>${fDay(o.date)}</td></tr>` : ""}${(o.items || []).length ? `<tr><td class="k">المنتجات</td><td>${o.items.map(esc).join("<br>")}</td></tr>` : ""}
+${o.delivered ? `<tr><td class="k">تاريخ الاستلام (حسب شركة الشحن)</td><td>${fDay(o.delivered)}</td></tr>` : ""}
+<tr><td class="k">اسم العميل</td><td>${esc(t.name || "")}</td></tr><tr><td class="k">الجوال المسجّل في الطلب</td><td dir="ltr" style="text-align:right">0${esc(t.phone || "")}</td></tr><tr><td class="k">البريد الإلكتروني للتواصل</td><td dir="ltr" style="text-align:right">${esc(t.email)}</td></tr></table>
+<h2>3. وصف العميل للمشكلة (كما كتبه)</h2><div class="quote">${esc(t.description || "")}</div>
+<h2>4. المستندات المرفوعة</h2>${items}
+<h2>5. المراسلات</h2>${msgs}
+<h2>6. سجل الحالات</h2><table class="log"><tr><th>التاريخ والوقت</th><th>الحدث</th></tr>${log}</table>
+<div class="sign"><div class="k">اعتماد الملف</div><div class="box"><img src="${SIG}"></div><div class="n">محمد عبد الغني الجحدلي</div><small>المدير التنفيذي — شركة زخم الرائدة</small></div>
+<div class="foot">صدر هذا الملف من بوابة الشكاوى بتاريخ ${fShort(now)} · جميع الأوقات بتوقيت المملكة العربية السعودية · شركة زخم الرائدة · الرقم الوطني الموحد <span dir="ltr">7021155457</span></div>
+<script>window.onload=()=>{const im=[...document.images];Promise.all(im.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>print(),400));};<\/script></body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) { alert("اسمح للصفحة بفتح نافذة جديدة ثم أعد المحاولة."); return; }
+  w.document.open(); w.document.write(html); w.document.close();
+}
+
+// ---------- export: original files (ZIP) ----------
+async function exportZip(t, btn) {
+  const all = [];
+  (t.items || []).forEach(it => t.files.filter(f => f.item === it.key && f.url).forEach((f, i) => all.push({ url: f.url, name: `${it.title}/${String(i + 1).padStart(2, "0")}_${f.name}` })));
+  (t.messages || []).forEach((m, k) => (m.files || []).forEach((f, i) => f.url && all.push({ url: f.url, name: `المحادثة/${String(k + 1).padStart(2, "0")}_${m.sender === "admin" ? "الإدارة" : "العميل"}_${i + 1}_${f.name}` })));
+  if (!all.length) { alert("لا توجد ملفات."); return; }
+  const old = btn.textContent; btn.disabled = true;
+  try {
+    if (!window.JSZip) await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const zip = new JSZip();
+    for (let i = 0; i < all.length; i++) {
+      btn.textContent = `جاري التحميل ${i + 1} / ${all.length}`;
+      const r = await fetch(all[i].url); zip.file(all[i].name.replace(/[\\:*?"<>|]/g, "_"), await r.blob());
+    }
+    btn.textContent = "جاري تجهيز الملف…";
+    const blob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${t.code}_الملفات_الأصلية.zip`; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  } catch { alert("تعذّر تحميل الملفات. حدّث الصفحة وأعد المحاولة (روابط الملفات صالحة لساعة)."); }
+  btn.disabled = false; btn.textContent = old;
+}
+
+if (AK) {
+  $("#hT").innerHTML = "تذاكر <em>العملاء</em>";
+  $("#hP").textContent = "صفحة الإدارة — روابط الملفات صالحة لمدة ساعة من فتح الصفحة.";
+  show("#vAdmin"); loadAdmin();
+}
+</script>
+</body>
+</html>
