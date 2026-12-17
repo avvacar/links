@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AVVA CAR — بوابة مراكز التركيب</title>
+<meta name="description" content="سجّل مركزك ضمن مراكز التركيب المقترحة لعملاء AVVA CAR.">
+<meta property="og:title" content="AVVA CAR — بوابة مراكز التركيب">
+<meta property="og:description" content="سجّل مركزك ضمن مراكز التركيب المقترحة لعملاء AVVA CAR.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0A0F'/%3E%3Cpath d='M32 10 51 21v22L32 54 13 43V21z' fill='none' stroke='%2300D7F9' stroke-width='2.5'/%3E%3Cpath d='M22 20l10 15 10-15M32 35v10' fill='none' stroke='%2300D7F9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070B; --bg2:#0A0A0F; --card:#101018; --card2:#14141E; --line:#1E1E2B; --line2:#2A2A3A;
+  --text:#F2F4F6; --muted:#9AA0AE; --dim:#6B7080;
+  --cyan:#00D7F9; --cyan-d:#00A9C4; --cyan-soft:rgba(0,215,249,.08);
+  --ok:#22C58B; --bad:#FF5A6A; --warn:#FFB547; --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px;line-height:1.7;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 1 55 16.5v31L28 63 1 47.5v-31zM28 63v34' fill='none' stroke='%2300D7F9' stroke-opacity='.055' stroke-width='1'/%3E%3C/svg%3E");
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+body::after{content:"";position:fixed;z-index:-1;width:900px;height:600px;top:-380px;left:50%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,215,249,.16),transparent);pointer-events:none}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 64px}
+.num,.en{font-family:"Readex Pro",sans-serif;direction:ltr;unicode-bidi:isolate}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand svg{width:44px;height:44px;filter:drop-shadow(0 0 12px rgba(0,215,249,.35))}
+.word{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:21px;letter-spacing:.14em;direction:ltr}
+.word b{color:var(--cyan);font-weight:700}
+.word small{display:block;font-size:9.5px;letter-spacing:.5em;color:var(--dim);font-weight:400;margin-top:-3px}
+.hero{text-align:center;padding:40px 0 28px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--cyan);background:var(--cyan-soft);border:1px solid rgba(0,215,249,.22);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+h1{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:clamp(26px,6vw,36px);line-height:1.3}
+h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:var(--muted);margin-top:8px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.card+.card{margin-top:14px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+input.t,textarea.t{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:12px 14px;outline:none;transition:.2s}
+input.t:focus,textarea.t:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,215,249,.12)}
+input.t.num{text-align:right}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--cyan);color:#041014;font:inherit;font-weight:700;font-size:15.5px;padding:13px 22px;cursor:pointer;transition:.2s;width:100%}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--cyan);border:1px solid rgba(0,215,249,.45)}
+.msg{margin-top:12px;font-size:14px;font-weight:600}
+.msg.bad{color:var(--bad)} .msg.ok{color:var(--ok)}
+.note{display:flex;gap:12px;align-items:flex-start;background:rgba(255,181,71,.07);border:1px solid rgba(255,181,71,.3);border-radius:14px;padding:14px 16px;font-size:14px;color:#F3D9A8}
+.note b{color:var(--warn)}
+.note svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--warn)}
+.item{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0;padding-top:4px}
+.badge{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);border:1px solid rgba(0,215,249,.4);color:var(--cyan);font-family:"Readex Pro",sans-serif;font-weight:700}
+.item.done .badge{background:var(--cyan);color:#041014;border-color:var(--cyan)}
+.item h3{font-size:16px;font-weight:700}
+.item h3 small{font-size:12px;color:var(--dim);font-weight:500;margin-inline-start:6px}
+.item p.d{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px dashed rgba(0,215,249,.5);color:var(--cyan);border-radius:12px;padding:10px 16px;font-weight:600;font-size:14px;transition:.2s}
+.pick label:hover{background:var(--cyan-soft)}
+.pick input{display:none}
+.files{margin-top:10px;display:grid;gap:8px}
+.file{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.file .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:right}
+.file .s{color:var(--dim);font-size:12px}
+.file .st{font-weight:700;font-size:12.5px}
+.file.ok .st{color:var(--ok)} .file.err .st{color:var(--bad)} .file.up .st{color:var(--cyan)}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
+.txtrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.txtrow .btn{width:auto;padding:10px 18px}
+.done-card{text-align:center}
+.done-card .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--cyan-soft);border:1px solid rgba(0,215,249,.4);color:var(--cyan)}
+footer{text-align:center;color:var(--dim);font-size:12.5px;margin-top:28px}
+footer b{color:var(--cyan)}
+.hide{display:none!important}
+/* ---- نفس خلفية بوابة «طلبي» ---- */
+.hero{text-align:center;padding:70px 0 60px;position:relative;isolation:isolate;overflow-x:clip}
+.hero::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,215,249,.22),rgba(0,215,249,.06) 55%,transparent);pointer-events:none}
+.hero .mark{position:absolute;z-index:-1;left:50%;top:50%;width:420px;height:420px;margin:-210px 0 0 -210px;opacity:.3;
+  filter:drop-shadow(0 0 14px rgba(0,215,249,.8));pointer-events:none;will-change:opacity;backface-visibility:hidden;transform:translateZ(0);animation:breathe 3.2s ease-in-out infinite}
+.hero .glow{position:absolute;z-index:-1;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(0,215,249,.45),rgba(0,215,249,.12) 55%,transparent);will-change:opacity;transform:translateZ(0);animation:breathe2 3.2s ease-in-out infinite}
+.hero .ring{position:absolute;z-index:-1;left:50%;top:50%;width:500px;height:500px;margin:-250px 0 0 -250px;pointer-events:none;opacity:.75;will-change:transform;backface-visibility:hidden;animation:spin 12s linear infinite}
+@keyframes breathe{0%,100%{opacity:.18}50%{opacity:.62}}
+@keyframes breathe2{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes spin{from{transform:rotate(0) translateZ(0)}to{transform:rotate(360deg) translateZ(0)}}
+.hero h1,.hero p{text-shadow:0 2px 18px rgba(7,7,11,.9)}
+.hero p{color:var(--muted);margin-top:10px;font-size:15.5px}
+@media (max-width:560px){.hero .mark{width:330px;height:330px;margin:-165px 0 0 -165px}.hero .glow{width:290px;height:290px;margin:-145px 0 0 -145px}.hero .ring{width:390px;height:390px;margin:-195px 0 0 -195px}.hero::before{width:400px;height:400px}}
+
+.hero.slim .mark,.hero.slim .ring,.hero.slim .glow,.hero.slim::before{display:none}
+
+/* ---- خلفية متحركة ---- */
+body.fx::before{animation:hexdrift 60s linear infinite}
+@keyframes hexdrift{from{background-position:0 0}to{background-position:-56px -194px}}
+body.fx::after{animation:glow 7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.12)}}
+.bgfx{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.22;will-change:transform}
+.bgfx .o1{width:340px;height:340px;background:#00D7F9;top:30%;left:-120px;animation:orb1 22s ease-in-out infinite}
+.bgfx .o2{width:280px;height:280px;background:#0A6E80;bottom:-80px;right:-90px;animation:orb2 26s ease-in-out infinite}
+@keyframes orb1{0%,100%{transform:translate(0,0)}50%{transform:translate(120px,-90px)}}
+@keyframes orb2{0%,100%{transform:translate(0,0)}50%{transform:translate(-110px,-140px)}}
+.bgfx .hx{position:absolute;bottom:-90px;color:#00D7F9;opacity:0;will-change:transform,opacity;animation:rise linear infinite}
+.bgfx .hx svg{width:100%;height:100%;display:block}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.35}80%{opacity:.18}100%{transform:translateY(-115vh) rotate(160deg);opacity:0}}
+.bgfx .sweep{position:absolute;left:0;right:0;height:2px;top:-10px;background:linear-gradient(90deg,transparent,rgba(0,215,249,.55),transparent);box-shadow:0 0 18px rgba(0,215,249,.5);animation:sweep 9s ease-in-out infinite;opacity:.5}
+@keyframes sweep{0%{top:-10px;opacity:0}10%{opacity:.55}60%{opacity:.25}100%{top:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,body::after,.bgfx *{animation:none!important}}
+
+body.fx .bgfx{display:block}
+
+/* ---- علامة الصح المتحركة ---- */
+#vDone .ic{position:relative;width:84px;height:84px}
+#vDone .ic svg{width:40px;height:40px}
+#vDone .ic.play{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+#vDone .ic.play svg path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .35s ease-out forwards}
+#vDone .ic.play::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--cyan);animation:ripple 1.6s .3s ease-out infinite}
+#vDone .ic.play::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 30px rgba(0,215,249,.45);animation:breathe2 2.4s .8s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+#vDone .code{animation:fadeup .5s .7s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:56px 0 48px}
+select.t{width:100%;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%2300D7F9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 14px center;border:1px solid var(--line2);border-radius:12px;color:var(--text);font:inherit;font-size:16px;padding:12px 14px 12px 38px;outline:none;appearance:none;-webkit-appearance:none}
+select.t:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,215,249,.12)}
+select.t option{background:#14141E}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.stitle{font-family:"Readex Pro",sans-serif;font-weight:700;font-size:17px;color:var(--cyan);margin-bottom:4px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.fld{margin-top:14px;min-width:0}
+.row>.fld{margin-top:0}.row{margin-top:14px}
+.must::after{content:" *";color:var(--bad)}
+.hint{color:var(--dim);font-size:12.5px;margin-top:5px}
+.fld.err input.t,.fld.err select.t,.fld.err textarea.t{border-color:var(--bad)}
+.fld .e{display:none;color:var(--bad);font-size:13px;font-weight:600;margin-top:5px}
+.fld.err .e{display:block}
+.money{position:relative}.money input{padding-left:52px}.money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px;pointer-events:none}
+.opts{display:grid;gap:8px}
+.op{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.2s;font-size:15px}
+.op:hover{border-color:rgba(0,215,249,.5)}
+.op input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border:1.6px solid var(--dim);border-radius:50%;display:grid;place-items:center}
+.op input:checked{border-color:var(--cyan)}.op input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--cyan)}
+#special:checked::after{content:"✓";width:auto;height:auto;background:none;border-radius:0;color:var(--cyan);font-weight:800;font-size:14px;line-height:1}
+.op:has(input:checked){border-color:var(--cyan);background:var(--cyan-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;border:1px solid var(--line2);background:var(--bg2);border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:var(--muted);transition:.2s}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip:has(input:checked){background:var(--cyan-soft);border-color:var(--cyan);color:var(--cyan);font-weight:700}
+.chip:has(input:focus-visible){outline:2px solid var(--cyan);outline-offset:2px}
+/* خط التقدم: خلايا سداسية من الشعار */
+.rail{display:grid;grid-template-columns:repeat(5,1fr);margin:4px 0 18px;position:relative}
+.rail::before{content:"";position:absolute;top:21px;right:10%;left:10%;height:2px;background:var(--line2)}
+.rail i.fill{position:absolute;top:21px;right:10%;height:2px;width:0;background:var(--cyan);box-shadow:0 0 10px rgba(0,215,249,.6);transition:width .4s}
+.rail button{position:relative;background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;display:grid;justify-items:center;gap:4px;cursor:default;padding:0}
+.rail .hx6{width:42px;height:44px;display:grid;place-items:center;position:relative;font-family:"Readex Pro",sans-serif;font-weight:700;font-size:15px}
+.rail .hx6 svg{position:absolute;inset:0;width:100%;height:100%}
+.rail .hx6 path{fill:var(--bg2);stroke:var(--line2);stroke-width:1.6;transition:.3s}
+.rail .hx6 b{position:relative}
+.rail .on{color:var(--cyan);font-weight:700}.rail .on path{stroke:var(--cyan);fill:#06222A}.rail .on svg{filter:drop-shadow(0 0 8px rgba(0,215,249,.5))}
+.rail .ok{color:var(--text);cursor:pointer}.rail .ok path{fill:var(--cyan);stroke:var(--cyan)}.rail .ok b{color:#041014}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:20px}
+.nav .ghost{width:auto}
+.slot{border-top:1px solid var(--line);padding:16px 0}.slot:first-of-type{border-top:0;padding-top:4px}
+.slot h3{font-size:16px}.slot p{color:var(--muted);font-size:14px;margin:2px 0 10px}
+.ths{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:5px;left:5px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(7,7,11,.82);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.ph .pr{position:absolute;inset:auto 0 0 0;height:5px;background:rgba(255,255,255,.2)}.ph .pr i{display:block;height:100%;width:0;background:var(--cyan);transition:width .2s}
+.ph.ok::after{content:"✓";position:absolute;right:5px;bottom:7px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#04140d;font-weight:800;display:grid;place-items:center;font-size:14px}
+.add{aspect-ratio:1;border:1.5px dashed rgba(0,215,249,.5);border-radius:12px;display:grid;place-items:center;align-content:center;gap:4px;color:var(--cyan);font-weight:600;font-size:13px;cursor:pointer;position:relative}
+.add:hover{background:var(--cyan-soft)}.add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.add svg{width:24px;height:24px}
+.br{border:1px solid var(--line2);border-radius:14px;padding:4px 14px 14px;margin-top:12px;background:var(--bg2)}
+.br .bh{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700}
+.br input.t,.br select.t{background-color:var(--card)}
+.lnk{background:none;border:0;color:var(--cyan);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:6px 0}.lnk.r{color:var(--bad)}
+.terms{display:grid;gap:12px;counter-reset:t;list-style:none}
+.terms li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px}
+.terms li::before{counter-increment:t;content:counter(t);font-family:"Readex Pro",sans-serif;font-weight:700;color:var(--cyan);line-height:1.6}
+.ack{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;cursor:pointer}
+.ack input{width:22px;height:22px;margin-top:2px;accent-color:#00D7F9;flex:none}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14.5px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sum dt{color:var(--muted)}.sum dd{font-weight:600;overflow-wrap:anywhere}
+.need{display:grid;gap:10px;list-style:none;margin:14px 0 20px}
+.need li{display:flex;gap:10px;font-size:15px}.need svg{width:20px;height:20px;color:var(--cyan);flex:none;margin-top:3px}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.pill.new{color:var(--cyan);border-color:rgba(0,215,249,.45);background:var(--cyan-soft)}.pill.review{color:#9DB4FF;border-color:rgba(157,180,255,.45)}
+.pill.need_more{color:var(--warn);border-color:rgba(255,181,71,.5);background:rgba(255,181,71,.07)}.pill.approved{color:var(--ok);border-color:rgba(34,197,139,.5)}.pill.declined{color:var(--muted)}
+.thead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.code{font-family:"Readex Pro",sans-serif;font-size:22px;font-weight:700;color:var(--cyan);direction:ltr;unicode-bidi:isolate;width:fit-content}
+#vDone .code{margin-inline:auto;font-size:32px;margin-top:8px}
+.meta{color:var(--muted);font-size:14px;margin-top:4px}
+.chat{display:grid;gap:10px;margin-top:16px}
+.bub{border:1px solid var(--line2);border-radius:14px;padding:10px 14px;background:var(--bg2);font-size:15px;white-space:pre-wrap}
+.bub.admin{border-color:rgba(0,215,249,.45);background:var(--cyan-soft)}
+.bub small{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-bottom:3px}.bub.admin small b{color:var(--cyan)}
+.flt{display:flex;flex-wrap:wrap;gap:8px}.flt button{background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 15px;font:inherit;font-size:13.5px;cursor:pointer}
+.flt .on{color:#041014;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+.alert{margin-top:12px;border:1px solid rgba(255,181,71,.4);background:rgba(255,181,71,.07);color:#F3D9A8;border-radius:12px;padding:10px 14px;font-size:14px}
+.kv{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:7px 16px;font-size:14.5px;margin-top:14px}.kv dt{color:var(--muted)}.kv dd{font-weight:600;overflow-wrap:anywhere}.kv a,.lst a{color:var(--cyan)}
+.sec{color:var(--cyan);font-weight:700;font-size:14.5px;margin:18px 0 8px}
+.ths a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line2);position:relative}.ths a img{width:100%;height:100%;object-fit:cover}.ths a span{position:absolute;inset:auto 0 0;background:rgba(7,7,11,.8);font-size:11.5px;padding:2px 8px;color:var(--text)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.acts .btn{width:auto;flex:1 1 150px;font-size:14.5px;padding:11px 14px;text-decoration:none}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid rgba(255,90,106,.5)}
+.panel{margin-top:14px;border:1px solid rgba(0,215,249,.3);border-radius:14px;padding:14px}
+.lst{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:14.5px}
+@media(max-width:560px){.row{gap:14px}.card{padding:18px 16px}.rail button{font-size:11.5px}.kv{grid-template-columns:1fr;gap:1px}.kv dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 64 64">
+  <path d="M32 6 54.5 19v26L32 58 9.5 45V19z" fill="#0A0A0F" stroke="#00D7F9" stroke-width="1.6"/>
+  <path d="M24.5 21.5 32 33" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M43 21.5 34.5 34" stroke="#0A6E80" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M21 20 32 36.5 43 20" fill="none" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 36.5v6.5" stroke="#00D7F9" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 46.5v1.5" stroke="#00D7F9" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hexo" viewBox="0 0 48 48"><path d="M24 3 42 13.5v21L24 45 6 34.5v-21z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol></defs></svg>
+<div class="bgfx" aria-hidden="true">
+  <i class="orb o1"></i><i class="orb o2"></i><i class="sweep"></i>
+  <span class="hx" style="left:8%;width:34px;height:34px;animation-duration:19s;animation-delay:-2s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:24%;width:18px;height:18px;animation-duration:14s;animation-delay:-9s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:41%;width:46px;height:46px;animation-duration:24s;animation-delay:-14s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:58%;width:22px;height:22px;animation-duration:16s;animation-delay:-5s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:74%;width:38px;height:38px;animation-duration:21s;animation-delay:-11s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:90%;width:16px;height:16px;animation-duration:13s;animation-delay:-7s"><svg><use href="#hexo"/></svg></span>
+  <span class="hx" style="left:66%;width:28px;height:28px;animation-duration:18s;animation-delay:-16s"><svg><use href="#logo"/></svg></span>
+</div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://avvacar.com"><svg><use href="#logo"/></svg>
+      <span class="word">A<b>VV</b>A CAR<small>SMART PPF PROTECTION</small></span></a>
+  </header>
+  <section class="hero">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 4 183 52v96l-83 48-83-48V52z" fill="none" stroke="#00D7F9" stroke-opacity=".35" stroke-width=".6" stroke-dasharray="1 5"/><path d="M100 14 174 57v86l-74 43-74-43V57z" fill="none" stroke="#00D7F9" stroke-opacity=".18" stroke-width=".5"/></svg>
+    <span class="glow" aria-hidden="true"></span>
+    <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>
+    <span class="kicker"><i></i>بوابة مراكز التركيب</span>
+    <h1 id="hT">سجّل <em>مركزك</em> معنا</h1>
+    <p id="hP">يظهر مركزك لعملاء AVVA CAR في مدينتك عند اختيارهم مركز التركيب.</p>
+  </section>
+
+  <!-- الدخول -->
+  <div id="vHome">
+    <div class="card">
+      <div class="stitle">تسجيل مركز جديد</div>
+      <div class="sub">جهّز هذه البيانات قبل أن تبدأ:</div>
+      <ul class="need">
+        <li><svg><use href="#i-check"/></svg>رابط موقع المركز من خرائط Google</li>
+        <li><svg><use href="#i-check"/></svg>أسعار التركيب للسيارات الصغيرة والكبيرة</li>
+        <li><svg><use href="#i-check"/></svg>عدد الفنيين وجنسياتهم، وبيانات الفروع إن وجدت</li>
+        <li><svg><use href="#i-check"/></svg>صور واضحة للواجهة ومنطقة العمل وأعمال سابقة</li>
+      </ul>
+      <button class="btn" id="bStart">ابدأ التسجيل</button>
+      <p class="hint" style="text-align:center;margin-top:10px">التسجيل مجاني، ومخصص للمراكز المتخصصة في أفلام الحماية والعناية بالسيارات.</p>
+    </div>
+    <div class="card">
+      <div class="stitle">متابعة طلب سابق</div>
+      <div class="row">
+        <div class="fld"><label class="f" for="tCode">رقم الطلب</label><input class="t num" id="tCode" autocomplete="off" inputmode="numeric" placeholder="MC-1001"></div>
+        <div class="fld"><label class="f" for="tPhone">جوال المسؤول</label><input class="t num" id="tPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+      </div>
+      <button class="btn ghost" id="bTrack" style="margin-top:16px">عرض حالة الطلب</button>
+      <div class="msg bad" id="tMsg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- النموذج -->
+  <form id="vForm" class="hide" novalidate>
+    <nav class="rail" id="rail" aria-label="مراحل التسجيل"></nav>
+
+    <div class="card step" data-s="0">
+      <div class="stitle">بيانات المركز</div>
+      <div class="fld" data-f="name"><label class="f must" for="name">اسم المركز كما يظهر على اللوحة</label><input class="t" id="name" maxlength="80" autocomplete="organization"></div>
+      <div class="row">
+        <div class="fld" data-f="city"><label class="f must" for="city">المدينة</label><select class="t" id="city"></select></div>
+        <div class="fld" data-f="district"><label class="f must" for="district">الحي</label><input class="t" id="district" maxlength="80"></div>
+      </div>
+      <div class="fld" data-f="map"><label class="f must" for="map">رابط الموقع من خرائط Google</label><input class="t en" id="map" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/..." style="text-align:left"><div class="hint">افتح مركزك في خرائط Google، ثم «مشاركة»، ثم «نسخ الرابط».</div></div>
+      <div class="fld" data-f="activity"><span class="f must" style="display:block;font-size:13px;color:var(--muted);margin-bottom:6px">نشاط المركز</span>
+        <div class="opts" role="radiogroup" aria-label="نشاط المركز">
+          <label class="op"><input type="radio" name="activity" value="ppf">متخصص في أفلام الحماية والعناية بالسيارات</label>
+          <label class="op"><input type="radio" name="activity" value="detail">عناية وتلميع سيارات مع تركيب أفلام الحماية</label>
+          <label class="op"><input type="radio" name="activity" value="decor">زينة سيارات مع خدمة التركيب</label>
+        </div></div>
+      <div class="row">
+        <div class="fld" data-f="years"><label class="f" for="years">الخبرة في تركيب أفلام الحماية</label><select class="t" id="years"><option value="">اختر</option><option>أقل من سنة</option><option>من سنة إلى 3 سنوات</option><option>من 3 إلى 5 سنوات</option><option>أكثر من 5 سنوات</option></select></div>
+        <div class="fld" data-f="cr"><label class="f" for="cr">رقم السجل التجاري (اختياري)</label><input class="t num" id="cr" inputmode="numeric" maxlength="14" autocomplete="off"></div>
+      </div>
+      <div class="stitle" style="margin-top:24px">التواصل</div>
+      <div class="fld" data-f="person"><label class="f must" for="person">اسم المسؤول</label><input class="t" id="person" maxlength="60" autocomplete="name"></div>
+      <div class="row">
+        <div class="fld" data-f="phone"><label class="f must" for="phone">جوال المسؤول</label><input class="t num" id="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div class="hint">للتواصل مع إدارة AVVA CAR فقط.</div></div>
+        <div class="fld" data-f="pubphone"><label class="f must" for="pubphone">رقم تواصل العملاء</label><input class="t num" id="pubphone" inputmode="tel" placeholder="05xxxxxxxx"><div class="hint">يظهر للعملاء للاتصال والواتساب. <button type="button" class="lnk" id="samePh" style="padding:0;font-size:12.5px">استخدم رقم المسؤول</button></div></div>
+      </div>
+      <div class="fld" data-f="email"><label class="f" for="email">البريد الإلكتروني (اختياري)</label><input class="t en" id="email" type="email" inputmode="email" autocomplete="email" style="text-align:left"></div>
+    </div>
+
+    <div class="card step hide" data-s="1">
+      <div class="stitle">أسعار التركيب</div>
+      <div class="sub">سعر التركيب فقط، لفيلم يحضره العميل معه. تظهر هذه الأسعار للعملاء كما تكتبها.</div>
+      <div class="row">
+        <div class="fld" data-f="clear_s"><label class="f must" for="clear_s">الشفاف — سيارة صغيرة</label><div class="money"><input class="t num" id="clear_s" inputmode="numeric"><span>ريال</span></div></div>
+        <div class="fld" data-f="clear_l"><label class="f must" for="clear_l">الشفاف — سيارة كبيرة</label><div class="money"><input class="t num" id="clear_l" inputmode="numeric"><span>ريال</span></div></div>
+      </div>
+      <div class="row">
+        <div class="fld" data-f="color_s"><label class="f" for="color_s">الملوّن — سيارة صغيرة (اختياري)</label><div class="money"><input class="t num" id="color_s" inputmode="numeric"><span>ريال</span></div></div>
+        <div class="fld" data-f="color_l"><label class="f" for="color_l">الملوّن — سيارة كبيرة (اختياري)</label><div class="money"><input class="t num" id="color_l" inputmode="numeric"><span>ريال</span></div></div>
+      </div>
+      <div class="fld"><label class="op"><input type="checkbox" id="special" style="border-radius:6px">هذه أسعار خاصة لعملاء AVVA CAR</label></div>
+      <div class="fld"><span class="f" style="display:block;font-size:13px;color:var(--muted);margin-bottom:8px">ما الذي يشمله السعر؟</span><div class="chips" id="inc"></div></div>
+      <div class="fld"><label class="f" for="includes_more">خدمات أخرى يشملها السعر (اختياري)</label><input class="t" id="includes_more" maxlength="200"></div>
+      <div class="fld"><label class="f" for="install_warranty">ضمان التركيب من المركز</label><select class="t" id="install_warranty"><option value="">اختر</option><option>لا يوجد</option><option>شهر</option><option>3 أشهر</option><option>6 أشهر</option><option>سنة</option><option>أكثر من سنة</option></select></div>
+    </div>
+
+    <div class="card step hide" data-s="2">
+      <div class="stitle">الفنيون والفروع</div>
+      <div class="row">
+        <div class="fld" data-f="techs"><label class="f must" for="techs">عدد فنيي التركيب</label><input class="t num" id="techs" inputmode="numeric" maxlength="3"></div>
+        <div class="fld" data-f="nat"><label class="f must" for="nat">جنسياتهم</label><input class="t" id="nat" maxlength="120" placeholder="مثال: 2 فلبيني، 1 هندي"></div>
+      </div>
+      <div class="fld" data-f="branches"><span class="f" style="display:block;font-size:13px;color:var(--muted)">هل لديكم فروع أخرى داخل المدينة أو خارجها؟</span><div id="brs"></div>
+        <button type="button" class="btn ghost" id="addBr" style="margin-top:12px">إضافة فرع</button></div>
+      <div class="fld"><label class="f" for="notes">ملاحظات للإدارة (اختياري)</label><textarea class="t" id="notes" rows="3" maxlength="800"></textarea></div>
+    </div>
+
+    <div class="card step hide" data-s="3">
+      <div class="stitle">صور المركز</div>
+      <div class="sub">صور حقيقية من المركز نفسه. لا تُقبل الصور المعدّلة أو المنقولة من الإنترنت.</div>
+      <div id="slots"></div>
+    </div>
+
+    <div class="card step hide" data-s="4">
+      <div class="stitle">المراجعة والإرسال</div>
+      <div class="sub">تأكد من بياناتك، ثم اقرأ الشروط.</div>
+      <dl class="sum" id="sum"></dl>
+      <ol class="terms">
+        <li>المركز متخصص في أفلام الحماية والعناية بالسيارات.</li>
+        <li>منتجات AVVA CAR تُباع حصرياً في منصتها الرسمية، ولا تُباع للمراكز ولا عن طريقها.</li>
+        <li>لا تأخذ AVVA CAR أي رسوم أو عمولة من المركز. الاتفاق والدفع بين العميل والمركز مباشرة.</li>
+        <li>يلتزم المركز بالأسعار المسجلة هنا، ويبلّغ الإدارة قبل أي تغيير عليها.</li>
+        <li>عند ملاحظة أي مشكلة في الرول، يتواصل المركز مع إدارة AVVA CAR مباشرة قبل التركيب، دون الرجوع للعميل.</li>
+        <li>جودة التركيب وضمانه مسؤولية المركز. ضمان AVVA CAR على الرول فقط.</li>
+        <li>المركز جهة مستقلة. التسجيل لا يجعله وكيلاً أو فرعاً أو نقطة بيع، وللإدارة قبول الطلب أو إيقاف عرض المركز.</li>
+      </ol>
+      <label class="ack"><input type="checkbox" id="agree"><span>قرأت الشروط وأوافق عليها، وأقرّ بأن البيانات والصور صحيحة.</span></label>
+    </div>
+
+    <div class="hp" aria-hidden="true"><label>website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="msg bad" id="fMsg" role="alert"></div>
+    <div class="nav"><button type="button" class="btn ghost" id="prev">رجوع</button><button type="submit" class="btn" id="next">التالي</button></div>
+  </form>
+
+  <!-- تم -->
+  <div class="card done-card hide" id="vDone">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 style="font-family:'Readex Pro',sans-serif;font-size:20px">تم استلام طلبك</h2>
+    <div class="code" id="dCode"></div>
+    <p style="color:var(--muted);margin-top:8px">احتفظ برقم الطلب. تراجع الإدارة بياناتك، وتظهر النتيجة هنا عند متابعة الطلب برقمه ورقم جوال المسؤول.</p>
+    <button class="btn" id="dCopy" style="margin-top:18px">نسخ رقم الطلب</button>
+    <button class="btn ghost" id="dHome" style="margin-top:10px">الرجوع للبداية</button>
+  </div>
+
+  <div id="vTrack" class="hide"></div>
+  <div id="vAdmin" class="hide"><div class="card"><div class="flt" id="flt"></div></div><div id="aList"></div></div>
+
+  <footer>A<b>VV</b>A CAR · منكم ولكم</footer>
+</div>
+
+<script>
+const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/centers";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const brand = (s) => esc(s).replace(/AVVA CAR/g, '<bdi dir="ltr" style="white-space:nowrap">A<b style="color:var(--cyan)">VV</b>A CAR</bdi>');
+const fdt = (s) => { try { return new Date(s).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
+const mobile = (v) => { let p = latin(v).replace(/\D/g, ""); if (p.startsWith("00966")) p = p.slice(5); else if (p.startsWith("966")) p = p.slice(3); if (p.startsWith("0")) p = p.slice(1); return /^5\d{8}$/.test(p) ? "0" + p : ""; };
+const intl = (p) => "966" + String(p).replace(/^0/, "");
+const findUrl = (v) => (String(v).match(/https?:\/\/[^\s<>"']+/) || [String(v).trim()])[0].replace(/^http:/, "https:");
+const isMap = (v) => /^https:\/\/(maps\.app\.goo\.gl|goo\.gl|g\.co|share\.google|maps\.apple(\.com)?|(www\.|maps\.)?google\.com(\.sa)?)\//i.test(v);
+
+// نلوّن الاسم بألوان الشعار في كل النصوص الثابتة
+(function paint() {
+  const w = document.createTreeWalker($(".wrap"), NodeFilter.SHOW_TEXT), hits = [];
+  while (w.nextNode()) if (/AVVA CAR/.test(w.currentNode.nodeValue)) hits.push(w.currentNode);
+  hits.forEach(n => { const s = document.createElement("span"); s.innerHTML = brand(n.nodeValue); n.replaceWith(s); });
+})();
+
+async function call(body) {
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    let j = {}; try { j = await r.json(); } catch {}
+    return { status: r.status, j };
+  } catch { return { status: 0, j: { message: "تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى." } }; }
+}
+const V = ["#vHome", "#vForm", "#vDone", "#vTrack", "#vAdmin"];
+function show(id) {
+  V.forEach(v => $(v).classList.toggle("hide", v !== id));
+  const home = id === "#vHome", hero = $(".hero");
+  $("#hT").classList.toggle("hide", !home && id !== "#vAdmin"); $("#hP").classList.toggle("hide", !home);
+  hero.classList.toggle("slim", !home); hero.style.padding = home ? "" : "14px 0 14px"; document.body.classList.toggle("fx", !home);
+  if (id === "#vDone") { const ic = $("#vDone .ic"); ic.classList.remove("play"); void ic.offsetWidth; ic.classList.add("play"); }
+  scrollTo({ top: 0 });
+}
+
+// ---------- المدن ----------
+const CITIES = {
+  "الغربية": ["جدة", "مكة المكرمة", "المدينة المنورة", "الطائف", "ينبع", "رابغ", "القنفذة", "الليث"],
+  "الوسطى": ["الرياض", "الخرج", "بريدة", "عنيزة", "الرس", "المجمعة", "الزلفي", "الدوادمي", "شقراء", "وادي الدواسر"],
+  "الشرقية": ["الدمام", "الخبر", "الظهران", "القطيف", "الجبيل", "الأحساء", "بقيق", "حفر الباطن", "الخفجي"],
+  "الجنوبية": ["أبها", "خميس مشيط", "جازان", "صبيا", "صامطة", "أبو عريش", "نجران", "محايل عسير", "بيشة", "الباحة"],
+  "الشمالية": ["تبوك", "حائل", "عرعر", "سكاكا", "القريات", "رفحاء"],
+};
+const regionOf = (c) => Object.keys(CITIES).find(r => CITIES[r].includes(c)) || "";
+const cityOpts = (v = "") => `<option value="">اختر المدينة</option>` + Object.entries(CITIES).map(([r, l]) => `<optgroup label="${r}">${l.map(c => `<option ${c === v ? "selected" : ""}>${c}</option>`).join("")}</optgroup>`).join("");
+$("#city").innerHTML = cityOpts();
+const INC = ["غسيل تفصيلي", "تلميع خارجي", "تنعيم بالصلصال", "فك الديكورات", "تنظيف داخلي", "نانو للجنوط", "فحص بعد التركيب"];
+$("#inc").innerHTML = INC.map(x => `<label class="chip"><input type="checkbox" value="${x}">${x}</label>`).join("");
+
+// ---------- الفروع ----------
+function addBranch(b = {}) {
+  const el = document.createElement("div"); el.className = "br";
+  el.innerHTML = `<div class="bh"><span></span><button type="button" class="lnk r">حذف</button></div>
+    <div class="row"><div class="fld"><label class="f must">المدينة</label><select class="t bc" aria-label="مدينة الفرع">${cityOpts(b.city)}</select></div>
+    <div class="fld"><label class="f must">الحي</label><input class="t bd" aria-label="حي الفرع" maxlength="80" value="${esc(b.district)}"></div></div>
+    <div class="fld"><label class="f must">رابط الموقع من خرائط Google</label><input class="t en bm" aria-label="رابط موقع الفرع" inputmode="url" style="text-align:left" value="${esc(b.map)}"></div>
+    <div class="fld"><label class="f">رقم الفرع (اختياري)</label><input class="t num bp" aria-label="رقم الفرع" inputmode="tel" placeholder="05xxxxxxxx" value="${esc(b.phone)}"></div>`;
+  $(".lnk", el).onclick = () => { el.remove(); numBr(); save(); };
+  $("#brs").appendChild(el); numBr();
+}
+const numBr = () => { $$(".br").forEach((e, i) => $(".bh span", e).textContent = "الفرع " + (i + 1)); $("#addBr").classList.toggle("hide", $$(".br").length >= 15); };
+$("#addBr").onclick = () => { addBranch(); $$(".br").at(-1).querySelector(".bc").focus(); };
+
+// ---------- جمع البيانات وحفظها على الجهاز ----------
+const TXT = ["name", "city", "district", "map", "years", "cr", "person", "phone", "pubphone", "email", "clear_s", "clear_l", "color_s", "color_l", "includes_more", "install_warranty", "techs", "nat", "notes"];
+function form() {
+  const f = {}; TXT.forEach(k => f[k] = $("#" + k).value.trim());
+  f.map = f.map ? findUrl(f.map) : ""; f.region = regionOf(f.city);
+  f.activity = ($('input[name=activity]:checked') || {}).value || ""; f.special = $("#special").checked; f.agree = $("#agree").checked;
+  f.includes = $$("#inc input:checked").map(x => x.value);
+  f.branches = $$(".br").map(e => { const c = $(".bc", e).value, m = $(".bm", e).value.trim(); return { city: c, region: regionOf(c), district: $(".bd", e).value.trim(), map: m ? findUrl(m) : "", phone: $(".bp", e).value.trim() }; });
+  return f;
+}
+const KEY = "avva-center-form";
+const save = () => { try { const f = form(); delete f.agree; localStorage.setItem(KEY, JSON.stringify(f)); } catch {} };
+(function restore() {
+  let f; try { f = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+  if (!f) return;
+  TXT.forEach(k => { if (f[k]) $("#" + k).value = f[k]; });
+  const r = $(`input[name=activity][value="${/^\w+$/.test(f.activity) ? f.activity : "-"}"]`); if (r) r.checked = true;
+  $("#special").checked = !!f.special; $$("#inc input").forEach(x => x.checked = (f.includes || []).includes(x.value));
+  (f.branches || []).forEach(addBranch);
+})();
+$("#vForm").addEventListener("input", (e) => { const w = e.target.closest(".fld.err"); if (w) w.classList.remove("err"); save(); });
+$("#samePh").onclick = () => { $("#pubphone").value = $("#phone").value; $("#pubphone").closest(".fld").classList.remove("err"); save(); };
+
+// ---------- الصور ----------
+const SLOTS = [
+  { k: "front", t: "واجهة المركز", d: "تظهر فيها لوحة المركز كاملة.", min: 1, max: 2 },
+  { k: "inside", t: "منطقة العمل من الداخل", d: "المكان الذي يتم فيه التركيب.", min: 1, max: 4 },
+  { k: "work", t: "أعمال تركيب سابقة", d: "سيارات ركّبتم لها أفلام حماية.", min: 1, max: 6 },
+  { k: "cr", t: "السجل التجاري", d: "اختياري. للإدارة فقط ولا يظهر للعملاء.", min: 0, max: 1 },
+];
+let pics = []; // {slot, blob, url, path, el}
+const draft = { id: null, token: null };
+// تصغير الصورة على الجهاز قبل الرفع حتى يكون الرفع سريعاً
+async function shrink(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    for (const [side, q] of [[1600, .82], [1400, .7], [1100, .6]]) {
+      const k = Math.min(1, side / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const b = await new Promise(r => c.toBlob(r, "image/jpeg", q));
+      if (b && b.size <= 1500000) return b;
+    }
+    return null;
+  } catch { return null; } finally { URL.revokeObjectURL(url); }
+}
+function picker(box, slot, max, list, onMsg) {
+  const mine = () => list().filter(p => p.slot === slot);
+  const draw = () => {
+    box.innerHTML = "";
+    mine().forEach(p => {
+      const d = document.createElement("div"); d.className = "ph" + (p.path ? " ok" : ""); p.el = d;
+      d.innerHTML = `<img src="${p.url}" alt=""><button type="button" aria-label="حذف الصورة">×</button><div class="pr"><i></i></div>`;
+      $("button", d).onclick = () => { const l = list(); l.splice(l.indexOf(p), 1); URL.revokeObjectURL(p.url); draw(); };
+      box.appendChild(d);
+    });
+    if (mine().length < max) {
+      const a = document.createElement("label"); a.className = "add";
+      a.innerHTML = `<svg><use href="#i-up"/></svg>إضافة<input type="file" accept="image/*" ${max > 1 ? "multiple" : ""} aria-label="إضافة صور">`;
+      $("input", a).onchange = async (e) => {
+        onMsg(""); let failed = 0; const fs = [...e.target.files], room = max - mine().length;
+        for (const f of fs.slice(0, room)) { const b = await shrink(f); if (b) list().push({ slot, blob: b, url: URL.createObjectURL(b) }); else failed++; }
+        draw(); if (failed) onMsg("تعذّر فتح بعض الملفات. اختر صوراً بصيغة JPG أو PNG."); else if (fs.length > room) onMsg(`الحد الأعلى هنا ${max} صور.`);
+      };
+      box.appendChild(a);
+    }
+  };
+  draw();
+}
+$("#slots").innerHTML = SLOTS.map(s => `<div class="slot fld" data-f="${s.k}"><h3 class="${s.min ? "must" : ""}">${s.t}</h3><p>${s.d}${s.max > 1 ? ` حتى ${s.max} صور.` : ""}</p><div class="ths" id="sl-${s.k}"></div></div>`).join("");
+SLOTS.forEach(s => picker($("#sl-" + s.k), s.k, s.max, () => pics, (t) => { const w = $(`[data-f=${s.k}]`); t ? mark(s.k, t) : w.classList.remove("err"); }));
+
+async function uploadAll(list, auth) {
+  for (const p of list) {
+    if (p.path) continue;
+    const { status, j } = await call({ action: "sign", ...auth, slot: p.slot, size: p.blob.size });
+    if (status !== 200) throw j.message || "تعذّر رفع الصور، حاول مرة أخرى.";
+    await new Promise((ok, no) => {
+      const x = new XMLHttpRequest(); x.open("PUT", j.url); x.setRequestHeader("content-type", "image/jpeg");
+      x.upload.onprogress = (e) => { if (e.lengthComputable && p.el) $(".pr i", p.el).style.width = e.loaded / e.total * 100 + "%"; };
+      x.onload = () => x.status < 300 ? ok() : no("تعذّر رفع الصور، حاول مرة أخرى."); x.onerror = () => no("انقطع الاتصال أثناء رفع الصور. حاول مرة أخرى."); x.send(p.blob);
+    });
+    p.path = j.path; if (p.el) p.el.classList.add("ok");
+  }
+}
+
+// ---------- المراحل ----------
+const STEPS = ["المركز", "الأسعار", "الفريق", "الصور", "الإرسال"];
+const FIELD_STEP = { name: 0, city: 0, district: 0, map: 0, activity: 0, cr: 0, person: 0, phone: 0, pubphone: 0, email: 0, clear_s: 1, clear_l: 1, color_s: 1, color_l: 1, techs: 2, nat: 2, branches: 2, front: 3, inside: 3, work: 3, agree: 4 };
+let step = 0, busy = false;
+function mark(f, t) {
+  const w = $(`[data-f="${f}"]`); if (!w) return;
+  let e = $(".e", w); if (!e) { e = document.createElement("div"); e.className = "e"; w.appendChild(e); }
+  e.textContent = t; w.classList.add("err");
+}
+function check(s) {
+  const f = form(), bad = [], need = (k, ok, t) => { if (!ok) bad.push([k, t]); };
+  const pr = (v) => { const n = Number(latin(v).replace(/[^\d]/g, "")); return n >= 300 && n <= 20000; };
+  if (s === 0) {
+    need("name", f.name.length > 1, "اكتب اسم المركز."); need("city", f.city, "اختر المدينة."); need("district", f.district.length > 1, "اكتب اسم الحي.");
+    need("map", isMap(f.map), "ضع رابط الموقع من خرائط Google."); need("activity", f.activity, "حدد نشاط المركز.");
+    need("cr", !f.cr || latin(f.cr).replace(/\D/g, "").length === 10, "رقم السجل يتكون من 10 أرقام.");
+    need("person", f.person.length > 1, "اكتب اسم المسؤول."); need("phone", mobile(f.phone), "اكتب رقم جوال صحيحاً يبدأ بـ 05.");
+    need("pubphone", mobile(f.pubphone), "اكتب رقم جوال صحيحاً يبدأ بـ 05."); need("email", !f.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email), "البريد الإلكتروني غير صحيح.");
+  }
+  if (s === 1) ["clear_s", "clear_l", "color_s", "color_l"].forEach((k, i) => need(k, i < 2 ? pr(f[k]) : !f[k] || pr(f[k]), "اكتب السعر بالريال، مثال: 1500."));
+  if (s === 2) {
+    const n = Number(latin(f.techs).replace(/\D/g, "")); need("techs", n >= 1 && n <= 200, "اكتب عدد الفنيين."); need("nat", f.nat.length > 1, "اكتب جنسيات الفنيين.");
+    need("branches", f.branches.every(b => b.city && b.district && isMap(b.map)), "أكمل بيانات كل فرع: المدينة والحي ورابط الموقع، أو احذفه.");
+  }
+  if (s === 3) SLOTS.forEach(x => need(x.k, pics.filter(p => p.slot === x.k).length >= x.min, "أضف صورة واحدة على الأقل."));
+  $$(`.step[data-s="${s}"] .fld.err`).forEach(e => e.classList.remove("err"));
+  bad.forEach(([k, t]) => mark(k, t));
+  if (bad.length) { const w = $(`[data-f="${bad[0][0]}"]`); w.scrollIntoView({ block: "center", behavior: "smooth" }); const i = $("input:not([type=file]),select", w); if (i) i.focus({ preventScroll: true }); }
+  return !bad.length;
+}
+function go(n, keepMsg) {
+  step = n; $$(".step").forEach(e => e.classList.toggle("hide", Number(e.dataset.s) !== n));
+  $("#rail").innerHTML = `<i class="fill" style="width:${n * 20}%"></i>` + STEPS.map((t, i) => `<button type="button" data-i="${i}" class="${i === n ? "on" : i < n ? "ok" : ""}" ${i === n ? 'aria-current="step"' : ""} ${i > n ? "disabled" : ""}><span class="hx6"><svg viewBox="0 0 42 44"><path d="M21 2 39 12v20L21 42 3 32V12z"/></svg><b>${i + 1}</b></span>${t}</button>`).join("");
+  $$("#rail button").forEach(b => b.onclick = () => { if (!busy && Number(b.dataset.i) < step) go(Number(b.dataset.i)); });
+  $("#next").textContent = n === 4 ? "إرسال الطلب" : "التالي"; if (!keepMsg) $("#fMsg").textContent = "";
+  if (n === 4) summary();
+  scrollTo({ top: $("#rail").getBoundingClientRect().top + scrollY - 12 });
+}
+function summary() {
+  const f = form(), num = (v) => `<span class="num">${esc(Number(latin(v).replace(/\D/g, "")).toLocaleString("en-US"))}</span>`;
+  const rows = [["المركز", esc(f.name)], ["الموقع", esc(`${f.city} — ${f.district}`)], ["المسؤول", `${esc(f.person)} · <span class="num">${mobile(f.phone)}</span>`], ["رقم العملاء", `<span class="num">${mobile(f.pubphone)}</span>`],
+    ["الشفاف", `صغيرة ${num(f.clear_s)} · كبيرة ${num(f.clear_l)} ريال`]];
+  const col = [f.color_s && `صغيرة ${num(f.color_s)}`, f.color_l && `كبيرة ${num(f.color_l)}`].filter(Boolean); if (col.length) rows.push(["الملوّن", col.join(" · ") + " ريال"]);
+  rows.push(["الفنيون", `<span class="num">${esc(latin(f.techs))}</span> · ${esc(f.nat)}`]); if (f.branches.length) rows.push(["الفروع الأخرى", f.branches.map(b => esc(`${b.city} — ${b.district}`)).join("<br>")]);
+  rows.push(["الصور", `<span class="num">${pics.length}</span>`]);
+  $("#sum").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+}
+$("#bStart").onclick = () => { show("#vForm"); go(0); };
+$("#prev").onclick = () => { if (busy) return; step ? go(step - 1) : show("#vHome"); };
+$("#vForm").onsubmit = async (e) => {
+  e.preventDefault(); if (busy) return;
+  if (step < 4) { if (check(step)) go(step + 1); return; }
+  for (let s = 0; s < 4; s++) { $$(".step").forEach(x => x.classList.toggle("hide", Number(x.dataset.s) !== s)); if (!check(s)) { go(s); check(s); return; } }
+  $$(".step").forEach(x => x.classList.toggle("hide", x.dataset.s !== "4"));
+  const M = $("#fMsg"), B = $("#next"); M.textContent = "";
+  if (!$("#agree").checked) { M.textContent = "وافق على الشروط أولاً."; return; }
+  busy = true; B.disabled = true; B.textContent = "جاري إرسال البيانات…";
+  const fail = (t, f) => { busy = false; B.disabled = false; if (f in FIELD_STEP && FIELD_STEP[f] !== 4) { go(FIELD_STEP[f]); mark(f, t); $(`[data-f="${f}"]`).scrollIntoView({ block: "center" }); } else { B.textContent = "إرسال الطلب"; M.textContent = t; } };
+  const s = await call({ action: "start", ...draft, form: form(), website: $("#website").value });
+  if (s.status !== 200) return fail(s.j.message || "تعذّر الإرسال، حاول مرة أخرى.", s.j.field);
+  draft.id = s.j.id; draft.token = s.j.token;
+  try { B.textContent = "جاري رفع الصور…"; await uploadAll(pics, draft); } catch (t) { return fail(String(t)); }
+  B.textContent = "جاري إنهاء الطلب…";
+  const r = await call({ action: "submit", ...draft, paths: pics.map(p => p.path) });
+  if (r.status !== 200) return fail(r.j.message || "تعذّر الإرسال، حاول مرة أخرى.", r.j.field);
+  busy = false; B.disabled = false; $("#dCode").textContent = r.j.code;
+  $("#tCode").value = r.j.code; $("#tPhone").value = mobile($("#phone").value);
+  try { localStorage.removeItem(KEY); } catch {}
+  pics = []; draft.id = draft.token = null; $("#vForm").reset(); $("#brs").innerHTML = "";
+  SLOTS.forEach(x => picker($("#sl-" + x.k), x.k, x.max, () => pics, (t) => { t ? mark(x.k, t) : $(`[data-f=${x.k}]`).classList.remove("err"); }));
+  show("#vDone");
+};
+$("#dCopy").onclick = async () => { const b = $("#dCopy"); try { await navigator.clipboard.writeText($("#dCode").textContent); b.textContent = "تم النسخ"; } catch { b.textContent = $("#dCode").textContent; } setTimeout(() => b.textContent = "نسخ رقم الطلب", 2000); };
+$("#dHome").onclick = () => show("#vHome");
+
+// ---------- المتابعة ----------
+const SAY = {
+  new: "وصل طلبك إلى الإدارة، وسيُراجع بإذن الله.", review: "طلبك قيد المراجعة لدى الإدارة.", need_more: "تحتاج الإدارة إلى استكمال بعض البيانات. التفاصيل في الرسالة أدناه.",
+  approved: "تم قبول مركزك، وأصبح ضمن المراكز المقترحة لعملاء AVVA CAR.", declined: "نشكر لك اهتمامك، ونعتذر عن عدم قبول الطلب في الوقت الحالي.",
+};
+const bubbles = (ms, me) => ms.map(m => `<div class="bub ${m.from}"><small><b>${m.from === "admin" ? "الإدارة" : me}</b><span>${fdt(m.at)}</span></small>${brand(m.text)}${m.photos ? `<div class="hint">مرفقات: ${m.photos}</div>` : ""}</div>`).join("");
+$("#bTrack").onclick = async () => {
+  const b = $("#bTrack"); $("#tMsg").textContent = ""; b.disabled = true; b.textContent = "جاري البحث…";
+  const { status, j } = await call({ action: "track", code: $("#tCode").value, phone: $("#tPhone").value });
+  b.disabled = false; b.textContent = "عرض حالة الطلب";
+  status === 200 ? renderTrack(j.app) : $("#tMsg").textContent = j.message || "تعذّر الاتصال، حاول مرة أخرى.";
+};
+["#tCode", "#tPhone"].forEach(s => $(s).addEventListener("keydown", e => { if (e.key === "Enter") $("#bTrack").click(); }));
+function renderTrack(a) {
+  let more = [];
+  $("#vTrack").innerHTML = `<div class="card"><div class="thead"><div><div class="code">${esc(a.code)}</div><div class="meta">${esc(a.name)} · ${esc(a.city)} · ${fdt(a.at)}</div></div><span class="pill ${a.status}">${esc(a.status_ar)}</span></div>
+    <p style="margin-top:14px;font-weight:600">${brand(SAY[a.status] || "")}</p>${a.messages.length ? `<div class="chat">${bubbles(a.messages, "المركز")}</div>` : ""}
+    ${a.status === "need_more" ? `<div class="fld"><label class="f" for="rTxt">ردك على الإدارة</label><textarea class="t" id="rTxt" rows="4" maxlength="1500"></textarea></div><div class="fld"><div class="ths" id="rPics"></div></div><div class="msg bad" id="rMsg" role="alert"></div><button class="btn" id="rSend" style="margin-top:14px">إرسال الرد</button>` : ""}
+    <button class="btn ghost" id="tBack" style="margin-top:14px">رجوع</button></div>`;
+  show("#vTrack"); $("#tBack").onclick = () => show("#vHome");
+  if (a.status !== "need_more") return;
+  picker($("#rPics"), "extra", 6, () => more, t => $("#rMsg").textContent = t);
+  $("#rSend").onclick = async () => {
+    const text = $("#rTxt").value.trim(), b = $("#rSend"), auth = { id: a.id, token: a.token };
+    if (!text && !more.length) return $("#rMsg").textContent = "اكتب ردك أو أرفق صورة.";
+    b.disabled = true; b.textContent = "جاري الإرسال…"; let err = "";
+    try { await uploadAll(more, auth); const r = await call({ action: "reply", ...auth, text, paths: more.map(p => p.path) }); if (r.status === 200) return renderTrack(r.j.app); err = r.j.message || "تعذّر الإرسال، حاول مرة أخرى."; } catch (t) { err = String(t); }
+    b.disabled = false; b.textContent = "إرسال الرد"; $("#rMsg").textContent = err;
+  };
+}
+
+// ---------- الإدارة: #admin=KEY ----------
+const AK = (location.hash.match(/admin=([\w-]+)/) || [])[1];
+const ACT = { ppf: "متخصص في أفلام الحماية والعناية بالسيارات", detail: "عناية وتلميع سيارات مع تركيب أفلام الحماية", decor: "زينة سيارات مع خدمة التركيب" };
+const SLOT_T = { front: "الواجهة", inside: "منطقة العمل", work: "أعمال سابقة", cr: "السجل التجاري", extra: "إضافية" };
+let A = [], F = "open";
+const adm = (b) => call({ action: "admin", key: AK, ...b });
+// نص السعر كما يظهر للعملاء في بوابة «طلبي»
+function priceNote(d) {
+  const p = (s, l) => s && l && s === l ? `${s} ريال لجميع الأحجام` : [s && `السيارات الصغيرة ${s} ريال`, l && `السيارات الكبيرة ${l} ريال`].filter(Boolean).join(" · ");
+  const col = p(d.color_s, d.color_l), inc = [...(d.includes || []), d.includes_more].filter(Boolean).join(" + ");
+  return (d.special ? "أسعار خاصة لعملاء AVVA CAR: " : "") + (col ? `الشفاف: ${p(d.clear_s, d.clear_l)} — الملوّن: ${col}` : p(d.clear_s, d.clear_l)) + (inc ? ` · شامل ${inc}` : "");
+}
+async function loadAdmin() {
+  const { status, j } = await adm({ op: "list" });
+  if (status !== 200) { $("#flt").innerHTML = ""; $("#aList").innerHTML = `<div class="card" style="margin-top:14px">${status === 404 ? "رابط الإدارة غير صحيح." : status === 429 ? "محاولات كثيرة، حاول بعد 15 دقيقة." : "تعذّر الاتصال، أعد فتح الصفحة."}</div>`; return; }
+  A = j.apps; renderAdmin();
+}
+function renderAdmin() {
+  const T = [["open", "بانتظار قرارك"], ["need_more", "بانتظار المركز"], ["approved", "مقبولة"], ["declined", "معتذر عنها"], ["all", "الكل"]];
+  const inF = (a, k) => k === "all" || (k === "open" ? ["new", "review"].includes(a.status) : a.status === k);
+  $("#flt").innerHTML = T.map(([k, l]) => `<button data-k="${k}" class="${k === F ? "on" : ""}">${l} <span class="num">${A.filter(a => inF(a, k)).length}</span></button>`).join("");
+  $$("#flt button").forEach(b => b.onclick = () => { F = b.dataset.k; renderAdmin(); });
+  const list = A.filter(a => inF(a, F));
+  $("#aList").innerHTML = list.length ? list.map(card).join("") : `<div class="card" style="margin-top:14px;color:var(--muted)">لا توجد طلبات هنا.</div>`;
+  list.forEach(a => wire(a, $("#app-" + a.id)));
+}
+function card(a) {
+  const d = a.data, ph = (p) => `<span class="num">${esc(p)}</span>`;
+  const kv = [["النشاط", esc(ACT[d.activity])], ["الخبرة", esc(d.years)], ["السجل التجاري", d.cr && ph(d.cr)], ["المسؤول", `${esc(d.person)} · ${ph(a.phone)}`], ["رقم العملاء", ph(d.pubphone)], ["البريد", d.email && `<span class="en">${esc(d.email)}</span>`],
+    ["الشفاف", `صغيرة ${ph(d.clear_s)} · كبيرة ${ph(d.clear_l)} ريال`], ["الملوّن", (d.color_s || d.color_l) && `صغيرة ${ph(d.color_s ?? "—")} · كبيرة ${ph(d.color_l ?? "—")} ريال`], ["أسعار خاصة لعملائنا", d.special ? "نعم" : "لا"],
+    ["يشمل السعر", esc([...(d.includes || []), d.includes_more].filter(Boolean).join("، "))], ["ضمان التركيب", esc(d.install_warranty)], ["الفنيون", `${ph(d.techs)} · ${esc(d.nat)}`],
+    ["الفروع", (d.branches || []).map(b => `<a href="${esc(b.map)}" target="_blank" rel="noopener">${esc(b.city)} — ${esc(b.district)}</a>${b.phone ? " · " + ph(b.phone) : ""}`).join("<br>")], ["ملاحظات المركز", esc(d.notes).replace(/\n/g, "<br>")]].filter(x => x[1]);
+  const open = a.status !== "approved";
+  return `<div class="card" id="app-${a.id}" style="margin-top:14px"><div class="thead"><div><div style="font-size:19px;font-weight:700">${esc(a.center_name)}</div><div class="meta"><span class="num">${esc(a.code)}</span> · ${esc(a.city)} — ${esc(d.district)} · ${fdt(a.submitted_at)}</div></div><span class="pill ${a.status}">${esc(a.status_ar)}</span></div>
+    ${d.activity === "decor" ? `<div class="alert">نشاطه زينة سيارات، وهذا لا يطابق شرط القبول.</div>` : ""}${a.dup.length ? `<div class="alert">الرقم أو الموقع مسجل مسبقاً في قائمتك: ${a.dup.map(esc).join("، ")}</div>` : ""}
+    <dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+    <div class="sec">الصور</div><div class="ths">${a.photos.map(p => p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(p.url)}" alt="${SLOT_T[p.slot]}"><span>${SLOT_T[p.slot]}</span></a>` : "").join("")}</div>
+    ${a.messages.length ? `<div class="sec">المراسلات</div><div class="chat" style="margin-top:0">${bubbles(a.messages, "المركز")}</div>` : ""}
+    ${a.listed.length ? `<div class="sec">في بوابة «طلبي»</div>${a.listed.map(c => `<div class="lst"><span>${esc(c.name)} — ${c.active ? "ظاهر للعملاء" : "مخفي"}</span><button class="lnk ${c.active ? "r" : ""} tg" data-c="${c.id}" data-a="${c.active ? 0 : 1}">${c.active ? "إخفاء" : "إظهار"}</button></div>`).join("")}` : ""}
+    <div class="fld"><label class="f">ملاحظة داخلية لا يراها المركز</label><textarea class="t nt" rows="2" maxlength="1500">${esc(a.internal_note)}</textarea><button class="lnk ns">حفظ الملاحظة</button></div>
+    <div class="acts"><a class="btn ghost" href="${esc(d.map)}" target="_blank" rel="noopener">موقع المركز</a><a class="btn ghost" href="https://wa.me/${intl(a.phone)}" target="_blank" rel="noopener">واتساب المسؤول</a></div>
+    ${open ? `<div class="acts"><button class="btn" data-p="approve">قبول</button>${a.status !== "declined" ? `<button class="btn ghost" data-p="need_more">طلب استكمال</button><button class="btn bad" data-p="declined">اعتذار</button>` : ""}</div>` : ""}
+    <div class="pn"></div><div class="msg bad" role="alert"></div></div>`;
+}
+function wire(a, el) {
+  const M = $(":scope > .msg", el), pn = $(".pn", el);
+  const run = async (b, body) => { M.textContent = ""; b.disabled = true; const { status, j } = await adm({ id: a.id, ...body }); b.disabled = false; if (status === 200) { await loadAdmin(); return true; } M.textContent = j.message || "تعذّر الحفظ، حاول مرة أخرى."; };
+  $(".ns", el).onclick = async (e) => { const b = e.target; b.disabled = true; const { status } = await adm({ op: "note", id: a.id, text: $(".nt", el).value }); b.disabled = false; a.internal_note = $(".nt", el).value; b.textContent = status === 200 ? "تم الحفظ" : "تعذّر الحفظ"; setTimeout(() => b.textContent = "حفظ الملاحظة", 2000); };
+  $$(".tg", el).forEach(b => b.onclick = () => run(b, { op: "toggle", center_id: Number(b.dataset.c), active: b.dataset.a === "1" }));
+  $$("[data-p]", el).forEach(b => b.onclick = () => {
+    const k = b.dataset.p; M.textContent = "";
+    if (k !== "approve") {
+      pn.innerHTML = `<div class="panel"><label class="f">${k === "declined" ? "رسالة للمركز (اختياري)" : "ما المطلوب من المركز؟"}</label><textarea class="t" rows="3" maxlength="1500"></textarea><div class="hint">تظهر للمركز عند متابعة طلبه.</div><button class="btn ${k === "declined" ? "bad" : ""}" style="margin-top:12px">${k === "declined" ? "تأكيد الاعتذار" : "إرسال الطلب للمركز"}</button></div>`;
+      $(".btn", pn).onclick = (e) => run(e.target, { op: "status", status: k, text: $("textarea", pn).value });
+      $("textarea", pn).focus(); return;
+    }
+    const d = a.data, note = priceNote(d);
+    const locs = [{ name: `${a.center_name} — ${d.district}`, city: a.city, phone: d.pubphone, map: d.map }, ...(d.branches || []).map(x => ({ name: `${a.center_name} — ${x.district}`, city: x.city, phone: x.phone || d.pubphone, map: x.map }))];
+    pn.innerHTML = `<div class="panel"><div style="font-weight:700">هكذا سيظهر للعملاء. عدّل ما تريد ثم أكّد.</div>${locs.map((l, i) => `<div class="br lc"><div class="bh"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" class="on1" checked style="width:20px;height:20px;accent-color:#00D7F9">${i ? "فرع " + i : "الموقع الرئيسي"}</label></div>
+      <div class="row"><div class="fld"><label class="f">الاسم</label><input class="t ln" value="${esc(l.name)}"></div><div class="fld"><label class="f">المدينة</label><select class="t lc1">${cityOpts(l.city)}</select></div></div>
+      <div class="row"><div class="fld"><label class="f">رقم العملاء (اتركه فارغاً لإخفائه)</label><input class="t num lp" value="${esc(l.phone)}"></div><div class="fld"><label class="f">رابط الموقع</label><input class="t en lm" style="text-align:left" value="${esc(l.map)}"></div></div>
+      <div class="fld"><label class="f">الأسعار والخدمات</label><textarea class="t lt" rows="3" maxlength="400">${esc(note)}</textarea></div></div>`).join("")}
+      <button class="btn cf" style="margin-top:14px">تأكيد القبول وإظهاره للعملاء</button></div>`;
+    $(".cf", pn).onclick = (e) => run(e.target, { op: "approve", centers: $$(".lc", pn).filter(x => $(".on1", x).checked).map(x => ({ name: $(".ln", x).value, city: $(".lc1", x).value, region: regionOf($(".lc1", x).value), phone: $(".lp", x).value, map: findUrl($(".lm", x).value), price_note: $(".lt", x).value })) });
+    pn.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+if (AK) { $("#hT").textContent = "طلبات المراكز"; show("#vAdmin"); loadAdmin(); }
+</script>
+</body>
+</html>
