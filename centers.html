@@ -309,11 +309,11 @@ select.t option{background:#14141E}
       </div>
       <div class="stitle" style="margin-top:24px">التواصل</div>
       <div class="fld" data-f="person"><label class="f must" for="person">اسم المسؤول</label><input class="t" id="person" maxlength="60" autocomplete="name"></div>
+      <div class="fld" data-f="email"><label class="f must" for="email">البريد الإلكتروني</label><input class="t en" id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" style="text-align:left"><div class="hint">تصلك عليه ردود الإدارة ونتيجة الطلب.</div></div>
       <div class="row">
-        <div class="fld" data-f="phone"><label class="f must" for="phone">جوال المسؤول</label><input class="t num" id="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div class="hint">للتواصل مع إدارة AVVA CAR فقط.</div></div>
+        <div class="fld" data-f="phone"><label class="f must" for="phone">جوال المسؤول</label><input class="t num" id="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div class="hint">لمتابعة طلبك، ولا يظهر للعملاء.</div></div>
         <div class="fld" data-f="pubphone"><label class="f must" for="pubphone">رقم تواصل العملاء</label><input class="t num" id="pubphone" inputmode="tel" placeholder="05xxxxxxxx"><div class="hint">يظهر للعملاء للاتصال والواتساب. <button type="button" class="lnk" id="samePh" style="padding:0;font-size:12.5px">استخدم رقم المسؤول</button></div></div>
       </div>
-      <div class="fld" data-f="email"><label class="f" for="email">البريد الإلكتروني (اختياري)</label><input class="t en" id="email" type="email" inputmode="email" autocomplete="email" style="text-align:left"></div>
     </div>
 
     <div class="card step hide" data-s="1">
@@ -376,7 +376,7 @@ select.t option{background:#14141E}
     <div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2 style="font-family:'Readex Pro',sans-serif;font-size:20px">تم استلام طلبك</h2>
     <div class="code" id="dCode"></div>
-    <p style="color:var(--muted);margin-top:8px">احتفظ برقم الطلب. تراجع الإدارة بياناتك، وتظهر النتيجة هنا عند متابعة الطلب برقمه ورقم جوال المسؤول.</p>
+    <p style="color:var(--muted);margin-top:8px">احتفظ برقم الطلب. تراجع الإدارة بياناتك، وتصلك النتيجة على بريدك:<br><span class="en" id="dMail" style="color:var(--text)"></span></p>
     <button class="btn" id="dCopy" style="margin-top:18px">نسخ رقم الطلب</button>
     <button class="btn ghost" id="dHome" style="margin-top:10px">الرجوع للبداية</button>
   </div>
@@ -395,7 +395,6 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const brand = (s) => esc(s).replace(/AVVA CAR/g, '<bdi dir="ltr" style="white-space:nowrap">A<b style="color:var(--cyan)">VV</b>A CAR</bdi>');
 const fdt = (s) => { try { return new Date(s).toLocaleString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
 const mobile = (v) => { let p = latin(v).replace(/\D/g, ""); if (p.startsWith("00966")) p = p.slice(5); else if (p.startsWith("966")) p = p.slice(3); if (p.startsWith("0")) p = p.slice(1); return /^5\d{8}$/.test(p) ? "0" + p : ""; };
-const intl = (p) => "966" + String(p).replace(/^0/, "");
 const findUrl = (v) => (String(v).match(/https?:\/\/[^\s<>"']+/) || [String(v).trim()])[0].replace(/^http:/, "https:");
 const isMap = (v) => /^https:\/\/(maps\.app\.goo\.gl|goo\.gl|g\.co|share\.google|maps\.apple(\.com)?|(www\.|maps\.)?google\.com(\.sa)?)\//i.test(v);
 
@@ -555,7 +554,7 @@ function check(s) {
     need("map", isMap(f.map), "ضع رابط الموقع من خرائط Google."); need("activity", f.activity, "حدد نشاط المركز.");
     need("cr", !f.cr || latin(f.cr).replace(/\D/g, "").length === 10, "رقم السجل يتكون من 10 أرقام.");
     need("person", f.person.length > 1, "اكتب اسم المسؤول."); need("phone", mobile(f.phone), "اكتب رقم جوال صحيحاً يبدأ بـ 05.");
-    need("pubphone", mobile(f.pubphone), "اكتب رقم جوال صحيحاً يبدأ بـ 05."); need("email", !f.email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email), "البريد الإلكتروني غير صحيح.");
+    need("pubphone", mobile(f.pubphone), "اكتب رقم جوال صحيحاً يبدأ بـ 05."); need("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email), "اكتب بريداً إلكترونياً صحيحاً.");
   }
   if (s === 1) ["clear_s", "clear_l", "color_s", "color_l"].forEach((k, i) => need(k, i < 2 ? pr(f[k]) : !f[k] || pr(f[k]), "اكتب السعر بالريال، مثال: 1500."));
   if (s === 2) {
@@ -578,7 +577,7 @@ function go(n, keepMsg) {
 }
 function summary() {
   const f = form(), num = (v) => `<span class="num">${esc(Number(latin(v).replace(/\D/g, "")).toLocaleString("en-US"))}</span>`;
-  const rows = [["المركز", esc(f.name)], ["الموقع", esc(`${f.city} — ${f.district}`)], ["المسؤول", `${esc(f.person)} · <span class="num">${mobile(f.phone)}</span>`], ["رقم العملاء", `<span class="num">${mobile(f.pubphone)}</span>`],
+  const rows = [["المركز", esc(f.name)], ["الموقع", esc(`${f.city} — ${f.district}`)], ["المسؤول", `${esc(f.person)} · <span class="num">${mobile(f.phone)}</span>`], ["البريد", `<span class="en">${esc(f.email)}</span>`], ["رقم العملاء", `<span class="num">${mobile(f.pubphone)}</span>`],
     ["الشفاف", `صغيرة ${num(f.clear_s)} · كبيرة ${num(f.clear_l)} ريال`]];
   const col = [f.color_s && `صغيرة ${num(f.color_s)}`, f.color_l && `كبيرة ${num(f.color_l)}`].filter(Boolean); if (col.length) rows.push(["الملوّن", col.join(" · ") + " ريال"]);
   rows.push(["الفنيون", `<span class="num">${esc(latin(f.techs))}</span> · ${esc(f.nat)}`]); if (f.branches.length) rows.push(["الفروع الأخرى", f.branches.map(b => esc(`${b.city} — ${b.district}`)).join("<br>")]);
@@ -603,7 +602,7 @@ $("#vForm").onsubmit = async (e) => {
   B.textContent = "جاري إنهاء الطلب…";
   const r = await call({ action: "submit", ...draft, paths: pics.map(p => p.path) });
   if (r.status !== 200) return fail(r.j.message || "تعذّر الإرسال، حاول مرة أخرى.", r.j.field);
-  busy = false; B.disabled = false; $("#dCode").textContent = r.j.code;
+  busy = false; B.disabled = false; $("#dCode").textContent = r.j.code; $("#dMail").textContent = $("#email").value.trim();
   $("#tCode").value = r.j.code; $("#tPhone").value = mobile($("#phone").value);
   try { localStorage.removeItem(KEY); } catch {}
   pics = []; draft.id = draft.token = null; $("#vForm").reset(); $("#brs").innerHTML = "";
@@ -643,6 +642,9 @@ function renderTrack(a) {
     b.disabled = false; b.textContent = "إرسال الرد"; $("#rMsg").textContent = err;
   };
 }
+
+const want = new URLSearchParams(location.search).get("o"); // رابط المتابعة من البريد
+if (want && /^MC-\d+$/i.test(want)) { $("#tCode").value = want; $("#tPhone").focus(); }
 
 // ---------- الإدارة: #admin=KEY ----------
 const AK = (location.hash.match(/admin=([\w-]+)/) || [])[1];
@@ -684,7 +686,7 @@ function card(a) {
     ${a.messages.length ? `<div class="sec">المراسلات</div><div class="chat" style="margin-top:0">${bubbles(a.messages, "المركز")}</div>` : ""}
     ${a.listed.length ? `<div class="sec">في بوابة «طلبي»</div>${a.listed.map(c => `<div class="lst"><span>${esc(c.name)} — ${c.active ? "ظاهر للعملاء" : "مخفي"}</span><button class="lnk ${c.active ? "r" : ""} tg" data-c="${c.id}" data-a="${c.active ? 0 : 1}">${c.active ? "إخفاء" : "إظهار"}</button></div>`).join("")}` : ""}
     <div class="fld"><label class="f">ملاحظة داخلية لا يراها المركز</label><textarea class="t nt" rows="2" maxlength="1500">${esc(a.internal_note)}</textarea><button class="lnk ns">حفظ الملاحظة</button></div>
-    <div class="acts"><a class="btn ghost" href="${esc(d.map)}" target="_blank" rel="noopener">موقع المركز</a><a class="btn ghost" href="https://wa.me/${intl(a.phone)}" target="_blank" rel="noopener">واتساب المسؤول</a></div>
+    <div class="acts"><a class="btn ghost" href="${esc(d.map)}" target="_blank" rel="noopener">موقع المركز</a><a class="btn ghost" href="mailto:${esc(d.email)}?subject=${encodeURIComponent("طلب تسجيل مركز " + a.code)}">مراسلة بالبريد</a></div>
     ${open ? `<div class="acts"><button class="btn" data-p="approve">قبول</button>${a.status !== "declined" ? `<button class="btn ghost" data-p="need_more">طلب استكمال</button><button class="btn bad" data-p="declined">اعتذار</button>` : ""}</div>` : ""}
     <div class="pn"></div><div class="msg bad" role="alert"></div></div>`;
 }
@@ -696,7 +698,7 @@ function wire(a, el) {
   $$("[data-p]", el).forEach(b => b.onclick = () => {
     const k = b.dataset.p; M.textContent = "";
     if (k !== "approve") {
-      pn.innerHTML = `<div class="panel"><label class="f">${k === "declined" ? "رسالة للمركز (اختياري)" : "ما المطلوب من المركز؟"}</label><textarea class="t" rows="3" maxlength="1500"></textarea><div class="hint">تظهر للمركز عند متابعة طلبه.</div><button class="btn ${k === "declined" ? "bad" : ""}" style="margin-top:12px">${k === "declined" ? "تأكيد الاعتذار" : "إرسال الطلب للمركز"}</button></div>`;
+      pn.innerHTML = `<div class="panel"><label class="f">${k === "declined" ? "رسالة للمركز (اختياري)" : "ما المطلوب من المركز؟"}</label><textarea class="t" rows="3" maxlength="1500"></textarea><div class="hint">يصل المركز إشعار على بريده، ويقرأ الرسالة من البوابة.</div><button class="btn ${k === "declined" ? "bad" : ""}" style="margin-top:12px">${k === "declined" ? "تأكيد الاعتذار" : "إرسال الطلب للمركز"}</button></div>`;
       $(".btn", pn).onclick = (e) => run(e.target, { op: "status", status: k, text: $("textarea", pn).value });
       $("textarea", pn).focus(); return;
     }
