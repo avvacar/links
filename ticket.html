@@ -146,6 +146,7 @@ footer b{color:var(--cyan)}
 .bub .bh{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:4px}
 .bub.admin .bh b{color:var(--cyan)}
 .bub .bt{white-space:pre-wrap;font-size:14.5px}
+.bub .lk{display:inline-block;margin:6px 0;padding:9px 22px;background:#0a0a0f;color:#00d4ff;border:1px solid #00d4ff;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .bub .bf{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .bub .bf img,.bub .bf video{width:110px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line2);display:block;background:#000}
 .reply{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
@@ -345,6 +346,8 @@ const show = (id) => {
 };
 const latin = (s) => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Admin replies: any https link becomes a black «اضغط هنا» button (owner request, 17 Dec 2026).
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s<>"']+/g, u => `<a class="lk" href="${u}" target="_blank" rel="noopener">اضغط هنا</a>`);
 const mb = (n) => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
 const two = (n) => String(n).padStart(2, "0");
 const fdate = (s) => { try { return new Date(s).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Riyadh" }); } catch { return ""; } };
@@ -528,7 +531,7 @@ function bubble(m, admin) {
   const files = (m.files || []).map(f => f.url
     ? ((f.mime || "").startsWith("video") ? `<video src="${f.url}" controls playsinline preload="metadata"></video>` : `<a href="${f.url}" target="_blank" rel="noopener"><img src="${f.url}" alt=""></a>`)
     : `<span class="small">${esc(f.name)}</span>`).join("");
-  return `<div class="bub ${m.sender}"><div class="bh"><b>${who}</b><span>${fdt(m.at)}</span></div>${m.text ? `<div class="bt">${esc(m.text)}</div>` : ""}${files ? `<div class="bf">${files}</div>` : ""}</div>`;
+  return `<div class="bub ${m.sender}"><div class="bh"><b>${who}</b><span>${fdt(m.at)}</span></div>${m.text ? `<div class="bt">${m.sender === "admin" ? linkify(m.text) : esc(m.text)}</div>` : ""}${files ? `<div class="bf">${files}</div>` : ""}</div>`;
 }
 function renderChat(t) {
   const box = $("#tChat");
