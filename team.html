@@ -323,7 +323,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
   <header>
     <a class="brand" href="#" id="logoHome"><svg><use href="#logo"/></svg>
       <span class="word">A<b>VV</b>A CAR<small>SMART PPF PROTECTION</small></span></a>
-    <div id="who" class="who hide"><span id="whoN"></span></div>
+    <div id="who" class="who hide"><span id="whoN"></span><button id="out">خروج</button></div>
   </header>
 
   <section class="hero" id="hero">
@@ -335,11 +335,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
     <p>افتح تذكرة للإدارة، وتابعها حتى تنتهي.</p>
   </section>
 
-  <div class="card hide" id="vLogin" style="text-align:center">
-    <b style="font-size:17px">افتح الصفحة من رابطك الخاص</b>
-    <div class="small" style="margin-top:6px">اضغط الرابط الذي وصلك من الإدارة، وتدخل مباشرة.</div>
-    <div class="msg bad" id="lMsg" role="alert"></div>
-  </div>
+  <div class="card hide" id="vLogin" style="max-width:460px;margin-inline:auto"></div>
 
   <a class="lnk hide" id="portal" style="display:inline-block;text-decoration:none">‹ بوابة الشكاوى</a>
   <nav class="tabs hide" id="tabs"></nav>
@@ -355,6 +351,7 @@ const CT = API.replace("cs-desk", "cs-ticket");
 const CC = API.replace("cs-desk", "cs-customer");
 const CS = API.replace("cs-desk", "avva-salla");
 const CM = API.replace("cs-desk", "cs-commission");
+const CA = API.replace("cs-desk", "cs-account");
 const CP = API.replace("cs-desk", "cs-preorder");
 const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -395,11 +392,34 @@ async function copy(t) {
 const run = async (btn, fn, box) => { if (btn.disabled) return; btn.disabled = true; if (box) box.textContent = ""; try { await fn(); } catch (e) { if (box && box.isConnected) { box.className = "msg bad"; box.textContent = e.message; } else toast(e.message); } finally { btn.disabled = false; } };
 
 // ---------- entry ----------
-function showLogin(m = "") {
-  $("#hero").classList.remove("hide"); $("#vLogin").classList.remove("hide"); $("#tabs").classList.add("hide"); $("#who").classList.add("hide"); main.innerHTML = ""; document.body.classList.remove("fx");
-  $("#lMsg").textContent = /الاتصال|كثيرة/.test(m) ? m : "";
+const ik = { get() { try { return localStorage.getItem("cs_i") || ""; } catch { return ""; } }, set(v) { try { v ? localStorage.setItem("cs_i", v) : localStorage.removeItem("cs_i"); } catch {} } };
+let INV = ik.get();
+async function showLogin(m = "") {
+  $("#hero").classList.remove("hide"); $("#tabs").classList.add("hide"); $("#who").classList.add("hide"); main.innerHTML = ""; document.body.classList.remove("fx");
+  const box = $("#vLogin"); let h = null;
+  if (INV) try { h = await call("hello", { invite: INV }, CA); } catch (e) { if (/الاتصال/.test(e.message)) m = e.message; else { INV = ""; ik.set(""); } }
+  if (ME) return;
+  paintLogin(h, /الاتصال|كثيرة/.test(m) ? m : ""); box.classList.remove("hide");
+}
+function paintLogin(h, m = "") {
+  const fresh = !!h && !h.ready;
+  $("#vLogin").innerHTML = `<form id="lf"><div class="stitle" style="font-size:20px;text-align:center">${h ? `أهلا ${esc(h.name)}` : "تسجيل الدخول"}</div>
+    <div class="small" style="text-align:center;font-size:15px">${fresh ? "الرجاء وضع اسم مستخدم ورقم سري لحسابك" : "اكتب اسم المستخدم والرقم السري"}</div>
+    <div class="fld"><label class="f" for="lu">اسم المستخدم</label><input class="t" id="lu" style="width:100%" maxlength="30" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="fld"><label class="f" for="lp">الرقم السري</label><input class="t" id="lp" style="width:100%" type="password" maxlength="64" autocomplete="${fresh ? "new-password" : "current-password"}" required></div>
+    ${fresh ? `<div class="fld"><label class="f" for="lp2">أعد كتابة الرقم السري</label><input class="t" id="lp2" style="width:100%" type="password" maxlength="64" autocomplete="new-password" required></div><div class="small" style="margin-top:8px">الرقم السري 6 خانات أو أكثر. احفظه، لأنك تدخل به كل مرة.</div>` : ""}
+    <button class="btn" id="lb" style="width:100%;margin-top:18px">${fresh ? "إنشاء حسابي" : "دخول"}</button>
+    <div class="msg bad" id="lMsg" role="alert"></div>${fresh ? "" : '<div class="small" style="text-align:center;margin-top:10px">نسيت الرقم السري؟ بلغ الإدارة.</div>'}</form>`;
+  $("#lMsg").textContent = m;
+  $("#lf").onsubmit = (e) => { e.preventDefault(); run($("#lb"), async () => {
+    const username = $("#lu").value, password = $("#lp").value;
+    if (fresh && password !== $("#lp2").value) throw new Error("الرقم السري غير متطابق في الخانتين.");
+    const j = await call(fresh ? "create" : "login", { invite: INV, username, password }, CA);
+    T = j.token; store.set(T); lk.set(""); await enter(await call("me"));
+  }, $("#lMsg")); };
 }
 function logout() { T = ""; ME = null; rows = []; cur = null; maxSeen = 0; known = null; store.set(""); relog(); }
+$("#out").onclick = () => { call("logout", {}, CA).catch(() => {}); lk.set(""); logout(); };
 async function enter(j) {
   if (j.token) { T = j.token; store.set(T); }
   ME = j.me; TYPES = j.types.map(t => t.key === "ask" ? { ...t, hint: "استفسار عميل، أو متابعة تذكرته في بوابة الشكاوى" } : t); STATUS = j.status;
@@ -777,9 +797,10 @@ setInterval(() => { if (ME && !document.hidden) load(true); }, 60000);
 document.addEventListener("visibilitychange", () => { if (ME && !document.hidden) load(true); });
 (async () => {
   const t = /^#t=([0-9a-f]{64})$/.exec(location.hash), u = /^#u=([^.]+)\.(\d{6,12})$/.exec(location.hash);
-  if (t) { T = t[1]; store.set(T); lk.set(""); } else if (u) lk.set(location.hash.slice(3));
+  if (t) { INV = t[1]; ik.set(INV); lk.set(""); } else if (u) lk.set(location.hash.slice(3));
   if (t || u) history.replaceState(null, "", location.pathname);
-  try { if (T && !u) return await enter(await call("me")); } catch (e) { if (ME) return; if (!lk.get()) { if (!/الاتصال/.test(e.message)) { T = ""; store.set(""); } return showLogin(e.message); } }
+  if (t && T) try { if (!(await call("hello", { invite: INV }, CA)).mine) { T = ""; store.set(""); } } catch {} // a link never opens another employee's session
+  try { if (T && !u) return await enter(await call("me")); } catch (e) { if (ME) return; if (!lk.get()) { if (!/الاتصال/.test(e.message)) { if (!INV) { INV = T; ik.set(T); } T = ""; store.set(""); } return showLogin(e.message); } }
   await relog();
 })();
 </script>
