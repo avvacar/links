@@ -340,6 +340,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 <script>
 const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/cs-desk";
 const LINK = API.replace("cs-desk", "cs-link");
+const CT = API.replace("cs-desk", "cs-ticket");
 const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -359,9 +360,9 @@ const store = { get() { try { return localStorage.getItem("cs_t") || ""; } catch
 let T = store.get(), ME = null, TYPES = [], STATUS = {}, tab = "list", rows = [], flt = "open", q = "", cur = null, setupKey = "", maxSeen = 0, seq = 0;
 const main = $("#main");
 
-async function call(action, body = {}) {
+async function call(action, body = {}, url = API) {
   let r, j = {};
-  try { r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, token: T, ...body }) }); j = await r.json(); }
+  try { r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, token: T, ...body }) }); j = await r.json(); }
   catch { throw new Error("تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى."); }
   if (!r.ok) { if (j.error === "session" && ME) logout(j.message); throw new Error(j.message || "حدث خطأ. حاول مرة أخرى."); }
   return j;
@@ -408,13 +409,15 @@ function go(t) {
 }
 
 // ---------- list ----------
-const FL = [["open", "المفتوحة"], ["mine", "تذاكري"], ["pay", "بانتظار الدفع"], ["due", "متابعات اليوم"], ["closed", "المنتهية"]];
+const FL = [["open", "المفتوحة"], ["mine", "تذاكري"], ["pay", "بانتظار الدفع"], ["due", "متابعات اليوم"], ["closed", "المنتهية"], ["cust", "باسم العملاء"]];
 const isDue = (r) => r.type === "lead" && !CLOSED.includes(r.status) && r.due_date && r.due_date <= today();
-const pass = { open: r => !CLOSED.includes(r.status), mine: r => r.staff_id === ME.id, pay: r => r.status === "wait_pay", due: isDue, closed: r => CLOSED.includes(r.status) };
+const pass = { open: r => !CLOSED.includes(r.status), mine: r => r.staff_id === ME.id, pay: r => r.status === "wait_pay", due: isDue, closed: r => CLOSED.includes(r.status), cust: () => false };
+let crow = null;
+async function loadCust() { try { crow = (await call("list", {}, CT)).rows; } catch { crow = crow || []; } if (tab === "list" && !cur && $("#rows")) draw(); }
 function vList() {
   main.innerHTML = `<div class="tools"><input class="t" id="q" type="search" placeholder="ابحث برقم الطلب أو الجوال أو الاسم" aria-label="بحث"><div class="filters" id="fl"></div></div><div id="rows"><div class="empty">جاري التحميل</div></div>`;
   $("#q").value = q; let d; $("#q").oninput = (e) => { q = e.target.value; clearTimeout(d); d = setTimeout(load, 350); };
-  if (rows.length) draw(); load();
+  if (rows.length) draw(); load(); loadCust();
 }
 async function load(quiet) {
   const my = quiet ? seq : ++seq;
@@ -437,8 +440,12 @@ function ping(rs) {
 function draw() {
   const box = $("#rows"); if (!box) return; const s = !!q.trim();
   $("#fl").classList.toggle("hide", s);
-  $("#fl").innerHTML = FL.map(([k, l]) => { const n = rows.filter(pass[k]).length; return `<button data-f="${k}" class="${flt === k ? "on" : ""}">${l}${n && k !== "closed" ? " " + n : ""}</button>`; }).join("");
+  $("#fl").innerHTML = FL.map(([k, l]) => { const n = k === "cust" ? (crow || []).filter(t => t.status !== "closed").length : rows.filter(pass[k]).length; return `<button data-f="${k}" class="${flt === k ? "on" : ""}">${l}${n && k !== "closed" ? " " + n : ""}</button>`; }).join("");
   $$("#fl button").forEach(b => b.onclick = () => { flt = b.dataset.f; draw(); });
+  if (flt === "cust" && !s) {
+    box.innerHTML = !crow ? '<div class="empty">جاري التحميل</div>' : crow.length ? crow.map((t, i) => `<div class="rrow" style="cursor:default"><span class="a"><b>${esc(plain(t.title))} · ${esc(t.name)}</b><span class="pill ${esc(t.status)}">${esc(t.status_ar)}</span></span><span class="m">${t.replied && t.status !== "closed" ? '<span style="color:var(--cyan);font-weight:700">ردت الإدارة</span>' : ""}${num(t.code)}<span>طلب ${num(t.ref)}</span><span>${esc(t.by)}</span><span>${fdt(t.at)}</span></span><button class="lnk" data-m="${i}">نسخ رابط المتابعة للعميل</button></div>`).join("") : '<div class="empty">لا توجد تذاكر باسم العملاء.</div>';
+    $$("[data-m]", box).forEach(b => b.onclick = () => copy(`https://info.avvacar.com/ticket.html?o=${crow[+b.dataset.m].ref}`)); return;
+  }
   let list = s ? rows : rows.filter(pass[flt]);
   if (flt !== "closed" && !s) list = [...list].sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (b.urgent - a.urgent) || (b.id - a.id));
   box.innerHTML = list.length ? list.map(r => `<button class="rrow" data-id="${r.id}"><span class="a"><b>${esc(r.title)}${r.customer_name ? " · " + esc(r.customer_name) : ""}</b><span class="pill ${r.status}">${esc(STATUS[r.status])}</span></span>
@@ -448,11 +455,54 @@ function draw() {
 }
 
 // ---------- new ----------
-function vTypes() {
-  main.innerHTML = `<div class="card"><div class="stitle">ماذا يحتاج العميل؟</div><div class="typeg">${TYPES.map(t => `<button class="type" data-k="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.hint)}</span></button>`).join("")}</div></div>
-  <div class="card"><div class="note"><svg><use href="#i-warn"/></svg><div><b>إلغاء أو استرجاع أو شكوى على منتج؟</b><br>يفتحها العميل بنفسه من بوابة الشكاوى. أرسل له الرابط، وإذا احتجت متابعة تذكرته فافتح «سؤال للإدارة» برقم الطلب وترتبط بها تلقائيا.<br><button class="lnk" id="cpT">نسخ رابط بوابة الشكاوى</button></div></div></div>`;
-  $$(".type", main).forEach(b => b.onclick = () => vForm(TYPES.find(t => t.key === b.dataset.k)));
-  $("#cpT").onclick = () => copy("https://info.avvacar.com/ticket.html");
+let PT = null; // complaint types of the customer portal
+async function vTypes() {
+  main.innerHTML = `<div class="card"><div class="stitle" style="font-size:17px">تذكرة باسم العميل</div><div class="small" style="margin:-6px 0 14px">تفتح في بوابة الشكاوى باسم العميل ورقم طلبه، وتصل للإدارة مباشرة.</div><div id="pt" class="typeg"><div class="small">جاري التحميل</div></div></div>
+  <div class="card"><div class="stitle">تذكرة داخلية للإدارة</div><div class="small" style="margin:-6px 0 14px">لتجهيز طلب جديد أو تعديل أو سؤال. لا تظهر للعميل.</div><div class="typeg">${TYPES.filter(t => !["ship", "missing"].includes(t.key)).map(t => `<button class="type" data-k="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.hint)}</span></button>`).join("")}</div></div>`;
+  $$("[data-k]", main).forEach(b => b.onclick = () => vForm(TYPES.find(t => t.key === b.dataset.k)));
+  try { PT ||= (await call("types", {}, CT)).types; } catch (e) { if ($("#pt")) $("#pt").innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; return; }
+  if (!$("#pt")) return;
+  $("#pt").innerHTML = PT.map(t => `<button class="type" data-p="${esc(t.key)}"><b>${esc(plain(t.title))}</b>${PH[t.key] ? `<span>${esc(PH[t.key])}</span>` : ""}</button>`).join("");
+  $$("[data-p]", main).forEach(b => b.onclick = () => vCust(PT.find(t => t.key === b.dataset.p)));
+}
+const plain = (x) => String(x ?? "").replace(/[\u064B-\u0652]/g, "");
+const PH = { damage: "وصل المنتج أو الرول متضررا", defect: "مشكلة ظهرت بعد التركيب", warranty: "مطالبة بالضمان غير الانفكاك والعيوب", missing: "وصل الطلب وينقصه منتج أو قطعة", shipping: "تأخير أو تتبع لا يتحدث", other: "إلغاء أو استرجاع أو تعديل أو أي موضوع يخص الطلب" };
+function vCust(t) {
+  scrollTo(0, 0); const hasReg = t.items.some(i => i.key === "registration"), ups = {};
+  main.innerHTML = `<form id="cf" novalidate><div class="card"><div class="stitle" style="font-size:18px">${esc(plain(t.title))}</div>
+    <div class="fld"><label class="f" for="oref">رقم الطلب <span class="req">مطلوب</span></label><input class="t num" id="oref" inputmode="numeric" autocomplete="off"><div id="obox"></div></div>
+    <div class="fld"><label class="f" for="em">بريد العميل <span class="req">مطلوب</span></label><input class="t" id="em" type="email" dir="ltr" inputmode="email" autocomplete="off" placeholder="name@example.com"></div>
+    <div class="fld"><label class="f" for="ds">وصف المشكلة كما ذكرها العميل <span class="req">مطلوب</span></label><textarea class="t" id="ds" rows="4"></textarea></div></div>
+    <div class="card"><div class="stitle">المستندات</div>${t.items.some(i => i.req) ? '<div class="small" style="margin:-6px 0 6px">أرفق ما أرسله لك العميل. الناقص من البنود المطلوبة يكمله العميل بنفسه من رابط التذكرة.</div>' : ""}
+    ${t.items.map(i => `<div class="fld"><span class="flab" id="l_${esc(i.key)}">${esc(plain(i.title))}${i.req ? ' <span class="req">مطلوب</span>' : ' <span class="opt">اختياري</span>'}</span><div class="small" style="margin:-4px 0 8px">${esc(plain(i.desc))}</div>${i.kind === "text" ? `<input class="t" data-tx="${esc(i.key)}" aria-labelledby="l_${esc(i.key)}">` : `<div data-up="${esc(i.key)}"></div>`}</div>`).join("")}
+    ${hasReg ? '<div class="fld"><label class="tick"><input type="checkbox" id="rg"><span>راجعت الاستمارة المرفقة، وهي باسم صاحب الطلب</span></label></div>' : ""}</div>
+    <div class="card"><label class="tick" style="margin-bottom:16px"><input type="checkbox" id="cs"><span>العميل طلب فتح هذه التذكرة باسمه <span class="req">مطلوب</span></span></label>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button type="button" class="btn ghost" id="bk" style="width:auto">رجوع</button><button class="btn" id="snd">فتح التذكرة باسم العميل</button></div><div class="small" style="margin-top:10px">يصل العميل إيميل برقم التذكرة ورابط متابعتها.</div><div class="msg" id="fMsg" role="alert"></div></div></form>`;
+  $("#bk").onclick = () => go("new");
+  $$("[data-up]").forEach(d => { const it = t.items.find(i => i.key === d.dataset.up); ups[it.key] = uploader(d, it.kind); });
+  let d, last = "", autoE = "", cust = null;
+  $("#oref").oninput = (e) => { clearTimeout(d); const ref = digits(e.target.value); last = ref; cust = null; $("#obox").innerHTML = ""; if (autoE && $("#em").value === autoE) $("#em").value = ""; autoE = "";
+    if (ref.length < 8) return;
+    d = setTimeout(async () => { try {
+      const [a, c] = await Promise.all([call("order", { ref }, CT), call("order", { ref })]); if (last !== ref || !$("#obox")) return; cust = c.order;
+      $("#obox").innerHTML = obox(c.order, []) + '<div id="rel"></div>'; related(ref, $("#rel")); if (!$("#em").value && a.email) $("#em").value = autoE = a.email;
+    } catch (er) { if (last === ref && $("#obox")) $("#obox").innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; } }, 450); };
+  $("#cf").onsubmit = (e) => { e.preventDefault(); run($("#snd"), async () => {
+    if (Object.values(ups).some(x => x.busy())) throw new Error("انتظر حتى يكتمل رفع الملفات.");
+    const ref = digits($("#oref").value);
+    const j = await call("create", { type: t.key, ref, email: $("#em").value, description: $("#ds").value, consent: $("#cs").checked, reg_ok: !!$("#rg")?.checked,
+      texts: Object.fromEntries($$("[data-tx]").map(i => [i.dataset.tx, i.value])), files: Object.fromEntries(Object.entries(ups).map(([k, x]) => [k, x.files()])) }, CT);
+    vDoneC(j, String(j.ref) === String(cust?.ref) ? cust.phone : "");
+  }, $("#fMsg")); };
+}
+const custMsg = (j) => `${j.name ? `الأخ الكريم / ${String(j.name).trim()}،\n` : ""}فتحنا لك التذكرة رقم ${j.code} بناء على طلبك.\n${j.missing?.length ? `لاستكمالها نرجو إرفاق: ${j.missing.map(plain).join("، ")}.\n` : ""}ادخل برقم الطلب ${j.ref} ورقم جوالك المسجل فيه:\nhttps://info.avvacar.com/ticket.html?o=${j.ref}`;
+function vDoneC(j, phone) {
+  scrollTo(0, 0);
+  main.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:18px;font-weight:700">فتحت التذكرة باسم العميل</div><div class="p" style="font-family:'Readex Pro',sans-serif;font-size:32px;font-weight:700;color:var(--cyan);direction:ltr">${esc(j.code)}</div><div>${esc(j.name || "")} · طلب ${num(j.ref)}</div>
+    ${j.missing.length ? `<div class="note" style="margin-top:16px;text-align:right"><svg><use href="#i-warn"/></svg><div><b>بقي على العميل إرفاق:</b><br>${j.missing.map(x => esc(plain(x))).join("، ")}</div></div>` : ""}
+    ${j.mailed ? "" : '<div class="msg bad">لم يصل الإيميل للعميل. أرسل له الرابط بالواتساب.</div>'}
+    <div class="acts" style="justify-content:center">${phone ? `<a class="btn" style="text-decoration:none" href="${esc(wa({ phone }, custMsg(j)))}" target="_blank" rel="noopener">إرسال الرابط بالواتساب</a>` : ""}<button class="btn ghost" id="cm">نسخ الرسالة</button><button class="btn ghost" id="nx">تذكرة أخرى</button></div></div>`;
+  $("#cm").onclick = () => copy(custMsg(j)); $("#nx").onclick = () => go("new");
 }
 const lab = (f) => `${esc(f.l)}${f.req ? ' <span class="req">مطلوب</span>' : ""}`;
 function field(f) {
@@ -512,9 +562,10 @@ function obox(o, open = []) {
     ${o.closed ? '<div class="w">هذا الطلب ملغي أو مسترجع.</div>' : /جاري التوصيل|تم التوصيل|تم تسليم/.test(o.status || "") ? '<div class="w">هذا الطلب خرج من المستودع.</div>' : ""}${dup}
     <small>${[o.city, o.date ? "تاريخ الطلب " + fday(o.date) : "", o.payment].filter(Boolean).map(esc).join(" · ")}${o.synced ? `<br>آخر تحديث للبيانات ${fdt(o.synced)}، وقد تكون تغيرت في سلة بعدها.` : ""}</small></div>`;
 }
-function uploader(box) {
+function uploader(box, kind = "media") {
+  const acc = kind === "photo" ? "image/*" : kind === "video" ? "video/*" : "image/*,video/*", word = kind === "photo" ? "إرفاق صور" : kind === "video" ? "إرفاق فيديو" : "إرفاق صور أو فيديو";
   const list = []; const inId = "u" + Math.random().toString(36).slice(2);
-  box.innerHTML = `<label class="att"><svg width="18" height="18"><use href="#i-up"/></svg>إرفاق صور أو فيديو<input type="file" id="${inId}" accept="image/*,video/*" multiple></label><div class="files"></div>`;
+  box.innerHTML = `<label class="att"><svg width="18" height="18"><use href="#i-up"/></svg>${word}<input type="file" id="${inId}" accept="${acc}" multiple></label><div class="files"></div>`;
   const paint = () => { $(".files", box).innerHTML = list.map((f, i) => `<div class="file ${f.st}"><span class="n">${esc(f.name)}</span><span class="st">${f.st === "ok" ? `<button type="button" class="lnk" data-i="${i}" style="padding:0">حذف</button>` : f.st === "err" ? esc(f.err) : f.p + "%"}</span></div>`).join(""); $$("[data-i]", box).forEach(b => b.onclick = () => { list.splice(+b.dataset.i, 1); paint(); }); };
   $("input", box).onchange = async (e) => {
     const picked = [...e.target.files]; e.target.value = "";
