@@ -319,7 +319,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
   <header>
     <a class="brand" href="#" id="logoHome"><svg><use href="#logo"/></svg>
       <span class="word">A<b>VV</b>A CAR<small>SMART PPF PROTECTION</small></span></a>
-    <div id="who" class="who hide"><span id="whoN"></span><button id="out">خروج</button></div>
+    <div id="who" class="who hide"><span id="whoN"></span></div>
   </header>
 
   <section class="hero" id="hero">
@@ -331,15 +331,11 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
     <p>افتح تذكرة للإدارة، وتابعها حتى تنتهي.</p>
   </section>
 
-  <form class="card hide" id="vLogin">
-    <div class="stitle hide" id="setupT">إعداد حساب الإدارة (مرة واحدة)</div>
-    <div class="row">
-      <div><label class="f" for="ln">الاسم</label><input class="t" id="ln" autocomplete="username"></div>
-      <div><label class="f" for="lp" id="lpL">الرقم السري</label><input class="t num" id="lp" type="password" inputmode="numeric" autocomplete="current-password"></div>
-    </div>
-    <button class="btn" id="go" style="margin-top:16px">دخول</button>
-    <div class="msg" id="lMsg" role="alert"></div>
-  </form>
+  <div class="card hide" id="vLogin" style="text-align:center">
+    <b style="font-size:17px">افتح الصفحة من رابطك الخاص</b>
+    <div class="small" style="margin-top:6px">اضغط الرابط الذي وصلك من الإدارة، وتدخل مباشرة.</div>
+    <div class="msg bad" id="lMsg" role="alert"></div>
+  </div>
 
   <a class="lnk hide" id="portal" style="display:inline-block;text-decoration:none">‹ بوابة الشكاوى</a>
   <nav class="tabs hide" id="tabs"></nav>
@@ -369,7 +365,12 @@ let known = null;
 const CLOSED = ["done", "rejected", "withdrawn"];
 const store = { get() { try { return localStorage.getItem("cs_t") || ""; } catch { return ""; } }, set(v) { try { v ? localStorage.setItem("cs_t", v) : localStorage.removeItem("cs_t"); } catch {} } };
 
-let T = store.get(), ME = null, TYPES = [], STATUS = {}, tab = "list", rows = [], flt = "open", q = "", cur = null, setupKey = "", maxSeen = 0, seq = 0;
+const lk = { get() { try { return localStorage.getItem("cs_l") || ""; } catch { return ""; } }, set(v) { try { v ? localStorage.setItem("cs_l", v) : localStorage.removeItem("cs_l"); } catch {} } };
+async function relog() { // a link issued from the team page signs in again by itself when the session ends
+  const m = /^([^.]+)\.(\d+)$/.exec(lk.get()); if (!m) return showLogin();
+  try { T = ""; await enter(await call("login", { name: decodeURIComponent(m[1]), pin: m[2] })); } catch (e) { showLogin(e.message); }
+}
+let T = store.get(), ME = null, TYPES = [], STATUS = {}, tab = "list", rows = [], flt = "open", q = "", cur = null, maxSeen = 0, seq = 0;
 const main = $("#main");
 
 async function call(action, body = {}, url = API) {
@@ -386,15 +387,12 @@ async function copy(t) {
 }
 const run = async (btn, fn, box) => { if (btn.disabled) return; btn.disabled = true; if (box) box.textContent = ""; try { await fn(); } catch (e) { if (box && box.isConnected) { box.className = "msg bad"; box.textContent = e.message; } else toast(e.message); } finally { btn.disabled = false; } };
 
-// ---------- login ----------
+// ---------- entry ----------
 function showLogin(m = "") {
-  $("#hero").classList.remove("hide"); $("#vLogin").classList.remove("hide"); $("#tabs").classList.add("hide"); $("#who").classList.add("hide"); main.innerHTML = "";
-  document.body.classList.remove("fx");
-  $("#setupT").classList.toggle("hide", !setupKey); $("#lpL").textContent = setupKey ? "اختر رقما سريا (6 أرقام أو أكثر)" : "الرقم السري"; $("#go").textContent = setupKey ? "إنشاء حساب الإدارة" : "دخول";
-  $("#lp").autocomplete = setupKey ? "new-password" : "current-password";
-  $("#lMsg").className = "msg bad"; $("#lMsg").textContent = m;
+  $("#hero").classList.remove("hide"); $("#vLogin").classList.remove("hide"); $("#tabs").classList.add("hide"); $("#who").classList.add("hide"); main.innerHTML = ""; document.body.classList.remove("fx");
+  $("#lMsg").textContent = /الاتصال|كثيرة/.test(m) ? m : "";
 }
-function logout(m) { T = ""; ME = null; rows = []; cur = null; maxSeen = 0; known = null; store.set(""); showLogin(m); }
+function logout() { T = ""; ME = null; rows = []; cur = null; maxSeen = 0; known = null; store.set(""); relog(); }
 async function enter(j) {
   if (j.token) { T = j.token; store.set(T); }
   ME = j.me; TYPES = j.types.map(t => t.key === "ask" ? { ...t, hint: "استفسار عميل، أو متابعة تذكرته في بوابة الشكاوى" } : t); STATUS = j.status;
@@ -404,12 +402,6 @@ async function enter(j) {
   const m = /^#(CS-\d+)$/i.exec(location.hash);
   go("list"); if (m) openReq({ code: m[1] });
 }
-$("#vLogin").onsubmit = (e) => { e.preventDefault(); run($("#go"), async () => {
-  const j = await call(setupKey ? "setup" : "login", { name: $("#ln").value, pin: $("#lp").value, key: setupKey || undefined });
-  $("#lp").value = ""; if (setupKey) { setupKey = ""; history.replaceState(null, "", location.pathname); }
-  await enter(j);
-}, $("#lMsg")); };
-$("#out").onclick = () => { call("logout").catch(() => {}); logout(""); };
 $("#logoHome").onclick = (e) => { e.preventDefault(); if (ME) go("list"); };
 
 function go(t) {
@@ -703,11 +695,11 @@ async function vTeam(pin) {
   if (!pin) main.innerHTML = '<div class="empty">جاري التحميل</div>'; const my = ++seq; let j;
   try { j = await call("team"); } catch (e) { main.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   if (my !== seq || tab !== "team") return;
-  main.innerHTML = `<div class="card"><div class="stitle">إضافة موظف</div><form id="af"><div class="row"><div><label class="f" for="an">اسم الموظف</label><input class="t" id="an" autocomplete="off"></div><div role="group" aria-label="الصلاحية"><span class="flab">الصلاحية</span><div class="chips"><label><input type="radio" name="ar" value="staff" checked><span>موظف</span></label><label><input type="radio" name="ar" value="admin"><span>إدارة</span></label></div></div></div><button class="btn" id="ab" style="margin-top:14px">إضافة وإصدار رقم سري</button><div class="msg" id="tMsg" role="alert"></div></form>
-    ${pin ? `<div class="pinbox"><div>الرقم السري للموظف ${esc(pin.name)}</div><div class="p">${esc(pin.pin)}</div><div class="small">يظهر مرة واحدة فقط. انسخه وأرسله للموظف.</div><button class="btn sm" id="pc" style="margin-top:10px">نسخ بيانات الدخول</button></div>` : ""}</div>
-  <div class="card"><div class="stitle">الموظفون وتذاكرهم في آخر 30 يوما</div>${j.staff.map(s => `<div class="trw"><div><b>${esc(s.name)}</b>${s.role === "admin" ? ' <span class="small">إدارة</span>' : ""}${s.active ? "" : ' <span class="urg">موقوف</span>'}<small>سجل ${num(s.total)}، انتهى منها ${num(s.done)}${s.last_login ? " · آخر دخول " + fdt(s.last_login) : s.has_pin ? " · لم يدخل بعد" : " · ينتظر إصدار الرقم السري"}</small></div>${s.id === ME.id ? "" : `<div class="chips"><button class="btn ghost sm" data-p="${s.id}">${s.has_pin ? "رقم سري جديد" : "إصدار رقم سري"}</button><button class="btn ghost sm" data-a="${s.id}" data-on="${s.active ? "" : 1}">${s.active ? "إيقاف" : "تفعيل"}</button></div>`}</div>`).join("")}</div>
+  main.innerHTML = `<div class="card"><div class="stitle">إضافة موظف</div><form id="af"><div class="row"><div><label class="f" for="an">اسم الموظف</label><input class="t" id="an" autocomplete="off"></div><div role="group" aria-label="الصلاحية"><span class="flab">الصلاحية</span><div class="chips"><label><input type="radio" name="ar" value="staff" checked><span>موظف</span></label><label><input type="radio" name="ar" value="admin"><span>إدارة</span></label></div></div></div><button class="btn" id="ab" style="margin-top:14px">إضافة وإصدار رابط</button><div class="msg" id="tMsg" role="alert"></div></form>
+    ${pin ? `<div class="pinbox"><div><b>رابط الموظف ${esc(pin.name)}</b></div><div class="small">يدخل منه مباشرة. انسخه الآن وأرسله له وحده.</div><button class="btn sm" id="pc" style="margin-top:10px">نسخ الرابط</button></div>` : ""}</div>
+  <div class="card"><div class="stitle">الموظفون وتذاكرهم في آخر 30 يوما</div>${j.staff.map(s => `<div class="trw"><div><b>${esc(s.name)}</b>${s.role === "admin" ? ' <span class="small">إدارة</span>' : ""}${s.active ? "" : ' <span class="urg">موقوف</span>'}<small>سجل ${num(s.total)}، انتهى منها ${num(s.done)}${s.last_login ? " · آخر دخول " + fdt(s.last_login) : s.has_pin ? " · لم يدخل بعد" : ""}</small></div>${s.id === ME.id ? "" : `<div class="chips"><button class="btn ghost sm" data-p="${s.id}">رابط جديد</button><button class="btn ghost sm" data-a="${s.id}" data-on="${s.active ? "" : 1}">${s.active ? "إيقاف" : "تفعيل"}</button></div>`}</div>`).join("")}</div>
   <div class="card"><label class="tick"><input type="checkbox" id="ma"${j.mail_alert ? " checked" : ""}><span>أرسل تنبيها إلى إيميل الإدارة عند كل تذكرة جديدة<br><span class="small num">avvacar.store@gmail.com</span></span></label></div>`;
-  if (pin) $("#pc").onclick = () => copy(`رابط مكتب خدمة العملاء:\n${location.origin}${location.pathname}\nالاسم: ${pin.name}\nالرقم السري: ${pin.pin}`);
+  if (pin) $("#pc").onclick = () => copy(`${location.origin}${location.pathname}#u=${encodeURIComponent(pin.name).replace(/\./g, "%2E")}.${pin.pin}`);
   $("#af").onsubmit = (e) => { e.preventDefault(); run($("#ab"), async () => { const p = await call("staff_add", { name: $("#an").value, role: $("[name=ar]:checked").value }); await vTeam(p); }, $("#tMsg")); };
   $$("[data-p]").forEach(b => b.onclick = () => run(b, async () => { const p = await call("staff_pin", { id: +b.dataset.p }); await vTeam(p); scrollTo(0, 0); }));
   $$("[data-a]").forEach(b => b.onclick = () => run(b, async () => { await call("staff_active", { id: +b.dataset.a, on: !!b.dataset.on }); await vTeam(); }));
@@ -717,9 +709,11 @@ async function vTeam(pin) {
 setInterval(() => { if (ME && !document.hidden) load(true); }, 60000);
 document.addEventListener("visibilitychange", () => { if (ME && !document.hidden) load(true); });
 (async () => {
-  const m = /^#setup=([\w-]{20,})$/.exec(location.hash); if (m) { setupKey = m[1]; T = ""; return showLogin(); }
-  if (!T) return showLogin();
-  try { await enter(await call("me")); } catch (e) { if (!ME) { T = ""; store.set(""); showLogin(e.message); } }
+  const t = /^#t=([0-9a-f]{64})$/.exec(location.hash), u = /^#u=([^.]+)\.(\d{6,12})$/.exec(location.hash);
+  if (t) { T = t[1]; store.set(T); lk.set(""); } else if (u) lk.set(location.hash.slice(3));
+  if (t || u) history.replaceState(null, "", location.pathname);
+  try { if (T && !u) return await enter(await call("me")); } catch (e) { if (ME) return; if (!lk.get()) { if (!/الاتصال/.test(e.message)) { T = ""; store.set(""); } return showLogin(e.message); } }
+  await relog();
 })();
 </script>
 </body>
