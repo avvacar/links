@@ -278,6 +278,17 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 .hide{display:none!important}
 .rel>a,.rel>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0;margin-top:0;color:var(--text);text-decoration:none}
 .rel>b{display:block;margin-bottom:8px}.rel>:last-child{padding-bottom:0}.rel small{margin-top:0}
+.pst{border:1px solid var(--line2);border-right:4px solid var(--cyan);border-radius:10px;padding:10px 14px;margin-top:10px;background:var(--bg2)}
+.pst b{display:block;font-size:16px;color:var(--cyan)}.pst span:not(.num){font-size:14px}
+.pst.ok{border-right-color:var(--ok)}.pst.ok b{color:var(--ok)}.pst.warn{border-right-color:var(--warn)}.pst.warn b{color:var(--warn)}.pst.bad{border-right-color:var(--bad)}.pst.bad b{color:var(--bad)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px;padding:0}
+.steps li{position:relative;text-align:center;font-size:12px;color:var(--dim);padding-top:20px}
+.steps li::before{content:"";position:absolute;top:0;right:50%;transform:translateX(50%);width:13px;height:13px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2);z-index:1}
+.steps li+li::after{content:"";position:absolute;top:6px;right:-50%;width:100%;height:2px;background:var(--line2)}
+.steps li.on{color:var(--text)}.steps li.on::before{background:var(--cyan);border-color:var(--cyan)}.steps li.on+li.on::after{background:var(--cyan)}
+.steps li.now{color:var(--cyan);font-weight:700}.steps li.now::before{box-shadow:0 0 0 4px rgba(0,215,249,.2)}
+.steps li.half::before{border-color:var(--warn);border-style:dashed}
+@media(max-width:560px){.tabs{gap:2px;padding:4px}.tabs button{font-size:13px;padding:10px 2px}}
 </style>
 </head>
 <body>
@@ -341,6 +352,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/cs-desk";
 const LINK = API.replace("cs-desk", "cs-link");
 const CT = API.replace("cs-desk", "cs-ticket");
+const CP = API.replace("cs-desk", "cs-preorder");
 const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -402,10 +414,10 @@ $("#logoHome").onclick = (e) => { e.preventDefault(); if (ME) go("list"); };
 
 function go(t) {
   tab = t; cur = null; seq++; if (location.hash) history.replaceState(null, "", location.pathname);
-  const tabs = [["list", "التذاكر"], ["new", "تذكرة جديدة"], ["links", "روابط العميل"]]; if (ME.role === "admin") tabs.push(["team", "الإدارة"]);
+  const tabs = [["list", "التذاكر"], ["new", "تذكرة جديدة"], ["pre", "المسبقة"], ["links", "الروابط"]]; if (ME.role === "admin") tabs.push(["team", "الإدارة"]);
   $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${k === t ? "on" : ""}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
-  scrollTo(0, 0); ({ list: vList, new: vTypes, links: vLinks, team: vTeam })[t]();
+  scrollTo(0, 0); ({ list: vList, new: vTypes, pre: vPre, links: vLinks, team: vTeam })[t]();
 }
 
 // ---------- list ----------
@@ -584,9 +596,66 @@ function uploader(box, kind = "media") {
   return { files: () => list.filter(f => f.st === "ok").map(f => ({ path: f.path, name: f.name })), busy: () => list.some(f => f.st === "up") };
 }
 
+// ---------- pre-orders: invoice -> transit -> warehouse -> prepared -> shipped ----------
+const ST5 = ["الفاتورة", "في الشحن", "المستودع", "التجهيز", "للعميل"];
+const old = (o) => o.level < 5 && !["cancelled"].includes(o.stage) && (!o.synced || Date.now() - Date.parse(o.synced) > 864e5);
+const inv = (d) => d ? `فاتورة ${dmy(d)}` : "";
+const dmy = (d) => { const p = String(d).slice(0, 10).split("-"); return p.length === 3 ? `<span class="num">${p[2]}/${p[1]}/${p[0]}</span>` : ""; };
+function preSay(o) {
+  const r = o.rolls || [], i = r.map(x => x.invoice).filter(Boolean)[0], arr = r.map(x => x.arrived).filter(Boolean).sort().pop(), mode = r.map(x => x.mode).filter(Boolean)[0], part = r.length > 1 && r.some(x => x.arrived);
+  return ({
+    none: ["لم يشمل في فاتورة", "لم يربط بأي رول أو فاتورة حتى الآن.", "bad"],
+    expected: ["مشمول مبدئيا", `دوره ${num(o.queue?.pos)} من ${num(o.queue?.of)} في ${inv(o.queue?.invoice)}${o.queue?.mode ? `، والشحنة في الطريق ${o.queue.mode}` : ""}. الرول يربط عند الوصول حسب أقدمية الطلبات، فلا تؤكده للعميل.`, "warn"],
+    invoiced: ["مشمول في الفاتورة", `${inv(i) || "مربوط برول"}. لم يسجل هل وصل المستودع، فاسأل الإدارة.`, "warn"],
+    transit: ["في الشحن", `مشمول في ${inv(i)}، والشحنة في الطريق${mode ? " " + mode : ""} ولم تصل المستودع بعد.${part ? " وصل جزء من الطلب." : ""}`, "info"],
+    arrived: ["وصل المستودع", `وصل بتاريخ ${dmy(arr)}${i ? `، من ${inv(i)}` : ""}. لم يجهز للشحن بعد.`, "ok"],
+    preparing: ["في التجهيز", `${esc(o.status || "")}.${o.shipments.length ? " صدرت بوليصة الشحن ولم تستلمها شركة الشحن بعد." : ""}`, "ok"],
+    shipping: ["مع شركة الشحن", "خرج من المستودع وهو في الطريق للعميل.", "ok"],
+    delivered: ["تم التسليم", "استلم العميل الطلب.", "ok"],
+    returned: ["رجع من شركة الشحن", "الشحنة راجعة من شركة الشحن.", "warn"],
+    cancelled: ["ملغي أو مسترجع", "هذا الطلب ملغي أو مسترجع.", "bad"],
+    review: ["يحتاج مراجعة", "الرول المربوط لا يطابق الخيار المسجل في الطلب. اسأل الإدارة قبل الرد على العميل.", "warn"],
+    normal: ["ليس طلبا مسبقا", `حالته في المتجر: ${esc(o.status || "غير معروفة")}.`, "info"],
+  })[o.stage] || ["", "", "info"];
+}
+function preBody(o) {
+  const stale = old(o); let [t, d, c] = preSay(o); if (stale) { t = "حالة غير محدثة"; c = "warn"; d = `آخر حالة مسجلة: ${preSay(o)[0]}. ${o.stage === "arrived" ? "الرول وصل المستودع، وقد يكون الطلب شحن بعدها." : ""}`; }
+  const track = !stale && !["cancelled", "returned", "review", "normal", "none"].includes(o.stage);
+  return `<div class="pst ${c}"><b>${t}</b><span>${d}</span></div>
+    ${track ? `<ol class="steps">${ST5.map((x, i) => `<li class="${o.stage === "expected" ? (i === 0 ? "half" : "") : i + 1 < o.level || o.stage === "delivered" ? "on" : i + 1 === o.level ? "on now" : ""}">${x}</li>`).join("")}</ol>` : ""}
+    ${o.shipments.map(s => `<div class="small" style="margin-top:8px">${esc(s.courier)} ${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener" style="color:var(--cyan)">${num(s.number)}</a>` : num(s.number)}</div>`).join("")}
+    ${o.late && !stale ? `<div class="w" style="color:var(--bad);font-weight:700;margin-top:8px">مضى ${num(o.days)} يوما على الطلب ولم يشحن. ارفع تذكرة للإدارة.</div>` : ""}
+    ${old(o) ? `<div class="w" style="color:var(--warn);font-weight:700;margin-top:8px">هذه الحالة لم تتحدث منذ ${fdt(o.synced)}. تأكد من الإدارة قبل الرد على العميل.</div>` : ""}`;
+}
+async function preInto(ref, box) { // inside a ticket or an order lookup
+  try { const { row: o } = await call("one", { ref: String(ref) }, CP); if (o && box.isConnected && (o.pre || (o.rolls.length && o.level < 5 && o.level > 0))) box.innerHTML = `<div class="obox"><b>حالة الطلب المسبق</b>${preBody(o)}</div>`; } catch { /* the rest of the order still shows */ }
+}
+const PF = [["all", "الكل"], ["none", "بدون فاتورة"], ["expected", "مبدئيا"], ["transit", "في الشحن"], ["arrived", "وصل المستودع"], ["late", "متأخر"], ["stale", "غير محدثة"]];
+let prow = null, pf = "all", pq = "", pone = null;
+const pin = (o, k) => k === "all" || (k === "late" ? o.late && !old(o) : old(o) ? k === "stale" : k === "none" ? ["none", "review"].includes(o.stage) : k === "transit" ? ["transit", "invoiced"].includes(o.stage) : o.stage === k);
+async function vPre() {
+  main.innerHTML = `<div class="tools"><input class="t" id="pq" type="search" placeholder="رقم الطلب أو الجوال أو الاسم" aria-label="بحث في الطلبات المسبقة"><div class="filters" id="pfl"></div></div><div id="prows"><div class="empty">جاري التحميل</div></div>`;
+  $("#pq").value = pq; let d; $("#pq").oninput = (e) => { pq = e.target.value; pone = null; drawPre(); clearTimeout(d); const ref = digits(pq);
+    if (ref.length >= 8 && ref.length <= 10 && !/^(05|5)/.test(ref) && !(prow || []).some(o => String(o.ref) === ref)) d = setTimeout(async () => { try { const j = await call("one", { ref }, CP); if (digits(pq) === ref) { pone = j.row || "x"; drawPre(); } } catch (er) { toast(er.message); } }, 400); };
+  if (prow) drawPre();
+  try { prow = (await call("list", {}, CP)).rows; if (tab === "pre") drawPre(); } catch (e) { if ($("#prows") && !prow) $("#prows").innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+function drawPre() {
+  const box = $("#prows"); if (!box || !prow) return; const s = pq.trim(), n = digits(s), tail = n.replace(/^(00966|966|0)/, "");
+  $("#pfl").classList.toggle("hide", !!s);
+  $("#pfl").innerHTML = PF.map(([k, l]) => `<button data-f="${k}" class="${pf === k ? "on" : ""}">${l} ${prow.filter(o => pin(o, k)).length}</button>`).join("");
+  $$("#pfl button").forEach(b => b.onclick = () => { pf = b.dataset.f; drawPre(); });
+  let l = s ? prow.filter(o => o.name.includes(s) || (n.length >= 4 && (String(o.ref).includes(n) || (tail.length >= 4 && o.phone.includes(tail))))) : prow.filter(o => pin(o, pf));
+  if (s && !l.length && pone && pone !== "x") l = [pone];
+  box.innerHTML = l.length ? l.map(o => `<div class="card pre"><div class="thead"><div><b style="font-size:16px">${esc(o.name)}</b><div class="meta">طلب ${num(o.ref)} · ${fday(o.at)}${o.days != null && o.level < 5 ? ` · مضى ${num(o.days)} يوما` : ""}</div></div></div>
+    <div class="small" style="margin:6px 0 2px">${o.items.map(i => esc([i.name, i.det].filter(Boolean).join("، ")) + (i.qty > 1 ? ` × ${num(i.qty)}` : "")).join("<br>")}</div>${preBody(o)}
+    ${o.synced ? `<div class="small" style="margin-top:10px;color:var(--dim)">آخر تحديث ${fdt(o.synced)}</div>` : ""}</div>`).join("") : `<div class="empty">${s ? (pone === "x" ? "لم نجد هذا الطلب." : "لا توجد نتيجة. لطلب غير مسبق اكتب رقم الطلب كاملا.") : "لا توجد طلبات هنا."}</div>`;
+}
+
 // ---------- customer's tickets in the complaints portal (same order number) ----------
 async function related(ref, box) {
   if (!box) return;
+  const pb = document.createElement("div"); box.before(pb); preInto(ref, pb);
   try {
     const r = await fetch(LINK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "related", token: T, ref: String(ref) }) });
     if (!r.ok) throw 0; const { rows: l } = await r.json(); if (!box.isConnected || !l.length) return;
