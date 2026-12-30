@@ -323,7 +323,7 @@ body.fx .bgfx{display:block}
 
   <!-- admin -->
   <div id="vAdmin" class="hide">
-    <div class="card"><div class="filters" id="flt"></div></div>
+    <div class="card"><div class="filters hide" id="src" style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)"></div><div class="filters" id="flt"></div></div>
     <div id="aList"></div>
   </div>
 
@@ -619,13 +619,64 @@ if (qs.get("o")) $("#ref").value = latin(qs.get("o")).replace(/\D/g, "");
 
 // ---------- management: ?admin=KEY ----------
 const AK = qs.get("admin");
-let A = { data: null, filter: "open" };
+let A = { data: null, filter: "open", src: "cust", staff: null, sf: "open" };
+// Staff tickets (team.html) shown beside the customers' tickets and linked by order number (owner request, 30 Dec 2026).
+const LINK = API.replace(/tickets$/, "cs-link");
+const S_ST = { new: "جديد", doing: "قيد التنفيذ", wait_customer: "بانتظار العميل", wait_pay: "بانتظار الدفع", done: "تم", rejected: "تعذر التنفيذ", withdrawn: "ملغي" };
+const S_TY = { edit: "تعديل طلب", new: "إنشاء طلب ورابط دفع", ship: "متابعة شحنة", missing: "منتج ناقص من الطلب", meters: "أمتار إضافية", bulk: "عرض سعر جملة", warranty: "تعديل بيانات الضمان", lead: "تذكير بمتابعة عميل", ask: "سؤال للإدارة", other: "طلب آخر" };
+const S_CL = { new: "new", doing: "review", wait_customer: "need_more", wait_pay: "need_more" };
+const sOpen = (r) => !["done", "rejected", "withdrawn"].includes(r.status);
+const linkCall = async (action) => { const r = await fetch(LINK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action, key: AK }) }); if (!r.ok) throw 0; return r.json(); };
+async function openStaff(code, btn) {
+  btn.disabled = true;
+  try { const { token } = await linkCall("portal_login"); localStorage.setItem("cs_t", token); sessionStorage.setItem("pk", AK); location.href = "team.html#" + code; }
+  catch { btn.disabled = false; alert("تعذر فتح تذكرة الموظف. حاول مرة أخرى."); }
+}
+const staffRow = (r) => `<button class="trow stf" data-c="${esc(r.code)}"><span><span class="c" style="display:block">${esc(r.code)}</span><span class="s" style="display:block">${esc(S_TY[r.type] || r.type)} · الموظف ${esc(r.by)}${r.urgent ? ' · <b style="color:var(--bad)">عاجل</b>' : ""}</span></span><span class="pill ${S_CL[r.status] || "closed"}">${S_ST[r.status] || ""}</span></button>`;
+const sVal = (f) => Array.isArray(f.v) ? f.v.map(p => `${p.name}${p.opt ? " (" + p.opt + ")" : ""} × ${p.qty}`).join("، ") : f.v;
+function renderStaff() {
+  const F = [["open", "المفتوحة"], ["closed", "المنتهية"], ["all", "الكل"]], rs = A.staff || [], ok = (r, k) => k === "all" || (k === "open") === sOpen(r);
+  $("#flt").innerHTML = F.map(([k, l]) => `<button data-f="${k}" class="${A.sf === k ? "on" : ""}">${l} <span class="num">${rs.filter(r => ok(r, k)).length}</span></button>`).join("");
+  $("#flt").querySelectorAll("button").forEach(b => b.onclick = () => { A.sf = b.dataset.f; renderAdmin(); });
+  const list = rs.filter(r => ok(r, A.sf)).sort((a, b) => (sOpen(b) - sOpen(a)) || (b.urgent - a.urgent) || (b.id - a.id));
+  $("#aList").innerHTML = list.map(r => {
+    const rel = r.order_ref ? (A.data.tickets || []).filter(t => Number(t.ref) === Number(r.order_ref)) : [];
+    return `<div class="card">${staffRow(r)}
+      <div class="meta">${r.order_ref ? `طلب <span class="num">${r.order_ref}</span> · ` : ""}${r.customer_name ? esc(r.customer_name) + " · " : ""}${r.phone ? `<span class="num">${esc(String(r.phone).replace(/^966(?=5\d{8}$)/, "0"))}</span> · ` : ""}${fdt(r.created_at)}</div>
+      <div class="desc">${(r.fields || []).map(f => `${esc(f.l)}: ${esc(sVal(f))}`).concat(r.note ? ["ملاحظة: " + esc(r.note)] : []).join("\n")}</div>
+      ${rel.length ? `<div class="stitle" style="margin:16px 0 8px">مرتبطة بتذاكر العميل</div><div class="tlist" style="margin-top:0">${rel.map(t => `<button class="trow cst" data-c="${esc(t.code)}"><span><span class="c" style="display:block">${esc(t.code)}</span><span class="s" style="display:block">${esc(t.type_title)}</span></span><span class="pill ${t.status}">${esc(t.status_ar)}</span></button>`).join("")}</div>` : ""}
+      <button class="btn stf" data-c="${esc(r.code)}" style="margin-top:14px">فتح التذكرة والرد</button></div>`;
+  }).join("") || `<div class="card small">لا توجد تذاكر.</div>`;
+  $("#aList").querySelectorAll(".cst").forEach(b => b.onclick = () => { A.src = "cust"; A.filter = "all"; history.replaceState(null, "", "#" + b.dataset.c); renderAdmin(); });
+  $("#aList").querySelectorAll(".stf").forEach(b => b.onclick = () => openStaff(b.dataset.c, b));
+}
+function renderSrc() {
+  $("#hT").innerHTML = A.src === "staff" ? "تذاكر <em>الموظفين</em>" : "تذاكر <em>العملاء</em>";
+  const el = $("#src"); el.classList.toggle("hide", !A.staff); if (!A.staff) return;
+  const n = { cust: (A.data.tickets || []).filter(t => t.status !== "closed").length, staff: A.staff.filter(sOpen).length };
+  el.innerHTML = [["cust", "تذاكر العملاء"], ["staff", "تذاكر الموظفين"]].map(([k, l]) => `<button data-k="${k}" class="${A.src === k ? "on" : ""}">${l} <span class="num">${n[k]}</span></button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { A.src = b.dataset.k; if (location.hash) history.replaceState(null, "", location.pathname + location.search); renderAdmin(); });
+}
 async function loadAdmin() {
   const { status, j } = await call({ action: "admin", key: AK });
   if (status !== 200) { $("#aList").innerHTML = `<div class="card">الرمز غير صحيح.</div>`; return; }
-  A.data = j; renderAdmin();
+  A.data = j;
+  const hit = location.hash && (j.tickets || []).find(t => "#" + t.code === location.hash); if (hit && hit.status === "closed" && A.filter === "open") A.filter = "all";
+  renderAdmin();
+  try { A.staff = (await linkCall("portal_list")).rows; renderSrc(); if (A.src === "staff" || A.staff.length) fillStaff(); } catch {}
+}
+// Adds the staff tickets of the same order into each customer card without redrawing it (keeps any reply being typed).
+function fillStaff() {
+  if (A.src === "staff") return renderStaff();
+  $("#aList").querySelectorAll(".stl").forEach(d => {
+    const rs = (A.staff || []).filter(r => r.order_ref && String(r.order_ref) === d.dataset.ref);
+    d.innerHTML = rs.length ? `<div class="stitle" style="margin:16px 0 8px">تذاكر الموظفين على نفس الطلب</div><div class="tlist" style="margin-top:0">${rs.map(staffRow).join("")}</div>` : "";
+    d.querySelectorAll(".stf").forEach(b => b.onclick = () => openStaff(b.dataset.c, b));
+  });
 }
 function renderAdmin() {
+  renderSrc();
+  if (A.src === "staff") return renderStaff();
   const F = [["open", "المفتوحة"], ["new", "مستلمة"], ["review", "قيد المراجعة"], ["need_more", "مطلوب مستندات"], ["closed", "مغلقة"], ["all", "الكل"]];
   const ts = A.data.tickets || [];
   const cnt = (k) => ts.filter(t => k === "all" || (k === "open" ? t.status !== "closed" : t.status === k)).length;
@@ -648,6 +699,7 @@ function renderAdmin() {
         <div class="meta">${esc(t.type_title)} · طلب <span class="num">${t.ref}</span> · ${esc(t.name || "")} · <span class="num">0${esc(t.phone || "")}</span><br><span class="en">${esc(t.email)}</span> · ${fdt(t.at)}</div></div>
         <span class="pill ${t.status}">${esc(t.status_ar)}</span></div>
       ${t.description ? `<div class="desc">${esc(t.description)}</div>` : ""}
+      <div class="stl" data-ref="${t.ref}"></div>
       <div class="at">${items}</div>
       ${evs ? `<div class="stitle" style="margin-top:16px">السجل</div><div class="tl">${evs}</div>` : ""}
       <div class="stitle" style="margin-top:16px">المحادثة</div>
@@ -683,6 +735,7 @@ function renderAdmin() {
   });
   $("#aList").querySelectorAll(".xp").forEach(b => b.onclick = () => exportPdf(A.data.tickets.find(t => t.id === Number(b.dataset.id))));
   $("#aList").querySelectorAll(".xz").forEach(b => b.onclick = () => exportZip(A.data.tickets.find(t => t.id === Number(b.dataset.id)), b));
+  fillStaff();
   if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
 }
 

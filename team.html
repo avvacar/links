@@ -276,6 +276,8 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 .toast{width:max-content;position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--cyan);color:#041014;font-weight:700;border-radius:12px;padding:11px 20px;opacity:0;transition:.25s;z-index:20;pointer-events:none;max-width:90vw}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .hide{display:none!important}
+.rel>a,.rel>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0;margin-top:0;color:var(--text);text-decoration:none}
+.rel>b{display:block;margin-bottom:8px}.rel>:last-child{padding-bottom:0}.rel small{margin-top:0}
 </style>
 </head>
 <body>
@@ -315,7 +317,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
     <svg class="mark" aria-hidden="true"><use href="#logo"/></svg>
     <span class="kicker"><i></i>للموظفين فقط</span>
     <h1>مكتب <em>خدمة العملاء</em></h1>
-    <p>سجل طلب العميل هنا، وتابعه حتى ينتهي.</p>
+    <p>افتح تذكرة للإدارة، وتابعها حتى تنتهي.</p>
   </section>
 
   <form class="card hide" id="vLogin">
@@ -328,6 +330,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
     <div class="msg" id="lMsg" role="alert"></div>
   </form>
 
+  <a class="lnk hide" id="portal" style="display:inline-block;text-decoration:none">‹ بوابة الشكاوى</a>
   <nav class="tabs hide" id="tabs"></nav>
   <main id="main"></main>
   <footer>A<b>VV</b>A CAR · منكم ولكم</footer>
@@ -336,6 +339,8 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 <datalist id="plist"></datalist>
 <script>
 const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/cs-desk";
+const LINK = API.replace("cs-desk", "cs-link");
+const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const latin = (s) => String(s).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -379,10 +384,10 @@ function showLogin(m = "") {
 function logout(m) { T = ""; ME = null; rows = []; cur = null; maxSeen = 0; known = null; store.set(""); showLogin(m); }
 async function enter(j) {
   if (j.token) { T = j.token; store.set(T); }
-  ME = j.me; TYPES = j.types; STATUS = j.status;
+  ME = j.me; TYPES = j.types.map(t => t.key === "ask" ? { ...t, hint: "استفسار عميل، أو متابعة تذكرته في بوابة الشكاوى" } : t); STATUS = j.status;
   $("#plist").innerHTML = (j.products || []).map(p => `<option value="${esc(p)}">`).join("");
   $("#hero").classList.add("hide"); $("#vLogin").classList.add("hide"); $("#who").classList.remove("hide"); $("#tabs").classList.remove("hide");
-  document.body.classList.add("fx"); $("#whoN").textContent = ME.name;
+  document.body.classList.add("fx"); $("#whoN").textContent = ME.name; $("#portal").classList.toggle("hide", !(PK && ME.role === "admin")); $("#portal").href = `ticket.html?admin=${encodeURIComponent(PK)}`;
   const m = /^#(CS-\d+)$/i.exec(location.hash);
   go("list"); if (m) openReq({ code: m[1] });
 }
@@ -396,14 +401,14 @@ $("#logoHome").onclick = (e) => { e.preventDefault(); if (ME) go("list"); };
 
 function go(t) {
   tab = t; cur = null; seq++; if (location.hash) history.replaceState(null, "", location.pathname);
-  const tabs = [["list", "الطلبات"], ["new", "طلب جديد"], ["links", "روابط العميل"]]; if (ME.role === "admin") tabs.push(["team", "الإدارة"]);
+  const tabs = [["list", "التذاكر"], ["new", "تذكرة جديدة"], ["links", "روابط العميل"]]; if (ME.role === "admin") tabs.push(["team", "الإدارة"]);
   $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${k === t ? "on" : ""}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
   scrollTo(0, 0); ({ list: vList, new: vTypes, links: vLinks, team: vTeam })[t]();
 }
 
 // ---------- list ----------
-const FL = [["open", "المفتوحة"], ["mine", "طلباتي"], ["pay", "بانتظار الدفع"], ["due", "متابعات اليوم"], ["closed", "المنتهية"]];
+const FL = [["open", "المفتوحة"], ["mine", "تذاكري"], ["pay", "بانتظار الدفع"], ["due", "متابعات اليوم"], ["closed", "المنتهية"]];
 const isDue = (r) => r.type === "lead" && !CLOSED.includes(r.status) && r.due_date && r.due_date <= today();
 const pass = { open: r => !CLOSED.includes(r.status), mine: r => r.staff_id === ME.id, pay: r => r.status === "wait_pay", due: isDue, closed: r => CLOSED.includes(r.status) };
 function vList() {
@@ -424,8 +429,8 @@ function ping(rs) {
   const top = Math.max(0, ...rs.map(r => r.id)); const fresh = rs.filter(r => r.id > maxSeen && r.staff_id !== ME.id && r.status === "new").length;
   const upd = known ? rs.filter(r => r.staff_id === ME.id && seen.upd(r) && known[r.id] !== r.updated_at) : [];
   known = Object.fromEntries(rs.map(r => [r.id, r.updated_at]));
-  if (upd.length) toast(`تحديث على طلبك ${upd[0].code}: ${STATUS[upd[0].status]}`);
-  else if (maxSeen && fresh) toast(fresh === 1 ? "وصل طلب جديد" : `وصلت طلبات جديدة: ${fresh}`);
+  if (upd.length) toast(`تحديث على تذكرتك ${upd[0].code}: ${STATUS[upd[0].status]}`);
+  else if (maxSeen && fresh) toast(fresh === 1 ? "وصلت تذكرة جديدة" : `وصلت تذاكر جديدة: ${fresh}`);
   maxSeen = Math.max(maxSeen, top); const n = rs.filter(r => r.status === "new").length;
   document.title = (ME.role === "admin" && n ? `(${n}) ` : "") + "AVVA CAR — مكتب خدمة العملاء";
 }
@@ -438,14 +443,14 @@ function draw() {
   if (flt !== "closed" && !s) list = [...list].sort((a, b) => (CLOSED.includes(a.status) - CLOSED.includes(b.status)) || (b.urgent - a.urgent) || (b.id - a.id));
   box.innerHTML = list.length ? list.map(r => `<button class="rrow" data-id="${r.id}"><span class="a"><b>${esc(r.title)}${r.customer_name ? " · " + esc(r.customer_name) : ""}</b><span class="pill ${r.status}">${esc(STATUS[r.status])}</span></span>
     <span class="m">${seen.upd(r) ? '<span style="color:var(--cyan);font-weight:700">تحديث جديد</span>' : ""}${r.urgent ? '<span class="urg">عاجل</span>' : ""}${isDue(r) ? '<span class="urg">موعد المتابعة حل</span>' : r.due_date && !CLOSED.includes(r.status) ? `<span>المتابعة ${fday(r.due_date)}</span>` : ""}${num(r.code)}${r.order_ref ? `<span>طلب ${num(r.order_ref)}</span>` : ""}<span>${esc(r.by)}</span><span>${fdt(r.created_at)}</span></span></button>`).join("")
-    : `<div class="empty">${s ? "لا توجد نتيجة لهذا البحث." : "لا توجد طلبات هنا."}</div>`;
+    : `<div class="empty">${s ? "لا توجد نتيجة لهذا البحث." : "لا توجد تذاكر هنا."}</div>`;
   $$(".rrow", box).forEach(b => b.onclick = () => openReq({ id: +b.dataset.id }));
 }
 
 // ---------- new ----------
 function vTypes() {
   main.innerHTML = `<div class="card"><div class="stitle">ماذا يحتاج العميل؟</div><div class="typeg">${TYPES.map(t => `<button class="type" data-k="${t.key}"><b>${esc(t.title)}</b><span>${esc(t.hint)}</span></button>`).join("")}</div></div>
-  <div class="card"><div class="note"><svg><use href="#i-warn"/></svg><div><b>إلغاء أو استرجاع أو شكوى على منتج؟</b><br>هذه لا تسجل هنا. أرسل للعميل رابط بوابة الشكاوى ليفتح تذكرة بنفسه.<br><button class="lnk" id="cpT">نسخ رابط بوابة الشكاوى</button></div></div></div>`;
+  <div class="card"><div class="note"><svg><use href="#i-warn"/></svg><div><b>إلغاء أو استرجاع أو شكوى على منتج؟</b><br>يفتحها العميل بنفسه من بوابة الشكاوى. أرسل له الرابط، وإذا احتجت متابعة تذكرته فافتح «سؤال للإدارة» برقم الطلب وترتبط بها تلقائيا.<br><button class="lnk" id="cpT">نسخ رابط بوابة الشكاوى</button></div></div></div>`;
   $$(".type", main).forEach(b => b.onclick = () => vForm(TYPES.find(t => t.key === b.dataset.k)));
   $("#cpT").onclick = () => copy("https://info.avvacar.com/ticket.html");
 }
@@ -474,8 +479,8 @@ function vForm(t) {
     <div class="card">${t.f.map(field).join("")}
     <div class="fld"><label class="f" for="nt">ملاحظة للإدارة</label><textarea class="t" id="nt" rows="2"></textarea></div>
     <div class="fld"><span class="flab">صور أو محادثة العميل</span><div id="up"></div></div>
-    <div class="fld"><label class="tick"><input type="checkbox" id="urg"><span>الطلب عاجل</span></label></div></div>
-    <div class="card"><div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button type="button" class="btn ghost" id="bk" style="width:auto">رجوع</button><button class="btn" id="snd">إرسال للإدارة</button></div><div class="msg" id="fMsg" role="alert"></div></div></form>`;
+    <div class="fld"><label class="tick"><input type="checkbox" id="urg"><span>التذكرة عاجلة</span></label></div></div>
+    <div class="card"><div style="display:grid;grid-template-columns:auto 1fr;gap:10px"><button type="button" class="btn ghost" id="bk" style="width:auto">رجوع</button><button class="btn" id="snd">فتح التذكرة</button></div><div class="msg" id="fMsg" role="alert"></div></div></form>`;
   $("#bk").onclick = () => go("new");
   $$("[data-add]").forEach(b => { const box = $("#" + b.dataset.add); addProduct(box); b.onclick = () => addProduct(box); });
   const up = uploader($("#up"));
@@ -484,7 +489,7 @@ function vForm(t) {
     for (const id of ["cn", "cp"]) { const i = $("#" + id); if (auto[id] && i.value === auto[id]) i.value = ""; auto[id] = ""; }
     if (ref.length < 8) return;
     d = setTimeout(async () => { try {
-      const j = await call("order", { ref }); if (last !== ref || !$("#obox")) return; $("#obox").innerHTML = obox(j.order, j.open);
+      const j = await call("order", { ref }); if (last !== ref || !$("#obox")) return; $("#obox").innerHTML = obox(j.order, j.open) + '<div id="rel"></div>'; related(ref, $("#rel"));
       if (j.order) for (const [id, v] of [["cn", j.order.name], ["cp", local(j.order.phone)]]) { const i = $("#" + id); if (!i.value && v) { i.value = v; auto[id] = v; } }
       $$("[data-o]", $("#obox")).forEach(b => b.onclick = () => openReq({ id: +b.dataset.o }));
     } catch (e) { if (last === ref && $("#obox")) $("#obox").innerHTML = `<div class="msg bad">${esc(e.message)}</div>`; } }, 450);
@@ -496,11 +501,11 @@ function vForm(t) {
       values[f.k] = f.w === "check" ? $("#" + id).checked : f.w === "multi" ? $$(`[name=${id}]:checked`).map(x => x.value) : f.w === "select" ? ($(`[name=${id}]:checked`)?.value || "")
         : f.w === "products" ? $$(".prow", $("#" + id)).map(r => ({ name: $(".pn", r).value, opt: $(".po", r).value, qty: $(".pq", r).value })) : $("#" + id).value; }
     const j = await call("create", { type: t.key, order_ref: $("#oref")?.value, customer_name: $("#cn").value, phone: $("#cp").value, values, note: $("#nt").value, urgent: $("#urg").checked, files: up.files() });
-    rows = []; show(j.r); toast(`تم الإرسال برقم ${j.r.code}`);
+    rows = []; show(j.r); toast(`فتحت التذكرة ${j.r.code}`);
   }, $("#fMsg")); };
 }
 function obox(o, open = []) {
-  const dup = open.length ? `<div class="w">يوجد طلب مفتوح على نفس الرقم: ${open.map(r => `<button type="button" class="lnk" data-o="${r.id}">${esc(r.title)} ${num(r.code)}</button>`).join("، ")}</div>` : "";
+  const dup = open.length ? `<div class="w">يوجد تذكرة موظف مفتوحة على نفس الطلب: ${open.map(r => `<button type="button" class="lnk" data-o="${r.id}">${esc(r.title)} ${num(r.code)}</button>`).join("، ")}</div>` : "";
   if (!o) return `<div class="obox"><div class="w">لم نجد هذا الرقم. إذا كان الطلب جديدا فقد لا يظهر إلا بعد التحديث القادم، فتأكد من الرقم ثم أكمل.</div>${dup}</div>`;
   return `<div class="obox"><div class="top"><span>${esc(o.name || "")}</span>${o.status ? `<span style="color:var(--cyan)">${esc(o.status)}</span>` : ""}</div>
     <ul>${o.items.map(i => `<li>${esc(i.name)}${i.qty > 1 ? ` × ${num(i.qty)}` : ""}${i.det ? `<small style="margin-top:0">${esc(i.det)}</small>` : ""}</li>`).join("")}</ul>
@@ -528,26 +533,37 @@ function uploader(box) {
   return { files: () => list.filter(f => f.st === "ok").map(f => ({ path: f.path, name: f.name })), busy: () => list.some(f => f.st === "up") };
 }
 
+// ---------- customer's tickets in the complaints portal (same order number) ----------
+async function related(ref, box) {
+  if (!box) return;
+  try {
+    const r = await fetch(LINK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "related", token: T, ref: String(ref) }) });
+    if (!r.ok) throw 0; const { rows: l } = await r.json(); if (!box.isConnected || !l.length) return;
+    box.innerHTML = `<div class="obox rel"><b>تذاكر العميل في بوابة الشكاوى</b>${l.map(t => { const x = `<span>${num(t.code)} ${esc(t.title)}<small>${fdt(t.at)}</small></span><span class="pill ${esc(t.status)}">${esc(t.status_ar)}</span>`; return PK && ME.role === "admin" ? `<a href="ticket.html?admin=${encodeURIComponent(PK)}#${esc(t.code)}">${x}</a>` : `<div>${x}</div>`; }).join("")}</div>`;
+  } catch { if (box.isConnected) box.innerHTML = '<div class="small" style="margin-top:8px">تعذر جلب تذاكر بوابة الشكاوى.</div>'; }
+}
+
 // ---------- detail ----------
-async function openReq(p) { cur = p; seq++; main.innerHTML = '<div class="empty">جاري التحميل</div>'; scrollTo(0, 0); try { const j = await call("get", p); if (cur === p) show(j.r); } catch (e) { if (cur === p) main.innerHTML = `<div class="empty">${esc(e.message)}<br><button class="lnk" onclick="go('list')">الرجوع إلى الطلبات</button></div>`; } }
+async function openReq(p) { cur = p; seq++; main.innerHTML = '<div class="empty">جاري التحميل</div>'; scrollTo(0, 0); try { const j = await call("get", p); if (cur === p) show(j.r); } catch (e) { if (cur === p) main.innerHTML = `<div class="empty">${esc(e.message)}<br><button class="lnk" onclick="go('list')">الرجوع إلى التذاكر</button></div>`; } }
 const val = (f) => Array.isArray(f.v) ? f.v.map(p => `${p.name}${p.opt ? " (" + p.opt + ")" : ""} × ${p.qty}`).join("\n") : f.k === "due" ? fday(f.v) : f.v;
 const asText = (r) => [`${r.title} — ${r.code}${r.urgent ? " (عاجل)" : ""}`, r.order_ref && `رقم الطلب: ${r.order_ref}`, r.customer_name && `العميل: ${r.customer_name}`, r.phone && `الجوال: ${local(r.phone)}`, ...r.fields.map(f => `${f.l}: ${val(f)}`), r.note && `ملاحظة: ${r.note}`, `الموظف: ${r.by}`].filter(Boolean).join("\n");
 const payText = (r) => `${r.customer_name ? `الأخ الكريم / ${r.customer_name}،\n` : ""}هذا رابط إتمام الدفع لطلبك من AVVACAR:\n${r.pay_link}`;
 const wa = (r, t = "") => `https://wa.me/${r.phone}${t ? "?text=" + encodeURIComponent(t) : ""}`;
 function show(r) {
   cur = r; seq++; seen.put(r); const adm = ME.role === "admin", open = !CLOSED.includes(r.status); history.replaceState(null, "", "#" + r.code); scrollTo(0, 0);
-  main.innerHTML = `<button class="lnk" id="bk">‹ كل الطلبات</button>
+  main.innerHTML = `<button class="lnk" id="bk">‹ كل التذاكر</button>
   <div class="card" style="margin-top:6px"><div class="thead"><div><div style="font-size:19px;font-weight:700">${esc(r.title)}</div><div class="meta">${num(r.code)} · ${esc(r.by)} · ${fdt(r.created_at)}${r.urgent ? ' · <span class="urg">عاجل</span>' : ""}</div></div><span class="pill ${r.status}">${esc(STATUS[r.status])}</span></div>
     <dl class="kv">${[["رقم الطلب", r.order_ref && num(r.order_ref)], ["العميل", esc(r.customer_name)], ["الجوال", r.phone && num(local(r.phone))], ...r.fields.map(f => [f.l, esc(val(f))]), ["ملاحظة", esc(r.note)], ["رقم الطلب الجديد", r.new_order_ref && num(r.new_order_ref)]].filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join("")}</dl>
-    ${r.order ? obox(r.order) : ""}
+    ${r.order ? obox(r.order) : ""}<div id="rel"></div>
     <div class="acts"><button class="btn ghost" id="cp">نسخ التفاصيل</button>${r.phone ? `<a class="btn ghost" style="text-decoration:none" href="${wa(r)}" target="_blank" rel="noopener">واتساب العميل</a>` : ""}
-    ${!adm && r.staff_id === ME.id && r.status === "new" ? '<button class="btn ghost" data-s="withdrawn">إلغاء الطلب</button>' : ""}${!adm && r.type === "lead" ? (open ? '<button class="btn" data-s="done">تمت المتابعة</button>' : '<button class="btn ghost" data-s="new">إعادة فتح</button>') : ""}</div></div>
+    ${!adm && r.staff_id === ME.id && r.status === "new" ? '<button class="btn ghost" data-s="withdrawn">إلغاء التذكرة</button>' : ""}${!adm && r.type === "lead" ? (open ? '<button class="btn" data-s="done">تمت المتابعة</button>' : '<button class="btn ghost" data-s="new">إعادة فتح</button>') : ""}</div></div>
   ${r.pay_link ? `<div class="card pay"><div class="stitle">رابط الدفع</div><div class="linkbox">${esc(r.pay_link)}</div><div class="acts">${r.phone ? `<a class="btn" style="text-decoration:none" href="${esc(wa(r, payText(r)))}" target="_blank" rel="noopener">إرسال للعميل بالواتساب</a>` : ""}<button class="btn ghost" id="cpP">نسخ الرسالة</button></div></div>` : ""}
   ${adm ? `<div class="card"><div class="stitle">إجراء الإدارة</div><div class="filters">${Object.entries(STATUS).filter(([k]) => k !== "withdrawn").map(([k, l]) => `<button data-s="${k}" class="${r.status === k ? "on" : ""}">${esc(l)}</button>`).join("")}</div>
     <div class="row fld"><div><label class="f" for="pl">رابط الدفع</label><input class="t" id="pl" dir="ltr" inputmode="url" placeholder="https://" value="${esc(r.pay_link || "")}"></div><div><label class="f" for="no">رقم الطلب الجديد في سلة</label><input class="t num" id="no" inputmode="numeric" value="${esc(r.new_order_ref || "")}"></div></div>
     <div class="acts"><button class="btn" id="sv">حفظ</button></div><div class="msg" id="aMsg" role="alert"></div></div>` : ""}
-  <div class="card"><div class="stitle">المتابعة</div><div class="chat">${r.messages.map(m => m.kind === "status" && !m.files.length ? `<div class="ev">${esc(m.by)} · ${esc(m.text)} · ${fdt(m.at)}</div>` : `<div class="bub ${m.mine_id === ME.id ? "admin" : "customer"}"><div class="bh"><b>${esc(m.by)}</b><span>${fdt(m.at)}</span></div>${m.text ? `<div class="bt">${linkify(m.text)}</div>` : ""}${m.files.length ? `<div class="bf">${m.files.filter(f => f.url).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${f.mime.startsWith("video") ? `<video src="${esc(f.url)}" preload="metadata" muted></video>` : `<img src="${esc(f.url)}" alt="${esc(f.name)}" loading="lazy">`}</a>`).join("")}</div>` : ""}</div>`).join("")}</div>
+  <div class="card"><div class="stitle">المتابعة</div><div class="chat">${r.messages.map(m => m.kind === "status" && !m.files.length ? `<div class="ev">${esc(m.by)} · ${esc(m.text === "أنشأ الطلب" ? "فتح التذكرة" : m.text)} · ${fdt(m.at)}</div>` : `<div class="bub ${m.mine_id === ME.id ? "admin" : "customer"}"><div class="bh"><b>${esc(m.by)}</b><span>${fdt(m.at)}</span></div>${m.text ? `<div class="bt">${linkify(m.text === "أنشأ الطلب" ? "فتح التذكرة" : m.text)}</div>` : ""}${m.files.length ? `<div class="bf">${m.files.filter(f => f.url).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${f.mime.startsWith("video") ? `<video src="${esc(f.url)}" preload="metadata" muted></video>` : `<img src="${esc(f.url)}" alt="${esc(f.name)}" loading="lazy">`}</a>`).join("")}</div>` : ""}</div>`).join("")}</div>
     <form class="reply" id="rf"><label class="f" for="rt">اكتب ردا أو ملاحظة</label><textarea class="t" id="rt" rows="3"></textarea><div id="ru" style="margin-top:10px"></div><button class="btn" id="rs" style="margin-top:12px">إرسال</button><div class="msg" id="rMsg" role="alert"></div></form></div>`;
+  const lref = r.order_ref || r.new_order_ref; if (lref) related(lref, $("#rel"));
   $("#bk").onclick = () => go("list"); $("#cp").onclick = () => copy(asText(r)); if ($("#cpP")) $("#cpP").onclick = () => copy(payText(r));
   $$("[data-s]", main).forEach(b => b.onclick = () => run(b, async () => { if (b.dataset.s !== r.status) show((await call("status", { id: r.id, status: b.dataset.s })).r); }));
   if ($("#sv")) $("#sv").onclick = () => run($("#sv"), async () => { show((await call("pay", { id: r.id, link: $("#pl").value, new_order_ref: $("#no").value })).r); toast("تم الحفظ"); }, $("#aMsg"));
@@ -569,8 +585,8 @@ async function vTeam(pin) {
   if (my !== seq || tab !== "team") return;
   main.innerHTML = `<div class="card"><div class="stitle">إضافة موظف</div><form id="af"><div class="row"><div><label class="f" for="an">اسم الموظف</label><input class="t" id="an" autocomplete="off"></div><div role="group" aria-label="الصلاحية"><span class="flab">الصلاحية</span><div class="chips"><label><input type="radio" name="ar" value="staff" checked><span>موظف</span></label><label><input type="radio" name="ar" value="admin"><span>إدارة</span></label></div></div></div><button class="btn" id="ab" style="margin-top:14px">إضافة وإصدار رقم سري</button><div class="msg" id="tMsg" role="alert"></div></form>
     ${pin ? `<div class="pinbox"><div>الرقم السري للموظف ${esc(pin.name)}</div><div class="p">${esc(pin.pin)}</div><div class="small">يظهر مرة واحدة فقط. انسخه وأرسله للموظف.</div><button class="btn sm" id="pc" style="margin-top:10px">نسخ بيانات الدخول</button></div>` : ""}</div>
-  <div class="card"><div class="stitle">الموظفون وطلباتهم في آخر 30 يوما</div>${j.staff.map(s => `<div class="trw"><div><b>${esc(s.name)}</b>${s.role === "admin" ? ' <span class="small">إدارة</span>' : ""}${s.active ? "" : ' <span class="urg">موقوف</span>'}<small>سجل ${num(s.total)}، انتهى منها ${num(s.done)}${s.last_login ? " · آخر دخول " + fdt(s.last_login) : s.has_pin ? " · لم يدخل بعد" : " · ينتظر إصدار الرقم السري"}</small></div>${s.id === ME.id ? "" : `<div class="chips"><button class="btn ghost sm" data-p="${s.id}">${s.has_pin ? "رقم سري جديد" : "إصدار رقم سري"}</button><button class="btn ghost sm" data-a="${s.id}" data-on="${s.active ? "" : 1}">${s.active ? "إيقاف" : "تفعيل"}</button></div>`}</div>`).join("")}</div>
-  <div class="card"><label class="tick"><input type="checkbox" id="ma"${j.mail_alert ? " checked" : ""}><span>أرسل تنبيها إلى إيميل الإدارة عند كل طلب جديد<br><span class="small num">avvacar.store@gmail.com</span></span></label></div>`;
+  <div class="card"><div class="stitle">الموظفون وتذاكرهم في آخر 30 يوما</div>${j.staff.map(s => `<div class="trw"><div><b>${esc(s.name)}</b>${s.role === "admin" ? ' <span class="small">إدارة</span>' : ""}${s.active ? "" : ' <span class="urg">موقوف</span>'}<small>سجل ${num(s.total)}، انتهى منها ${num(s.done)}${s.last_login ? " · آخر دخول " + fdt(s.last_login) : s.has_pin ? " · لم يدخل بعد" : " · ينتظر إصدار الرقم السري"}</small></div>${s.id === ME.id ? "" : `<div class="chips"><button class="btn ghost sm" data-p="${s.id}">${s.has_pin ? "رقم سري جديد" : "إصدار رقم سري"}</button><button class="btn ghost sm" data-a="${s.id}" data-on="${s.active ? "" : 1}">${s.active ? "إيقاف" : "تفعيل"}</button></div>`}</div>`).join("")}</div>
+  <div class="card"><label class="tick"><input type="checkbox" id="ma"${j.mail_alert ? " checked" : ""}><span>أرسل تنبيها إلى إيميل الإدارة عند كل تذكرة جديدة<br><span class="small num">avvacar.store@gmail.com</span></span></label></div>`;
   if (pin) $("#pc").onclick = () => copy(`رابط مكتب خدمة العملاء:\n${location.origin}${location.pathname}\nالاسم: ${pin.name}\nالرقم السري: ${pin.pin}`);
   $("#af").onsubmit = (e) => { e.preventDefault(); run($("#ab"), async () => { const p = await call("staff_add", { name: $("#an").value, role: $("[name=ar]:checked").value }); await vTeam(p); }, $("#tMsg")); };
   $$("[data-p]").forEach(b => b.onclick = () => run(b, async () => { const p = await call("staff_pin", { id: +b.dataset.p }); await vTeam(p); scrollTo(0, 0); }));
