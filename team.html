@@ -354,6 +354,7 @@ const LINK = API.replace("cs-desk", "cs-link");
 const CT = API.replace("cs-desk", "cs-ticket");
 const CC = API.replace("cs-desk", "cs-customer");
 const CS = API.replace("cs-desk", "avva-salla");
+const CM = API.replace("cs-desk", "cs-commission");
 const CP = API.replace("cs-desk", "cs-preorder");
 const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -413,10 +414,10 @@ $("#logoHome").onclick = (e) => { e.preventDefault(); if (ME) go("list"); };
 
 function go(t) {
   tab = t; cur = null; seq++; if (location.hash) history.replaceState(null, "", location.pathname);
-  const tabs = [["list", "التذاكر"], ["new", "تذكرة جديدة"], ["pre", "المسبقة"], ["links", "العميل"]]; if (ME.role === "admin") tabs.push(["team", "الإدارة"]);
+  const tabs = [["list", "التذاكر"], ["new", "تذكرة جديدة"], ["pre", "المسبقة"], ["links", "العميل"]]; tabs.push(ME.role === "admin" ? ["team", "الإدارة"] : ["mine", "حسابي"]);
   $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${k === t ? "on" : ""}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
-  scrollTo(0, 0); ({ list: vList, new: vTypes, pre: vPre, links: vLinks, team: vTeam })[t]();
+  scrollTo(0, 0); ({ list: vList, new: vTypes, pre: vPre, links: vLinks, team: vTeam, mine: vMine })[t]();
 }
 
 // ---------- list ----------
@@ -732,6 +733,28 @@ function vLinks() {
   };
   $("#cs").onsubmit = (e) => { e.preventDefault(); find(); };
   if (cq) { $("#cq").value = cq; find(); }
+}
+
+// ---------- my account: orders closed without a discount code ----------
+const MN = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const mName = (m) => `${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+async function vMine(month) {
+  const cm = today().slice(0, 7), my = ++seq; month = typeof month === "string" ? month : cm; let j;
+  if (!$("#mt")) main.innerHTML = '<div class="empty">جاري التحميل</div>';
+  try { j = await call("list", { month }, CM); } catch (e) { if (my === seq && tab === "mine") main.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (my === seq && tab === "mine") paintMine(j, cm);
+}
+function paintMine(j, cm) {
+  const prev = new Date(Date.UTC(+cm.slice(0, 4), +cm.slice(5) - 2, 1)).toISOString().slice(0, 7);
+  main.innerHTML = `<form class="card" id="mf"><div class="stitle" style="font-size:17px">طلب خلصته بدون كود</div><label class="f" for="mr">رقم الطلب</label><div class="txtrow"><input class="t num" id="mr" inputmode="numeric" autocomplete="off"><button class="btn" id="mb">إضافة</button></div><div class="small" style="margin-top:8px">نتأكد من الطلب في سلة، ثم ينضاف إلى حسابك.</div><div class="msg" id="mm" role="alert"></div></form>
+  <div class="card" id="mt"><div class="filters">${[cm, prev].map(m => `<button data-m="${m}" class="${m === j.month ? "on" : ""}">${mName(m)}</button>`).join("")}</div>
+    <div style="text-align:center;margin:18px 0 6px"><div class="num" style="font-size:34px;font-weight:700;color:var(--cyan)">${j.total.toFixed(2)}</div><div>ريال، عن ${num(j.count)} طلب بدون كود</div></div>
+    <div class="small" style="text-align:center">نسبة الكود الخاص فيك تنحسب من الإدارة، وليست ضمن هذا الرقم.</div></div>
+  ${j.claims.length ? `<div class="card"><div class="stitle">بانتظار التأكيد أو لم تحسب</div>${j.claims.map(c => `<div class="trw"><div><b>${num(c.ref)}</b><small>${esc(c.name || "")}${c.status === "rejected" ? `${c.name ? " · " : ""}${esc(c.reason || "")}` : ""}</small></div>${c.status === "pending" ? `<div class="chips"><span class="pill wait_pay">بانتظار التأكيد</span><button class="lnk" data-u="${c.ref}">حذف</button></div>` : '<span class="pill rejected">لم يحسب</span>'}</div>`).join("")}</div>` : ""}
+  <div class="card"><div class="stitle">الطلبات المحسوبة</div>${j.rows.length ? j.rows.map(o => `<div class="trw"><div><b>${num(o.ref)}</b><small>${[esc(o.name || ""), o.at ? fday(o.at) : ""].filter(Boolean).join(" · ")}</small></div>${o.state === "ok" ? `<b class="num">${o.amount.toFixed(2)}</b>` : '<span class="pill rejected">ملغي، لا يحسب</span>'}</div>`).join("") : '<div class="empty">لا توجد طلبات في هذا الشهر.</div>'}</div>`;
+  $("#mf").onsubmit = (e) => { e.preventDefault(); run($("#mb"), async () => { const x = await call("add", { ref: $("#mr").value }, CM); if (tab === "mine") paintMine(x, cm); toast("انضاف، وبانتظار التأكيد"); }, $("#mm")); };
+  $$("[data-m]").forEach(b => b.onclick = () => vMine(b.dataset.m));
+  $$("[data-u]").forEach(b => b.onclick = () => run(b, async () => { const x = await call("undo", { ref: b.dataset.u, month: j.month }, CM); if (tab === "mine") paintMine(x, cm); }, $("#mm")));
 }
 
 // ---------- team ----------
