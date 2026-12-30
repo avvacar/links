@@ -292,6 +292,7 @@ label.f,.flab{display:block;font-size:14px;color:#C3C8D2;margin:0 0 6px;font-wei
 .facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 8px;font-weight:600}
 .cnote{border:1px solid rgba(255,181,71,.4);background:rgba(255,181,71,.07);border-radius:10px;padding:10px 14px;margin-top:10px;overflow-wrap:anywhere}.cnote b{color:var(--warn)}.cnote>div{white-space:pre-wrap}.cnote .lnk{padding:2px 0}
 .obox details{margin-top:8px}.obox summary{cursor:pointer;color:var(--cyan);font-weight:600;padding:6px 0}.cust .rel>:first-child{border-top:1px solid var(--line)}
+.rf{margin-top:10px}#pra:empty{display:none}#pra .rf{margin:0}
 </style>
 </head>
 <body>
@@ -352,6 +353,7 @@ const API = "https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/cs-desk";
 const LINK = API.replace("cs-desk", "cs-link");
 const CT = API.replace("cs-desk", "cs-ticket");
 const CC = API.replace("cs-desk", "cs-customer");
+const CS = API.replace("cs-desk", "avva-salla");
 const CP = API.replace("cs-desk", "cs-preorder");
 const PK = (() => { try { return sessionStorage.getItem("pk") || ""; } catch { return ""; } })(); // set by the portal management page in this tab
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -402,6 +404,7 @@ async function enter(j) {
   ME = j.me; TYPES = j.types.map(t => t.key === "ask" ? { ...t, hint: "استفسار عميل، أو متابعة تذكرته في بوابة الشكاوى" } : t); STATUS = j.status;
   $("#plist").innerHTML = (j.products || []).map(p => `<option value="${esc(p)}">`).join("");
   $("#hero").classList.add("hide"); $("#vLogin").classList.add("hide"); $("#who").classList.remove("hide"); $("#tabs").classList.remove("hide");
+  call("status", {}, CS).then(x => { LIVE = x.connected; if (LIVE && tab === "pre") drawPre(); }).catch(() => {});
   document.body.classList.add("fx"); $("#whoN").textContent = ME.name; $("#portal").classList.toggle("hide", !(PK && ME.role === "admin")); $("#portal").href = `ticket.html?admin=${encodeURIComponent(PK)}`;
   const m = /^#(CS-\d+)$/i.exec(location.hash);
   go("list"); if (m) openReq({ code: m[1] });
@@ -494,7 +497,7 @@ function vCust(t) {
     d = setTimeout(async () => { try {
       const [a, c] = await Promise.all([call("order", { ref }, CT), call("order", { ref })]); if (last !== ref || !$("#obox")) return; cust = c.order;
       $("#obox").innerHTML = obox(c.order, []) + '<div id="rel"></div>'; related(ref, $("#rel")); if (!$("#em").value && a.email) $("#em").value = autoE = a.email;
-    } catch (er) { if (last === ref && $("#obox")) $("#obox").innerHTML = `<div class="msg bad">${esc(er.message)}</div>`; } }, 450); };
+    } catch (er) { if (last === ref && $("#obox")) $("#obox").innerHTML = `<div class="msg bad">${esc(er.message)}</div>${rfBtn(ref, "اسحبه من سلة")}`; } }, 450); };
   $("#cf").onsubmit = (e) => { e.preventDefault(); run($("#snd"), async () => {
     if (Object.values(ups).some(x => x.busy())) throw new Error("انتظر حتى يكتمل رفع الملفات.");
     const ref = digits($("#oref").value);
@@ -565,11 +568,11 @@ function vForm(t) {
 }
 function obox(o, open = []) {
   const dup = open.length ? `<div class="w">يوجد تذكرة موظف مفتوحة على نفس الطلب: ${open.map(r => `<button type="button" class="lnk" data-o="${r.id}">${esc(r.title)} ${num(r.code)}</button>`).join("، ")}</div>` : "";
-  if (!o) return `<div class="obox"><div class="w">لم نجد هذا الرقم. إذا كان الطلب جديدا فقد لا يظهر إلا بعد التحديث القادم، فتأكد من الرقم ثم أكمل.</div>${dup}</div>`;
+  if (!o) return `<div class="obox"><div class="w">لم نجد هذا الرقم. إذا كان الطلب جديدا فقد لا يظهر إلا بعد التحديث القادم، فتأكد من الرقم ثم أكمل.</div>${rfBtn(digits($("#oref")?.value), "اسحبه من سلة")}${dup}</div>`;
   return `<div class="obox"><div class="top"><span>${esc(o.name || "")}</span>${o.status ? `<span style="color:var(--cyan)">${esc(o.status)}</span>` : ""}</div>
     <ul>${o.items.map(i => `<li>${esc(i.name)}${i.qty > 1 ? ` × ${num(i.qty)}` : ""}${i.det ? `<small style="margin-top:0">${esc(i.det)}</small>` : ""}</li>`).join("")}</ul>
     ${o.closed ? '<div class="w">هذا الطلب ملغي أو مسترجع.</div>' : /جاري التوصيل|تم التوصيل|تم تسليم/.test(o.status || "") ? '<div class="w">هذا الطلب خرج من المستودع.</div>' : ""}${dup}
-    <small>${[o.city, o.date ? "تاريخ الطلب " + fday(o.date) : "", o.payment].filter(Boolean).map(esc).join(" · ")}${o.synced ? `<br>آخر تحديث للبيانات ${fdt(o.synced)}، وقد تكون تغيرت في سلة بعدها.` : ""}</small></div>`;
+    <small>${[o.city, o.date ? "تاريخ الطلب " + fday(o.date) : "", o.payment].filter(Boolean).map(esc).join(" · ")}${o.synced ? `<br>آخر تحديث للبيانات ${fdt(o.synced)}، وقد تكون تغيرت في سلة بعدها.` : ""}</small>${rfBtn(o.ref)}</div>`;
 }
 function uploader(box, kind = "media") {
   const acc = kind === "photo" ? "image/*" : kind === "video" ? "video/*" : "image/*,video/*", word = kind === "photo" ? "إرفاق صور" : kind === "video" ? "إرفاق فيديو" : "إرفاق صور أو فيديو";
@@ -631,7 +634,7 @@ const PF = [["all", "الكل"], ["none", "بدون فاتورة"], ["expected",
 let prow = null, pf = "all", pq = "", pone = null;
 const pin = (o, k) => k === "all" || (k === "late" ? o.late && !old(o) : old(o) ? k === "stale" : k === "none" ? ["none", "review"].includes(o.stage) : k === "transit" ? ["transit", "invoiced"].includes(o.stage) : o.stage === k);
 async function vPre() {
-  main.innerHTML = `<div class="tools"><input class="t" id="pq" type="search" placeholder="رقم الطلب أو الجوال أو الاسم" aria-label="بحث في الطلبات المسبقة"><div class="filters" id="pfl"></div></div><div id="prows"><div class="empty">جاري التحميل</div></div>`;
+  main.innerHTML = `<div class="tools"><input class="t" id="pq" type="search" placeholder="رقم الطلب أو الجوال أو الاسم" aria-label="بحث في الطلبات المسبقة"><div class="filters" id="pfl"></div><div id="pra"></div></div><div id="prows"><div class="empty">جاري التحميل</div></div>`;
   $("#pq").value = pq; let d; $("#pq").oninput = (e) => { pq = e.target.value; pone = null; drawPre(); clearTimeout(d); const ref = digits(pq);
     if (ref.length >= 8 && ref.length <= 10 && !/^(05|5)/.test(ref) && !(prow || []).some(o => String(o.ref) === ref)) d = setTimeout(async () => { try { const j = await call("one", { ref }, CP); if (digits(pq) === ref) { pone = j.row || "x"; drawPre(); } } catch (er) { toast(er.message); } }, 400); };
   if (prow) drawPre();
@@ -640,13 +643,14 @@ async function vPre() {
 function drawPre() {
   const box = $("#prows"); if (!box || !prow) return; const s = pq.trim(), n = digits(s), tail = n.replace(/^(00966|966|0)/, "");
   $("#pfl").classList.toggle("hide", !!s);
+  $("#pra").innerHTML = rfBtn("all", "تحديث كل الطلبات من سلة");
   $("#pfl").innerHTML = PF.map(([k, l]) => `<button data-f="${k}" class="${pf === k ? "on" : ""}">${l} ${prow.filter(o => pin(o, k)).length}</button>`).join("");
   $$("#pfl button").forEach(b => b.onclick = () => { pf = b.dataset.f; drawPre(); });
   let l = s ? prow.filter(o => o.name.includes(s) || (n.length >= 4 && (String(o.ref).includes(n) || (tail.length >= 4 && o.phone.includes(tail))))) : prow.filter(o => pin(o, pf));
   if (s && !l.length && pone && pone !== "x") l = [pone];
   box.innerHTML = l.length ? l.map(o => `<div class="card pre"><div class="thead"><div><b style="font-size:16px">${esc(o.name)}</b><div class="meta">طلب ${num(o.ref)} · ${fday(o.at)}${o.days != null && o.level < 5 ? ` · مضى ${num(o.days)} يوما` : ""}</div></div></div>
     <div class="small" style="margin:6px 0 2px">${o.items.map(i => esc([i.name, i.det].filter(Boolean).join("، ")) + (i.qty > 1 ? ` × ${num(i.qty)}` : "")).join("<br>")}</div>${preBody(o)}
-    ${o.synced ? `<div class="small" style="margin-top:10px;color:var(--dim)">آخر تحديث ${fdt(o.synced)}</div>` : ""}</div>`).join("") : `<div class="empty">${s ? (pone === "x" ? "لم نجد هذا الطلب." : "لا توجد نتيجة. لطلب غير مسبق اكتب رقم الطلب كاملا.") : "لا توجد طلبات هنا."}</div>`;
+    ${o.synced ? `<div class="small" style="margin-top:10px;color:var(--dim)">آخر تحديث ${fdt(o.synced)}</div>` : ""}${rfBtn(o.ref)}</div>`).join("") : `<div class="empty">${s ? (pone === "x" ? "لم نجد هذا الطلب." : "لا توجد نتيجة. لطلب غير مسبق اكتب رقم الطلب كاملا.") : "لا توجد طلبات هنا."}</div>`;
 }
 
 // ---------- customer history: first complaint or not, open tickets, orders, management notes ----------
@@ -675,6 +679,18 @@ function related(ref, box) { if (!box) return; const p = document.createElement(
 // ---------- detail ----------
 async function openReq(p) { cur = p; seq++; main.innerHTML = '<div class="empty">جاري التحميل</div>'; scrollTo(0, 0); try { const j = await call("get", p); if (cur === p) show(j.r); } catch (e) { if (cur === p) main.innerHTML = `<div class="empty">${esc(e.message)}<br><button class="lnk" onclick="go('list')">الرجوع إلى التذاكر</button></div>`; } }
 const val = (f) => Array.isArray(f.v) ? f.v.map(p => `${p.name}${p.opt ? " (" + p.opt + ")" : ""} × ${p.qty}`).join("\n") : f.k === "due" ? fday(f.v) : f.v;
+// ---------- live refresh from Salla (buttons appear only when the store link is active) ----------
+let LIVE = false;
+const rfBtn = (ref, l = "تحديث من سلة") => LIVE && ref ? `<button type="button" class="btn ghost sm rf" data-rf="${esc(ref)}">${l}</button>` : "";
+document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-rf]"); if (!b) return; const old = b.textContent; b.textContent = "جاري السحب"; run(b, async () => {
+  try {
+    const all = b.dataset.rf === "all", j = await call(all ? "preorders" : "order", { ref: b.dataset.rf }, CS);
+    toast(all && j.failed ? `تم التحديث، وبقي ${j.failed} لم يتحدث` : "تم التحديث من سلة"); if (!b.isConnected) return;
+    if ($("#oref")) $("#oref").dispatchEvent(new Event("input"));
+    else if (tab === "pre") { prow = (await call("list", {}, CP)).rows; if (pone && pone !== "x") pone = (await call("one", { ref: pone.ref }, CP)).row; if (tab === "pre") drawPre(); }
+    else if (cur?.id && $("#rt")) { const t = $("#rt").value, id = cur.id, x = await call("get", { id }); if (cur?.id === id) { show(x.r); $("#rt").value = t; } }
+  } finally { if (b.isConnected) b.textContent = old; }
+}); });
 const asText = (r) => [`${r.title} — ${r.code}${r.urgent ? " (عاجل)" : ""}`, r.order_ref && `رقم الطلب: ${r.order_ref}`, r.customer_name && `العميل: ${r.customer_name}`, r.phone && `الجوال: ${local(r.phone)}`, ...r.fields.map(f => `${f.l}: ${val(f)}`), r.note && `ملاحظة: ${r.note}`, `الموظف: ${r.by}`].filter(Boolean).join("\n");
 const payText = (r) => `${r.customer_name ? `الأخ الكريم / ${r.customer_name}،\n` : ""}هذا رابط إتمام الدفع لطلبك من AVVACAR:\n${r.pay_link}`;
 const wa = (r, t = "") => `https://wa.me/${r.phone}${t ? "?text=" + encodeURIComponent(t) : ""}`;
