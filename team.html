@@ -655,7 +655,7 @@ const nShk = (n) => cnt(n, "شكوى واحدة", "شكويان", "شكاوى", 
 function custCard(c, full) {
   const k = c.complaints, open = k.filter(t => t.status !== "closed"), can = c.orders.filter(o => o.kind === "cancelled").length, ret = c.orders.filter(o => o.kind === "returned").length;
   const [cls, head, tip] = open.length ? ["bad", "عنده تذكرة مفتوحة الآن", "تابعها معه، ولا تفتح تذكرة ثانية لنفس المشكلة."]
-    : k.length ? ["warn", `سبق أن اشتكى: ${nShk(k.length)}`, "اقرأ شكاويه السابقة قبل ما ترد. إذا كانت نفس المشكلة فارفعها للإدارة."]
+    : k.length ? ["warn", `سبق أن اشتكى: ${nShk(k.length)}`, "شف شكاويه السابقة تحت. إذا رجعت نفس المشكلة فارفعها للإدارة."]
     : c.notes.length ? ["warn", "عليه ملاحظة من الإدارة", "اقرأ الملاحظة قبل ما ترد عليه."]
     : ["ok", "ما عنده شكاوى من قبل", "إذا اشتكى الآن فهذه أول مرة. خذ منه التفاصيل كاملة."];
   const tk = (t) => { const x = `<span>${num(t.code)} ${esc(plain(t.title))}<small>طلب ${num(t.ref)} · ${fdt(t.at)}</small></span><span class="pill ${esc(t.status)}">${esc(t.status_ar)}</span>`; return PK && ME.role === "admin" ? `<a href="ticket.html?admin=${encodeURIComponent(PK)}#${esc(t.code)}">${x}</a>` : `<div>${x}</div>`; };
