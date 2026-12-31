@@ -4361,8 +4361,8 @@ oP=position*u_k;oN=normal;wY=abs((modelMatrix*vec4(position,1.)).y);`),w.fragmen
  vec3 tc=u_T,gc=u_G;if(shf>0.){vec3 h1=u_H*(lt+.02)/(dot(u_H,W3)+.02);tc=mix(tc,h1,tr*shf*.9);gc=mix(gc,u_H*(dot(u_G,W3)+.03)/(dot(u_H,W3)+.03),tr*min(1.,shf*1.5));}
  float gm=max(.02,max(gc.r,max(gc.g,gc.b))),gs=(gm-min(gc.r,min(gc.g,gc.b)))/gm;vec3 hi=pow(gc/gm,vec3(1.+.30*dkf*smoothstep(.36,.68,gs)));
  float hs=mix(gm,.70,.5*dkf*smoothstep(.36,.68,gs)),fl=dot(fk,W3),ev=pow(fl/(1.+.55*fl),1.25);
- vec3 bd=mix(tc,mix(u_D,tc,.40)*.45,flo*dkf)*ir*u_dif*ao*mix(1.,.86+.30*smoothstep(-.2,1.,wn.y),1.);
- vec3 gw=hi*hs*ev*.60*flo*mix(.14,1.,dkf)*met*mix(.45,1.,ao);
+ vec3 bd=mix(tc,mix(u_D,tc,.40)*.30,flo*dkf)*ir*u_dif*ao*mix(1.,.86+.30*smoothstep(-.2,1.,wn.y),1.);
+ vec3 gw=hi*hs*ev*mix(.60,.40,dkf)*flo*mix(.14,1.,dkf)*met*mix(.45,1.,ao);
  vec3 sp=vec3(0.);if(u_pe>0.){for(int i=0;i<2;i++){float sc=i==0?430.:190.;vec3 q=oP*sc;float a=1.-smoothstep(.45,1.5,length(fwidth(q)));if(a>0.){vec3 h=h33(floor(q)+float(i)*13.),h2=h33(floor(q)*1.7+3.);vec2 t=(h.xy-.5)*2.-wr.xz*.8-V.xy*.6;float k=exp(-dot(t,t)/.035)*(.2+h2.x*h2.x)*smoothstep(.75,.2,length(fract(q)-.5));sp+=a*k*(mix(vec3(1.),hi,.55)+(h2-.5)*(.25+.5*shf));}}sp*=u_pe*(.15+ev*.9)*(.35+lt);}
  float fr=.045+.955*pow(1.-NV,5.);vec3 cc=co/(1.+co*.11)*(fr-.012)*1.5*u_lk*mix(.45,1.,ao);
  vec3 mt=tc*ir*u_dif*ao*.92+mix(vec3(1.),hi,.75)*getIBLRadiance(V,N,.55)*(.035+.10*met*gm+.10*pow(1.-NV,3.))*ao;
