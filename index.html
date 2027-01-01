@@ -660,15 +660,15 @@ document.getElementById('yr').textContent=new Date().getFullYear();
       t.style.clipPath=A;t.src=u;
       (t.decode?t.decode().catch(function(){}):Promise.resolve()).then(function(){
         load(L[(i+1)%L.length]);
-        t.animate([{clipPath:A},{clipPath:Z}],{duration:1700,easing:'cubic-bezier(.45,0,.25,1)',fill:'none'}).onfinish=function(){
+        t.animate([{clipPath:A},{clipPath:Z}],{duration:800,easing:'cubic-bezier(.45,0,.25,1)',fill:'none'}).onfinish=function(){
           t.style.clipPath=Z;b.src=u;
-          (b.decode?b.decode().catch(function(){}):Promise.resolve()).then(function(){t.style.clipPath=A;i++;setTimeout(step,1300);});
+          (b.decode?b.decode().catch(function(){}):Promise.resolve()).then(function(){t.style.clipPath=A;i++;setTimeout(step,450);});
         };
         t.style.clipPath=Z;
       });
     });
   }
-  setTimeout(step,1200);
+  setTimeout(step,400);
 })();
 
 // عدّاد الزوار والضغطات — أعداد فقط، بدون أي بيانات شخصية
