@@ -132,6 +132,16 @@ h1 em{font-style:normal;color:var(--cyan)}
     </div>
 
     <div class="card">
+      <h2><i></i>صفحة جرب اللون على سيارتك</h2>
+      <div class="kpis" style="margin:14px 0 0">
+        <div class="k hero"><small>دخلوا اليوم</small><b class="num" id="cot">0</b><span>زائر مختلف</span></div>
+        <div class="k"><small>إجمالي اللي دخلوا</small><b class="num" id="coa">0</b><span id="cov">0 زيارة</span></div>
+        <div class="k"><small>صوروا سيارتهم</small><b class="num" id="cpa">0</b><span id="cpt">0 اليوم</span></div>
+      </div>
+      <p class="sub" id="cos" style="margin-top:10px"></p>
+    </div>
+
+    <div class="card">
       <h2><i></i>وش ضغطوا؟</h2>
       <div id="targets"></div>
     </div>
@@ -153,7 +163,7 @@ h1 em{font-style:normal;color:var(--cyan)}
 var API='https://uctvlqcwltpiqabyvchb.supabase.co/functions/v1/link-stats';
 var $=function(id){return document.getElementById(id);};
 var DAYS=30,PIN='';
-var T={wa:['💬','واتساب خدمة العملاء','wa'],call:['📞','اتصال خدمة العملاء'],store:['🛒','المتجر'],order:['📦','تابع طلبك'],warranty:['🛡️','فعّل ضمانك'],admin:['✉️','الإدارة'],social:['📱','حسابات السوشال']};
+var T={color:['🎨','جرب اللون على سيارتك'],wa:['💬','واتساب خدمة العملاء','wa'],call:['📞','اتصال خدمة العملاء'],store:['🛒','المتجر'],order:['📦','تابع طلبك'],warranty:['🛡️','فعّل ضمانك'],admin:['✉️','الإدارة'],social:['📱','حسابات السوشال']};
 var SRC={tiktok:['🎵','تيك توك'],instagram:['📸','انستقرام'],snapchat:['👻','سناب شات'],x:['✖️','إكس'],whatsapp:['💬','واتساب'],google:['🔎','قوقل'],direct:['🔗','رابط مباشر'],other:['🌐','أخرى']};
 var DEV={android:['🤖','أندرويد'],ios:['🍎','آيفون'],desktop:['💻','كمبيوتر'],other:['📟','أخرى']};
 var fmt=function(n){return Number(n||0).toLocaleString('en-US');};
@@ -171,6 +181,7 @@ function render(s){
   $('since').textContent=s.since?('من '+d.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric'})+' — بتوقيت السعودية'):'العداد شغّال، وما فيه زيارات للحين.';
   $('vt').textContent=fmt(s.visitors_today);$('vall').textContent=fmt(s.visitors_total);
   $('views').textContent=fmt(s.views_total)+' زيارة';$('call').textContent=fmt(s.clicks_total);$('ctoday').textContent=fmt(s.clicks_today)+' اليوم';
+  var c=s.color||{};$('cot').textContent=fmt(c.today);$('coa').textContent=fmt(c.total);$('cov').textContent=fmt(c.visits)+' زيارة';$('cpa').textContent=fmt(c.photo_total);$('cpt').textContent=fmt(c.photo_today)+' اليوم';$('cos').textContent=c.since?'العد بدأ '+new Date(c.since).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'}):'العداد شغال، وما فيه زيارات للحين.';
   var days=s.daily||[],max=Math.max.apply(null,days.map(function(x){return x.visitors;}).concat([1]));
   $('chart').innerHTML=days.map(function(x,i){var h=x.visitors/max*100;return '<div class="bar'+(x.visitors?'':' zero')+(i===days.length-1?' today':'')+'" title="'+x.d+'"><i style="height:0" data-h="'+Math.max(h,1.5)+'"></i>'+(x.visitors&&days.length<=31?'<em>'+x.visitors+'</em>':'')+'</div>';}).join('');
   requestAnimationFrame(function(){setTimeout(function(){document.querySelectorAll('.bar i').forEach(function(i){i.style.height=i.dataset.h+'%';});},60);});
