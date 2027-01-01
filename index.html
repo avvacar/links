@@ -243,10 +243,7 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px var(--cyan-glow)}
 .h-clr .tx{display:block}.h-clr b{display:block;font-size:21px;line-height:1.5}.h-clr .tx p{font-size:14.5px;margin:2px 0 0}
 .h-clr .cim{display:block;margin:2px -6px 4px;position:relative}.h-clr .cim::before{content:"";position:absolute;inset:auto 3% -2% 3%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#000c,transparent)}
 .h-clr .cim img{display:block;position:relative;width:100%;height:auto}
-.h-clr .cim .c2,.h-clr .cim .c3{position:absolute;inset:0;clip-path:polygon(0 0,46% 0,58% 100%,0 100%)}.h-clr .cim .c3{clip-path:polygon(0 0,0 0,0 100%,0 100%)}
-@keyframes clr2{0%,8%{clip-path:polygon(-20% 0,-14% 0,-2% 100%,-20% 100%)}30%,68%{clip-path:polygon(-20% 0,106% 0,118% 100%,-20% 100%)}68.01%,100%{clip-path:polygon(-20% 0,-14% 0,-2% 100%,-20% 100%)}}
-@keyframes clr3{0%,42%{clip-path:polygon(-20% 0,-14% 0,-2% 100%,-20% 100%)}64%,76%{clip-path:polygon(-20% 0,106% 0,118% 100%,-20% 100%)}98%,100%{clip-path:polygon(106% 0,106% 0,118% 100%,118% 100%)}}
-@media (prefers-reduced-motion:no-preference){.h-clr .cim .c2{animation:clr2 10s cubic-bezier(.5,0,.3,1) infinite}.h-clr .cim .c3{animation:clr3 10s cubic-bezier(.5,0,.3,1) infinite}}
+.h-clr .cim .c2{position:absolute;inset:0;clip-path:polygon(0 0,46% 0,58% 100%,0 100%)}
 .art.clr{background:radial-gradient(75% 62% at 50% 66%,rgba(0,215,249,.34),transparent 72%),linear-gradient(160deg,#0B1418,#0B0B11 65%)}
 @media (min-width:681px){.h-clr{display:grid;grid-template-columns:1fr 1.35fr;grid-template-rows:1fr auto auto 1fr;column-gap:26px;padding:24px 28px}.h-clr .tx{grid-area:2/1}.h-clr .go{grid-area:3/1;margin-top:10px}.h-clr .cim{grid-area:1/2/5/3;align-self:center;margin:0}.h-clr b{font-size:27px}}
 
@@ -473,7 +470,7 @@ footer a:hover{color:var(--cyan)}
       <a class="hcard full h-clr" id="h-clr" data-t="color" href="https://info.avvacar.com/color.html" target="_blank" rel="noopener">
         <span class="art clr"></span>
         <span class="tx"><b>جرب اللون على سيارتك</b><p>صور سيارتك، وشوفها باللون اللي يعجبك من ألوان <span class="en" style="color:var(--text)">A<span style="color:var(--cyan)">VV</span>A CAR</span>.</p></span>
-        <span class="cim"><img src="card-w.webp" width="1000" height="404" alt="سيارة بيضاء يتغير لونها إلى الأحمر ثم الأسود" decoding="async"><img class="c2" src="card-r.webp" width="1000" height="404" alt="" decoding="async"><img class="c3" src="card-b.webp" width="1000" height="404" alt="" decoding="async"></span>
+        <span class="cim"><img src="card-w.webp" width="1000" height="404" alt="سيارة بيضاء يتغير لونها بألوان أفلام الحماية" decoding="async"><img class="c2" src="card-r.webp" width="1000" height="404" alt="" decoding="async"></span>
         <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.8"/></svg>جرب الآن</span>
       </a>
       <div class="hcard h-wa full">
@@ -646,6 +643,32 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   a.addEventListener('ended',function(){setTimeout(hide,600);});
   b.addEventListener('click',function(ev){ev.stopPropagation();a.pause();b.classList.add('muted');setTimeout(hide,500);});
   document.addEventListener('visibilitychange',function(){if(document.hidden&&!a.paused){a.pause();hide();}});
+})();
+
+// بطاقة جرب اللون: لون واحد يمشي على السيارة كل مرة
+(function(){
+  var b=document.querySelector('.cim img'),t=document.querySelector('.cim .c2');
+  if(!b||!t||!t.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var L=['r','t','y','p','o','b','w'],I={w:b},i=0,A='polygon(-20% 0,-14% 0,-2% 100%,-20% 100%)',Z='polygon(-20% 0,106% 0,118% 100%,-20% 100%)';
+  t.style.clipPath=A;
+  function load(k){if(!I[k]){I[k]=new Image();I[k].src='card-'+k+'.webp';}return I[k].decode?I[k].decode().catch(function(){}):Promise.resolve();}
+  function step(){
+    if(document.hidden){setTimeout(step,800);return;}
+    var k=L[i%L.length],u='card-'+k+'.webp';
+    load(k).then(function(){
+      if(!I[k].naturalWidth){i++;setTimeout(step,1500);return;}
+      t.style.clipPath=A;t.src=u;
+      (t.decode?t.decode().catch(function(){}):Promise.resolve()).then(function(){
+        load(L[(i+1)%L.length]);
+        t.animate([{clipPath:A},{clipPath:Z}],{duration:1700,easing:'cubic-bezier(.45,0,.25,1)',fill:'none'}).onfinish=function(){
+          t.style.clipPath=Z;b.src=u;
+          (b.decode?b.decode().catch(function(){}):Promise.resolve()).then(function(){t.style.clipPath=A;i++;setTimeout(step,1300);});
+        };
+        t.style.clipPath=Z;
+      });
+    });
+  }
+  setTimeout(step,1200);
 })();
 
 // عدّاد الزوار والضغطات — أعداد فقط، بدون أي بيانات شخصية
